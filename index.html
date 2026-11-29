@@ -224,7 +224,7 @@
   #mn {
     display: none;
     position: fixed;
-    top: 108px; right: 12px; left: 12px;
+    top: 108px; right: 12px; left: 12px; max-height: 78vh; overflow-y: auto;
     max-width: 400px;
     background: #0f121a;
     padding: 12px;
@@ -584,6 +584,7 @@
   <button class="mi" onclick="go(3)">📁 9. المشاريع المحفوظة ومتابعة التنفيذ</button>
   <button class="mi" onclick="go(5)" style="border-right-color:#ef4444;color:#fca5a5">👑 10. لوحة تحكم المالك وتوليد الاشتراكات</button>
   <button class="mi" onclick="go(6)">ℹ️ 11. حول البرنامج وحقوق الملكية</button>
+  <button class="mi" onclick="forceAppUpdate()" style="border-right-color:#f59e0b;color:#fcd34d;font-weight:bold;">🔄 12. تحديث البرنامج لأحدث إصدار</button>
 </div>
 <div id="p1" class="pg">
   <div class="box box-gold" style="text-align:center">
@@ -1992,7 +1993,21 @@ function render3DModel() {
   }
 }
 
-
+async function forceAppUpdate() {
+  if (!confirm("هل تريد تحديث البرنامج ومسح الكاش القديم لتحميل أحدث إصدار؟")) return;
+  try {
+    if ("serviceWorker" in navigator) {
+      var regs = await navigator.serviceWorker.getRegistrations();
+      for (var r of regs) await r.unregister();
+    }
+    if ("caches" in window) {
+      var keys = await caches.keys();
+      for (var k of keys) await caches.delete(k);
+    }
+    localStorage.removeItem("kingdom_db_v1");
+  } catch (e) {}
+  window.location.href = window.location.pathname + "?v=" + new Date().getTime();
+}
 
 function calcArchPro() {
   var W = parseFloat(ge("archW").value);
