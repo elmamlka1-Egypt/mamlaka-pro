@@ -1,0 +1,2290 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#050507">
+<title>دليل المملكة الشامل ـ PRO</title>
+<style>
+  :root {
+    --bg: #050507;
+    --bg-sec: #0c0e14;
+    --card: #12151e;
+    --text: #f8fafc;
+    --muted: #94a3b8;
+    --border: rgba(212, 175, 55, 0.28);
+    --border-sub: rgba(255, 255, 255, 0.09);
+    --gold: #d4af37;
+    --gold-light: #f3e5ab;
+    --gold-glow: rgba(212, 175, 55, 0.2);
+    --emerald: #10b981;
+    --emerald-dark: #059669;
+    --danger: #ef4444;
+    --upvc: #3b82f6;
+    --glass-nav: rgba(10, 12, 18, 0.95);
+  }
+  body.theme-sapphire {
+    --bg: #060b19;
+    --bg-sec: #0d152a;
+    --card: #131e3a;
+    --border: rgba(56, 189, 248, 0.3);
+    --gold: #38bdf8;
+    --gold-light: #bae6fd;
+    --gold-glow: rgba(56, 189, 248, 0.2);
+  }
+  body.theme-emerald {
+    --bg: #040d0a;
+    --bg-sec: #091a14;
+    --card: #0f261e;
+    --border: rgba(16, 185, 129, 0.3);
+    --gold: #10b981;
+    --gold-light: #6ee7b7;
+    --gold-glow: rgba(16, 185, 129, 0.2);
+  }
+  body.light-mode {
+    --bg: #f4f5f7;
+    --bg-sec: #e5e7eb;
+    --card: #ffffff;
+    --text: #0f172a;
+    --muted: #64748b;
+    --border: rgba(180, 130, 20, 0.35);
+    --border-sub: #cbd5e1;
+    --gold: #b45309;
+    --gold-light: #92400e;
+    --glass-nav: rgba(255, 255, 255, 0.95);
+  }
+  * {
+    box-sizing: border-box;
+    font-family: 'Cairo', 'Segoe UI', Tahoma, sans-serif;
+    margin: 0;
+    padding: 0;
+    -webkit-tap-highlight-color: transparent;
+  }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    padding-bottom: 85px;
+    min-height: 100vh;
+  }
+  button {
+    border: none;
+    border-radius: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.2s;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+  }
+  button:active { transform: scale(0.96); }
+  input, select, textarea {
+    width: 100%;
+    padding: 9px 8px;
+    border: 1.5px solid var(--border-sub);
+    border-radius: 10px;
+    font-size: 13px;
+    text-align: center;
+    font-weight: 700;
+    background: var(--bg-sec);
+    color: var(--text);
+  }
+  input:focus, select:focus {
+    outline: none;
+    border-color: var(--gold);
+    box-shadow: 0 0 0 3px var(--gold-glow);
+  }
+  label {
+    display: block;
+    font-size: 11px;
+    font-weight: 700;
+    text-align: center;
+    margin-bottom: 4px;
+    color: var(--muted);
+  }
+  #authGate {
+    position: fixed;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: radial-gradient(circle at top, #17150e, #050507 75%);
+    z-index: 9999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    overflow-y: auto;
+  }
+  #authGate.unlocked { display: none !important; }
+  .auth-card {
+    background: #0d0f15;
+    color: #f8fafc;
+    width: 100%;
+    max-width: 410px;
+    padding: 26px 20px;
+    border-radius: 26px;
+    box-shadow: 0 25px 70px rgba(0, 0, 0, 0.95);
+    text-align: center;
+    border: 1px solid var(--border);
+  }
+  .royal-logo {
+    width: 82px;
+    height: 82px;
+    background: linear-gradient(145deg, #1a1812, #090a0f);
+    border-radius: 22px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 12px;
+    border: 2px solid var(--gold);
+    box-shadow: 0 10px 25px rgba(212, 175, 55, 0.25);
+  }
+  .auth-card input {
+    background: #151822;
+    color: #fff;
+    border-color: rgba(255, 255, 255, 0.12);
+    margin-bottom: 9px;
+  }
+  .btn-royal {
+    width: 100%;
+    background: linear-gradient(135deg, #d4af37, #aa821c);
+    color: #050507;
+    padding: 12px;
+    font-size: 14px;
+    font-weight: 800;
+    margin-top: 6px;
+  }
+  .btn-emerald {
+    width: 100%;
+    background: linear-gradient(135deg, #10b981, #059669);
+    color: #fff;
+    padding: 12px;
+    font-size: 14px;
+    margin-top: 6px;
+  }
+  .btn-dark {
+    width: 100%;
+    background: #1a1e2b;
+    color: var(--text);
+    border: 1px solid var(--border-sub);
+    padding: 11px;
+    font-size: 13px;
+  }
+  .copy-mini {
+    font-size: 10.5px;
+    color: #64748b;
+    margin-top: 14px;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+    padding-top: 9px;
+    line-height: 1.6;
+  }
+  header {
+    background: var(--glass-nav);
+    padding: 10px 14px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    border-bottom: 1px solid var(--border);
+  }
+  .brand-title { font-size: 13.5px; font-weight: 900; color: var(--gold-light); }
+  .b-icon {
+    background: var(--card);
+    color: var(--text);
+    border: 1px solid var(--border-sub);
+    padding: 7px 10px;
+    font-size: 12px;
+    border-radius: 10px;
+  }
+  .badge-pill {
+    font-size: 10px;
+    padding: 2px 8px;
+    border-radius: 20px;
+    background: rgba(212, 175, 55, 0.15);
+    color: var(--gold-light);
+    border: 1px solid var(--border);
+  }
+  .kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 6px;
+    padding: 10px 12px 2px;
+    max-width: 900px;
+    margin: 0 auto;
+  }
+  .kpi-card {
+    background: var(--card);
+    border: 1px solid var(--border-sub);
+    border-radius: 12px;
+    padding: 8px 4px;
+    text-align: center;
+  }
+  .kpi-card span { display: block; font-size: 10px; color: var(--muted); }
+  .kpi-card b { display: block; font-size: 13px; color: var(--gold-light); margin-top: 2px; }
+  #mn {
+    display: none;
+    position: fixed;
+    top: 56px; right: 12px; left: 12px;
+    max-width: 400px;
+    background: #0f121a;
+    padding: 12px;
+    border-radius: 18px;
+    border: 1px solid var(--gold);
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.9);
+    z-index: 100;
+  }
+  .mi {
+    display: flex;
+    justify-content: flex-start;
+    width: 100%;
+    padding: 11px 12px;
+    background: #161a24;
+    color: #f8fafc;
+    text-align: right;
+    margin-bottom: 6px;
+    font-size: 12.5px;
+    border-right: 3px solid var(--gold);
+    border-radius: 10px;
+  }
+  .pg, .sec { display: none; padding: 10px 12px; max-width: 900px; margin: 0 auto; }
+  .box {
+    background: var(--card);
+    padding: 14px;
+    border-radius: 18px;
+    margin-bottom: 12px;
+    border: 1px solid var(--border-sub);
+  }
+  .box-gold { border-color: var(--border); }
+  .row { display: flex; gap: 7px; margin-bottom: 8px; align-items: center; }
+  .col { flex: 1; }
+  .cad-box {
+    background: #070b14;
+    background-image: linear-gradient(rgba(56, 189, 248, 0.08) 1px, transparent 1px), linear-gradient(90deg, rgba(56, 189, 248, 0.08) 1px, transparent 1px);
+    background-size: 16px 16px;
+    border: 1.5px solid var(--border);
+    border-radius: 14px;
+    padding: 10px;
+    margin-bottom: 10px;
+    text-align: center;
+  }
+  .cad-cell-bar { display: flex; flex-wrap: wrap; gap: 5px; justify-content: center; margin-top: 6px; }
+  .cad-chip {
+    font-size: 10.5px;
+    padding: 5px 9px;
+    border-radius: 8px;
+    background: var(--card);
+    border: 1px solid var(--gold);
+    color: var(--gold-light);
+  }
+  .cat-filter { display: flex; gap: 5px; margin-bottom: 8px; overflow-x: auto; padding-bottom: 3px; }
+  .cf-btn {
+    flex: 1;
+    padding: 8px;
+    font-size: 11px;
+    background: var(--bg-sec);
+    color: var(--muted);
+    border: 1px solid var(--border-sub);
+    border-radius: 10px;
+    white-space: nowrap;
+  }
+  .cf-btn.act {
+    background: linear-gradient(135deg, var(--gold), #b48618);
+    color: #050507;
+    border-color: var(--gold-light);
+    font-weight: 800;
+  }
+  body.theme-sapphire .cf-btn.act, body.theme-emerald .cf-btn.act { color: #fff; }
+  .co-btn {
+    padding: 5px 10px;
+    font-size: 10.5px;
+    background: var(--bg-sec);
+    color: var(--muted);
+    border: 1px solid var(--border-sub);
+    border-radius: 8px;
+    white-space: nowrap;
+  }
+  .co-btn.act { background: var(--emerald); color: #fff; border-color: var(--emerald); }
+  .sg {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 10px;
+    max-height: 175px;
+    overflow-y: auto;
+    padding: 5px;
+    background: var(--bg-sec);
+    border-radius: 12px;
+    border: 1px solid var(--border-sub);
+  }
+  .sb {
+    flex: 1 1 31%;
+    padding: 9px 5px;
+    border: 1px solid var(--border-sub);
+    background: var(--card);
+    color: var(--text);
+    font-size: 11px;
+    border-radius: 10px;
+    line-height: 1.35;
+    text-align: center;
+    flex-direction: column;
+  }
+  .sb.upvc-btn { border-color: rgba(59, 130, 246, 0.45); background: rgba(59, 130, 246, 0.08); }
+  .sb.sel {
+    background: linear-gradient(135deg, var(--gold), #a67c14) !important;
+    color: #050507 !important;
+    border-color: var(--gold-light) !important;
+    font-weight: 800;
+  }
+  body.theme-sapphire .sb.sel, body.theme-emerald .sb.sel { color: #fff !important; }
+  .sb .co-tag { display: block; font-size: 9px; opacity: 0.85; margin-bottom: 2px; color: var(--gold-light); }
+  .sb.sel .co-tag { color: inherit; }
+  .quick-sizes { display: flex; gap: 5px; overflow-x: auto; margin-bottom: 9px; padding-bottom: 3px; }
+  .qs-btn {
+    background: var(--bg-sec);
+    border: 1px solid var(--border-sub);
+    color: var(--text);
+    padding: 5px 10px;
+    font-size: 10.5px;
+    border-radius: 8px;
+    white-space: nowrap;
+  }
+  .cw-panel {
+    display: none;
+    background: rgba(212, 175, 55, 0.06);
+    border: 1px solid var(--border);
+    padding: 9px;
+    border-radius: 12px;
+    margin-bottom: 9px;
+  }
+  .card {
+    background: var(--card);
+    padding: 14px;
+    border-radius: 18px;
+    margin-bottom: 14px;
+    border: 1px solid var(--border-sub);
+    border-right: 4px solid var(--gold);
+  }
+  .card.upvc-card { border-right-color: var(--upvc); }
+  .card.cw-card { border-right-color: var(--emerald); }
+  .card-hdr {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    border-bottom: 1px dashed var(--border-sub);
+    padding-bottom: 8px;
+    margin-bottom: 8px;
+  }
+  .badge-co {
+    display: inline-block;
+    font-size: 10px;
+    padding: 2px 8px;
+    border-radius: 6px;
+    background: rgba(212, 175, 55, 0.15);
+    color: var(--gold-light);
+    border: 1px solid var(--border);
+    margin-left: 4px;
+  }
+  .badge-upvc { background: rgba(59, 130, 246, 0.2); color: #93c5fd; border-color: rgba(59, 130, 246, 0.4); }
+  .act-sm { padding: 5px 8px; font-size: 11px; border-radius: 8px; }
+  table.lux-tbl {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    font-size: 11px;
+    text-align: center;
+    margin-top: 8px;
+    border-radius: 10px;
+    overflow: hidden;
+    border: 1px solid var(--border-sub);
+  }
+  table.lux-tbl th {
+    background: var(--bg-sec);
+    color: var(--gold-light);
+    padding: 8px 3px;
+    font-weight: 800;
+    border-bottom: 1px solid var(--border-sub);
+  }
+  table.lux-tbl td {
+    padding: 7px 3px;
+    border-bottom: 1px solid var(--border-sub);
+    border-left: 1px solid var(--border-sub);
+    font-weight: 700;
+  }
+  .cut-done td { text-decoration: line-through; opacity: 0.45; background: rgba(16, 185, 129, 0.14) !important; }
+  .b1 { background: var(--emerald-dark); color: #fff; padding: 2px 7px; border-radius: 6px; font-size: 11px; }
+  .b-ang { background: rgba(212, 175, 55, 0.15); color: var(--gold-light); padding: 2px 6px; border-radius: 5px; font-size: 10px; }
+  .eng-warn {
+    background: rgba(245, 158, 11, 0.12);
+    border: 1px solid var(--gold);
+    color: var(--gold-light);
+    padding: 7px 10px;
+    border-radius: 9px;
+    font-size: 11px;
+    margin-top: 7px;
+  }
+  .acc-mini {
+    background: var(--bg-sec);
+    border: 1px solid var(--border-sub);
+    border-radius: 10px;
+    padding: 8px;
+    margin-top: 8px;
+    font-size: 11px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .acc-pill { background: var(--card); border: 1px solid var(--border-sub); padding: 4px 8px; border-radius: 7px; }
+  .bar-vis { background: var(--bg-sec); border: 1px solid var(--border-sub); border-radius: 10px; padding: 8px; margin-top: 7px; }
+  .bar-track { height: 22px; background: #1e293b; border-radius: 6px; display: flex; overflow: hidden; margin-top: 4px; }
+  .bar-seg {
+    height: 100%;
+    background: linear-gradient(90deg, #10b981, #059669);
+    border-left: 1.5px solid #050507;
+    color: #fff;
+    font-size: 9.5px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+  }
+  .bar-rem { height: 100%; background: rgba(239, 68, 68, 0.25); color: #fca5a5; font-size: 9px; display: flex; align-items: center; justify-content: center; font-weight: bold; }
+  .profit-box {
+    background: rgba(212, 175, 55, 0.08);
+    border: 1px dashed var(--gold);
+    border-radius: 12px;
+    padding: 10px;
+    margin-top: 9px;
+    text-align: center;
+    font-size: 12px;
+    color: var(--gold-light);
+  }
+  .pl { background: var(--bg-sec); padding: 10px; border-radius: 10px; margin-bottom: 7px; border-right: 3px solid var(--gold); font-size: 11.5px; }
+  .pr { display: flex; justify-content: space-between; align-items: center; padding: 7px 0; border-bottom: 1px solid var(--border-sub); font-size: 12.5px; font-weight: 700; }
+  .pr input { width: 145px; }
+  .bottom-nav {
+    position: fixed;
+    bottom: 0; left: 0; right: 0;
+    background: var(--glass-nav);
+    display: flex;
+    justify-content: space-around;
+    padding: 6px 4px 8px;
+    z-index: 60;
+    border-top: 1px solid var(--border);
+  }
+  .nav-btn {
+    flex: 1;
+    background: transparent;
+    color: var(--muted);
+    flex-direction: column;
+    gap: 2px;
+    padding: 5px 2px;
+    border-radius: 10px;
+    font-size: 10.5px;
+  }
+  .nav-btn .ico { font-size: 17px; }
+  .nav-btn.act { color: var(--gold-light); background: rgba(212, 175, 55, 0.12); }
+  .print-header { display: none; text-align: center; margin-bottom: 12px; }
+  @media print {
+    @page { size: A4; margin: 12mm; }
+    * { color: #000 !important; background: transparent !important; border-color: #333 !important; box-shadow: none !important; }
+    body { background: #fff !important; padding: 0 !important; }
+    header, #mn, .bottom-nav, .kpi-grid, .no-print, #authGate, #notifPanel { display: none !important; }
+    .pg, .sec { display: none !important; padding: 0 !important; }
+    body.print-cut #p2, body.print-cut #s2 { display: block !important; }
+    body.print-quote #p2, body.print-quote #s4 { display: block !important; }
+    body.print-labels #p2, body.print-labels #s5 { display: block !important; }
+    body.print-glass #p2, body.print-glass #s3 { display: block !important; }
+    .print-header { display: block !important; }
+    .box, .card { break-inside: avoid; border: 1.5px solid #000 !important; margin-bottom: 10px !important; }
+    table.lux-tbl th { background: #e2e8f0 !important; font-weight: 900 !important; }
+  }
+</style>
+</head>
+<body>
+<div id="toastMsg" style="display:none;position:fixed;top:16px;left:50%;transform:translateX(-50%);background:linear-gradient(135deg,#d4af37,#aa821c);color:#050507;padding:10px 20px;border-radius:14px;z-index:10000;font-weight:800;font-size:13px;box-shadow:0 10px 30px rgba(0,0,0,0.8)"></div>
+
+<div id="authGate">
+  <div class="auth-card">
+    <div class="royal-logo">
+      <svg width="46" height="46" viewBox="0 0 64 64" fill="none">
+        <path d="M12 22L22 32L32 14L42 32L52 22L48 44H16L12 22Z" fill="#d4af37" stroke="#f3e5ab" stroke-width="2" stroke-linejoin="round"/>
+        <rect x="16" y="48" width="32" height="5" rx="2" fill="#f3e5ab"/>
+      </svg>
+    </div>
+    <h2 style="font-size:19px;color:#f3e5ab;margin-bottom:3px;font-weight:900">دليل المملكة الشامل ـ PRO</h2>
+    <p style="font-size:11.5px;color:#94a3b8;margin-bottom:14px">منظومة الألوميتال والـ UPVC والأوتوكاد والتسعير الذكي</p>
+    <input type="text" id="regName" placeholder="اسم الورشة أو المهندس">
+    <input type="tel" id="regPhone" placeholder="رقم الهاتف (واتساب)">
+    <input type="text" id="regCode" placeholder="كود الاشتراك (مثال: MK-2030-PRO)">
+    <div id="authErr" style="color:#f87171;font-size:11.5px;font-weight:bold;margin-bottom:8px"></div>
+    <button class="btn-royal" onclick="activateApp()">🔓 تفعيل الاشتراك والدخول للبرنامج</button>
+    <button class="btn-emerald" onclick="startTrial()">⏳ بدء تجربة مجانية (3 أيام)</button>
+    <div class="copy-mini">تطوير: RAMY FAROUK MAHMOUD &copy; 2026<br>للاشتراكات والدعم الفني: 01019301013</div>
+  </div>
+</div>
+
+<header>
+  <div style="display:flex;align-items:center;gap:6px">
+    <button class="b-icon" onclick="tm()" style="border-color:var(--gold);color:var(--gold-light)">☰</button>
+    <div>
+      <div id="pt" class="brand-title">دليل المملكة الشامل ـ PRO</div>
+      <div style="display:flex;gap:4px;margin-top:1px">
+        <span id="subBadge" class="badge-pill">مفعل</span>
+        <span id="cloudStatus" class="badge-pill">محلي</span>
+      </div>
+    </div>
+  </div>
+  <div style="display:flex;gap:5px;align-items:center">
+    <button class="b-icon" onclick="toggleNotif()" style="position:relative;border-color:var(--gold)" title="الإشعارات والتحديثات">
+      🔔<span id="notifDot" style="display:none;position:absolute;top:-3px;right:-3px;background:#ef4444;color:#fff;font-size:9px;padding:1px 5px;border-radius:10px;font-weight:900">0</span>
+    </button>
+    <select id="themeSelect" onchange="setTheme(this.value)" style="width:auto;padding:6px 6px;font-size:10.5px;border-color:var(--border)">
+      <option value="royal">👑 ملكي</option>
+      <option value="sapphire">💎 ياقوتي</option>
+      <option value="emerald">🌿 زمردي</option>
+      <option value="light">☀️ نهاري</option>
+    </select>
+    <button class="b-icon" onclick="toggleUnit()" id="unitBtn">سم</button>
+    <button class="b-icon" onclick="clr()" style="color:#f87171">🗑️</button>
+  </div>
+</header>
+
+<div id="notifPanel" style="display:none;position:fixed;top:56px;left:12px;right:12px;max-width:400px;background:#0f121a;padding:12px;border-radius:18px;border:1px solid var(--gold);box-shadow:0 20px 50px rgba(0,0,0,0.95);z-index:110">
+  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;border-bottom:1px solid var(--border-sub);padding-bottom:6px">
+    <b style="color:var(--gold-light);font-size:13px">🔔 الإشعارات وتحديثات السوق</b>
+    <button class="qs-btn" onclick="markNotifsRead()">تحديد كمقروء ✓</button>
+  </div>
+  <div id="notifList" style="max-height:220px;overflow-y:auto;font-size:11.5px"></div>
+</div>
+
+<div class="kpi-grid" id="kpiStrip">
+  <div class="kpi-card"><span>الوحدات</span><b id="fUnits">0</b></div>
+  <div class="kpi-card"><span>الأعواد</span><b id="fBars">0</b></div>
+  <div class="kpi-card"><span>الوزن (كجم)</span><b id="fWt">0</b></div>
+  <div class="kpi-card"><span>الإجمالي</span><b id="fTot" style="color:var(--emerald)">0</b></div>
+</div>
+
+<div id="mn">
+  <button class="mi" onclick="go(1)">🏢 1. بيانات الورشة والشعار والاشتراك</button>
+  <button class="mi" onclick="go(2)">🧮 2. الحاسبة الهندسية والأوتوكاد والتسعير</button>
+  <button class="mi" onclick="go(9)" style="border-right-color:#10b981;color:#6ee7b7">📈 3. بورصة أسعار السوق اليومية (قطاعات وإكسسوار)</button>
+  <button class="mi" onclick="go(4)">📚 4. الكتالوج الفني الشامل للشركات</button>
+  <button class="mi" onclick="go(7)">📐 5. حاسبة الزوايا وشطرات الحوائط</button>
+  <button class="mi" onclick="go(8)">♻️ 6. مخزن الفضلات والبواقي (الرواجع)</button>
+  <button class="mi" onclick="go(3)">📁 7. المشاريع المحفوظة ومتابعة التنفيذ</button>
+  <button class="mi" onclick="go(5)" style="border-right-color:#ef4444;color:#fca5a5">👑 8. لوحة تحكم المالك وتوليد الاشتراكات</button>
+  <button class="mi" onclick="go(6)">ℹ️ 9. حول البرنامج وحقوق الملكية</button>
+</div>
+<div id="p1" class="pg">
+  <div class="box box-gold" style="text-align:center">
+    <div id="subInfoBox" style="background:rgba(16,185,129,0.12);color:#34d399;padding:10px;border-radius:10px;font-weight:bold;font-size:12.5px;margin-bottom:12px;border:1px solid rgba(16,185,129,0.4)">حالة الاشتراك: نشط ومفعّل ✓</div>
+    <label>اسم الورشة المسجل</label><input type="text" id="uName" style="margin-bottom:8px">
+    <label>رقم الهاتف (مفتاح المزامنة)</label><input type="tel" id="uPhone" style="margin-bottom:8px">
+    <label>عنوان الورشة (يظهر في عرض السعر المطبوع)</label><input type="text" id="uAddr" placeholder="مثال: القاهرة - مدينة نصر" style="margin-bottom:8px">
+    <label>شعار الورشة (اختياري للطباعة)</label><input type="file" id="uLogoFile" accept="image/*" style="margin-bottom:8px;font-size:11px" onchange="uploadLogo(this)">
+    <label>كود الاشتراك الحالي</label><input type="text" id="uCode" readonly style="opacity:0.75;margin-bottom:10px">
+    <button class="btn-royal" onclick="svU()">💾 حفظ البيانات والانتقال للحاسبة</button>
+    <div class="row" style="margin-top:9px">
+      <div class="col"><button class="btn-dark" onclick="syncCloud(true)">☁️ رفع للسحابة</button></div>
+      <div class="col"><button class="btn-dark" onclick="pullCloud()">📥 استعادة من السحابة</button></div>
+    </div>
+    <div class="row" style="margin-top:6px">
+      <div class="col"><button class="btn-dark" onclick="exportBackup()">📦 تصدير نسخة</button></div>
+      <div class="col"><button class="btn-dark" onclick="ge('impFile').click()">📂 استيراد نسخة</button><input type="file" id="impFile" accept=".json" style="display:none" onchange="importBackup(this)"></div>
+    </div>
+    <button onclick="logoutApp()" style="width:100%;background:rgba(239,68,68,0.15);color:#f87171;border:1px solid rgba(239,68,68,0.3);padding:10px;margin-top:12px;font-size:12px">🔒 تسجيل الخروج / تجديد الاشتراك</button>
+  </div>
+</div>
+
+<div id="p2" class="pg" style="display:block;padding:0">
+  <div class="sec" id="s1" style="display:block">
+    <div class="box box-gold no-print">
+      <div style="font-size:11.5px;font-weight:800;color:var(--gold-light);margin-bottom:5px;text-align:center">1️⃣ اختر الشركة المصنعة للقطاع:</div>
+      <div class="cat-filter" id="coFilterBar"></div>
+      <div class="cat-filter">
+        <button class="cf-btn act" id="cf_all" onclick="setFilter('all')">الكل</button>
+        <button class="cf-btn" id="cf_hinge" onclick="setFilter('hinge')">مفصلي</button>
+        <button class="cf-btn" id="cf_slide" onclick="setFilter('slide')">جرار</button>
+        <button class="cf-btn" id="cf_cw" onclick="setFilter('cw')">كرتن وول</button>
+        <button class="cf-btn" id="cf_upvc" onclick="setFilter('upvc')">UPVC</button>
+        <button class="cf-btn" id="cf_extra" onclick="setFilter('extra')">تكميلي</button>
+      </div>
+      <input type="text" id="profSearch" placeholder="🔍 ابحث باسم القطاع (مثال: 70مم، 60مم، PS، جامبو، Rehau...)" oninput="rl()" style="margin-bottom:8px;font-size:12px">
+      <label>القطاع المختار: <span id="csn" style="color:var(--gold-light);font-size:12.5px">PS صغير مفصلي (4800) (السلام)</span></label>
+      <div id="profQuickSpec" style="font-size:10.5px;color:var(--emerald);text-align:center;margin-bottom:6px">تخصيم الضلفة: -4.8 / -4.8 | الزجاج: -3.2 / -3.2 | الوزن: 1.15 كجم/م</div>
+      <div class="sg" id="sBtns"></div>
+      <div class="cad-box">
+        <div style="font-size:11px;color:#38bdf8;font-weight:800;margin-bottom:5px">📐 استوديو الأوتوكاد المصغر (اضغط لتخصيص اتجاه الفتح والتقسيم)</div>
+        <div id="liveSvgContainer"></div>
+        <div class="cad-cell-bar" id="cadCellsBar"></div>
+      </div>
+      <div id="cadDimsBar" style="margin-top:6px"></div>
+      <div class="row" style="background:rgba(212,175,55,0.08);padding:7px;border-radius:10px;border:1px solid var(--border)">
+        <div class="col"><label style="color:var(--gold-light)">🚪 عدد الضلف</label><input type="number" id="customLeaves" value="1" min="1" max="8" oninput="syncCadCells()"></div>
+        <div class="col"><label style="color:var(--gold-light)">نوع الوحدة</label><select id="unitKind"><option value="win">شباك</option><option value="door">باب</option></select></div>
+        <div class="col"><label style="color:var(--gold-light)">صفوف أفقية</label><input type="number" id="cadRows" value="1" min="1" max="3" oninput="drawLivePreview()"></div>
+      </div>
+
+      <div id="cwOptions" class="cw-panel">
+        <div class="row">
+          <div class="col"><label>قواطع رأسية</label><input type="number" id="cwCols" value="1" min="0" oninput="syncCadCells()"></div>
+          <div class="col"><label>عوارض أفقية</label><input type="number" id="cwRows" value="1" min="0" oninput="syncCadCells()"></div>
+          <div class="col"><label>ضلف قلاب</label><input type="number" id="cwVents" value="0" min="0" oninput="drawLivePreview()"></div>
+        </div>
+      </div>
+
+      <div id="stdDivOptions" class="cw-panel" style="display:block;background:rgba(212,175,55,0.05)">
+        <div class="row" style="margin-bottom:6px">
+          <div class="col">
+            <label>تقسيم إضافي (سؤاس/ثابت)</label>
+            <select id="divType" onchange="drawLivePreview()">
+              <option value="none">بدون قاطع داخلي</option>
+              <option value="mullion">قاطع رأسي وسط (سؤاس)</option>
+              <option value="transom">عارضة أفقية (شباك + ثابت)</option>
+            </select>
+          </div>
+          <div class="col">
+            <label>نوع الزجاج</label>
+            <select id="glassType">
+              <option value="سنجل 6 مم">سنجل 6 مم</option>
+              <option value="دبل عازل 6+12+6">دبل عازل 6+12+6</option>
+              <option value="عاكس / فاميه 6 مم">عاكس / فاميه 6 مم</option>
+              <option value="سيكوريت 8/10 مم">سيكوريت 8/10 مم</option>
+              <option value="مصنفر / مثلج">مصنفر / مثلج</option>
+            </select>
+          </div>
+        </div>
+        <label style="display:flex;align-items:center;justify-content:center;gap:7px;background:var(--bg-sec);padding:7px;border-radius:9px;border:1px solid var(--border-sub);cursor:pointer;color:var(--emerald);font-size:11.5px;margin:0">
+          <input type="checkbox" id="addFlyScreen" style="width:16px;height:16px;accent-color:#10b981">
+          🕸️ إضافة ضلفة سلك مدمجة تلقائياً مع المقاس
+        </label>
+      </div>
+
+      <div class="quick-sizes">
+        <span style="font-size:10px;color:var(--muted);align-self:center">مقاسات سريعة:</span>
+        <button class="qs-btn" onclick="fillQ(60,60)">60×60</button>
+        <button class="qs-btn" onclick="fillQ(80,100)">80×100</button>
+        <button class="qs-btn" onclick="fillQ(100,120)">100×120</button>
+        <button class="qs-btn" onclick="fillQ(120,120)">120×120</button>
+        <button class="qs-btn" onclick="fillQ(150,120)">150×120</button>
+        <button class="qs-btn" onclick="fillQ(120,220)">120×220</button>
+      </div>
+
+      <div class="row">
+        <div class="col"><label>طول العود (سم)</label><input type="number" id="bar" value="650" oninput="run()"></div>
+        <div class="col"><label>سمك المنشار</label><input type="number" id="krf" value="0.5" step="0.1" oninput="run()"></div>
+        <div class="col"><label>إضافة البار / اللحام</label><input type="number" id="badd" value="8" step="0.5" oninput="run()"></div>
+      </div>
+      <div class="row"><div class="col"><label>العرض (سم)</label><input type="number" id="w1" oninput="drawLivePreview()"></div><div class="col"><label>الارتفاع (سم)</label><input type="number" id="h1" oninput="drawLivePreview()"></div><div class="col" style="max-width:58px"><label>العدد</label><input type="number" id="c1" value="1"></div></div>
+      <div class="row"><div class="col"><input type="number" id="w2" placeholder="عرض 2"></div><div class="col"><input type="number" id="h2" placeholder="ارتفاع 2"></div><div class="col" style="max-width:58px"><input type="number" id="c2" value="1"></div></div>
+      <div class="row"><div class="col"><input type="number" id="w3" placeholder="عرض 3"></div><div class="col"><input type="number" id="h3" placeholder="ارتفاع 3"></div><div class="col" style="max-width:58px"><input type="number" id="c3" value="1"></div></div>
+      <button class="btn-royal" onclick="addItems()">➕ إضافة المقاسات وحساب التقطيع</button>
+    </div>
+  </div>
+
+  <div class="sec" id="s2">
+    <div id="printCutHdr" class="print-header"></div>
+    <div id="effBadgeBox" style="display:none;background:var(--card);border:1px solid var(--border);border-radius:12px;padding:8px;margin-bottom:8px;text-align:center;font-size:12px"></div>
+    <div class="row no-print">
+      <div class="col"><button class="btn-emerald" style="margin:0;font-size:11.5px" onclick="saveRemnantsToStock()">♻️ ترحيل الفضلات</button></div>
+      <div class="col"><button class="btn-dark" style="margin:0;font-size:11.5px" onclick="printMode('print-cut')">🖨️ طباعة / PDF</button></div>
+      <div class="col"><button class="btn-dark" style="margin:0;font-size:11.5px;border-color:#10b981;color:#34d399" onclick="exportCutExcel()">📊 Excel</button></div>
+    </div>
+    <div id="barMapBox" class="box" style="margin-top:10px;display:none">
+      <div style="font-size:12px;font-weight:800;color:var(--gold-light);margin-bottom:6px">📊 خريطة تقطيع الأعواد البصرية</div>
+      <div id="barMapList"></div>
+    </div>
+    <div id="cutCards" style="margin-top:8px"></div>
+  </div>
+  <div class="sec" id="s3">
+    <div class="box box-gold">
+      <h3 style="text-align:center;color:var(--gold-light);margin-bottom:8px;font-size:15px">🪟 كشف مصنع الزجاج المجمع</h3>
+      <div id="glassSummaryList" style="margin-bottom:8px"></div>
+      <div class="row no-print">
+        <div class="col"><button class="btn-emerald" style="margin:0;font-size:12px" onclick="shareGlassWA()">📲 إرسال لمصنع الزجاج (واتساب)</button></div>
+        <div class="col"><button class="btn-dark" style="margin:0;font-size:12px" onclick="printMode('print-glass')">🖨️ طباعة كشف الزجاج</button></div>
+      </div>
+    </div>
+    <div class="box">
+      <h3 style="text-align:center;color:var(--emerald);margin-bottom:10px;font-size:15px">🔩 كشف الإكسسوارات والحديد بالأرقام</h3>
+      <div id="accList"></div>
+    </div>
+  </div>
+
+  <div class="sec" id="s4">
+    <div id="printQuoteHdr" class="print-header"></div>
+    <div class="box box-gold">
+      <div class="pr"><span>اسم العميل:</span><input type="text" id="cname" placeholder="أدخل اسم العميل" style="width:170px"></div>
+      <div class="pr"><span>هاتف العميل (لواتساب):</span><input type="tel" id="cphone" placeholder="010xxxxxxxx" style="width:170px"></div>
+      <div class="row no-print" style="margin:8px 0">
+        <div class="col"><button id="pmBarsBtn" class="cf-btn act" style="width:100%" onclick="setPriceMode('bars')">📊 التسعير بالأعواد والوزن</button></div>
+        <div class="col"><button id="pmSqmBtn" class="cf-btn" style="width:100%" onclick="setPriceMode('sqm')">📐 التسعير السريع بالمتر (م²)</button></div>
+      </div>
+      <div id="sqmPricePanel" style="display:none;background:rgba(212,175,55,0.08);padding:9px;border-radius:10px;margin-bottom:8px;border:1px solid var(--border)">
+        <div class="pr" style="border:none;padding:2px 0"><span>سعر بيع المتر المربع (م²):</span><input type="number" id="sqmSellPr" value="0" oninput="run()"></div>
+        <div style="font-size:11px;color:var(--gold-light);text-align:center">إجمالي المساحة الكلية: <b id="totAreaLbl">0</b> م²</div>
+      </div>
+      <div id="barsPricePanel">
+        <div class="pr" style="background:rgba(212,175,55,0.08);padding:7px;border-radius:8px"><span>سعر طن الألومنيوم (اختياري):</span><input type="number" id="tonPr" value="0" oninput="run()"></div>
+        <div id="tonNote" style="font-size:11px;color:var(--emerald);text-align:center;font-weight:bold;padding:4px 0"></div>
+        <div class="pr"><span>سعر عود الحلق:</span><input type="number" id="pr1" value="0" oninput="run()"></div>
+        <div class="pr"><span>سعر عود الضلفة:</span><input type="number" id="pr2" value="0" oninput="run()"></div>
+        <div class="pr"><span>سعر عود البار/السلك:</span><input type="number" id="pr3" value="0" oninput="run()"></div>
+        <div class="pr"><span>سعر متر الزجاج (م²):</span><input type="number" id="pr4" value="0" oninput="run()"></div>
+        <div class="pr"><span>إجمالي الإكسسوارات والحديد:</span><input type="number" id="pr5" value="0" oninput="run()"></div>
+        <div class="pr"><span>المصنعية والتركيب للعميل:</span><input type="number" id="pr6" value="0" oninput="run()"></div>
+      </div>
+      <div class="pr no-print" style="background:rgba(239,68,68,0.1);padding:7px;border-radius:8px"><span>التكلفة الفعلية / النقل والصنايعية (سري):</span><input type="number" id="expCost" value="0" oninput="run()"></div>
+      <div class="pr" style="background:rgba(16,185,129,0.1);padding:7px;border-radius:8px"><span>العربون / الدفعة المقدمة:</span><input type="number" id="deposit" value="0" oninput="run()"></div>
+      <div class="row no-print" style="margin-top:6px">
+        <div class="col"><button class="qs-btn" style="width:100%;border-color:var(--gold);color:var(--gold-light)" onclick="saveDefaultPrices()">💾 تثبيت هذه الأسعار كافتراضي للورشة</button></div>
+        <div class="col"><button class="qs-btn" style="width:100%;border-color:#10b981;color:#34d399" onclick="applyMarketToQuote()">📈 جلب أسعار البورصة</button></div>
+      </div>
+      <div style="background:linear-gradient(135deg,#0d0f15,#161a24);border:1px solid var(--gold);color:var(--gold-light);padding:15px;border-radius:14px;text-align:center;margin-top:10px;font-size:18px;font-weight:900">
+        الإجمالي النهائي: <span id="gt">0</span> ج.م
+        <div style="font-size:12.5px;color:var(--emerald);margin-top:5px">المتبقي على العميل: <span id="remPay">0</span> ج.م</div>
+        <div style="font-size:11px;color:#94a3b8;margin-top:4px">متوسط سعر المتر المربع: <span id="avgSqm">0</span> ج.م/م²</div>
+      </div>
+      <div id="secretProfitBox" class="profit-box no-print">
+        💰 <b>تقرير الإدارة السري:</b> صافي ربح الورشة: <b id="netProfitVal" style="color:#34d399;font-size:14px">0 ج.م</b> (<span id="profitPctVal">0%</span>)
+      </div>
+      <div class="row no-print" style="margin-top:10px">
+        <div class="col"><button class="btn-dark" onclick="svProj()">💾 حفظ المقايسة</button></div>
+        <div class="col"><button class="btn-royal" style="margin:0" onclick="printMode('print-quote')">📄 طباعة / PDF</button></div>
+      </div>
+      <div class="row no-print" style="margin-top:6px">
+        <div class="col"><button class="btn-emerald" style="margin:0;font-size:12px" onclick="shareQuoteWA()">📲 إرسال واتساب</button></div>
+        <div class="col"><button class="btn-dark" style="margin:0;font-size:12px;border-color:#10b981;color:#34d399" onclick="exportQuoteExcel()">📊 تصدير Excel</button></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="sec" id="s5">
+    <div class="box">
+      <button class="btn-royal no-print" style="margin-bottom:10px" onclick="printMode('print-labels')">🏷️ طباعة ملصقات التقطيع</button>
+      <div id="lblContainer"></div>
+    </div>
+  </div>
+</div>
+<div id="p3" class="pg">
+  <div class="box box-gold">
+    <h3 style="text-align:center;color:var(--gold-light);margin-bottom:10px;font-size:15px">📁 المشاريع المحفوظة ومتابعة التنفيذ</h3>
+    <div id="prjList"></div>
+  </div>
+</div>
+
+<div id="p4" class="pg">
+  <div class="box box-gold">
+    <h3 style="text-align:center;color:var(--gold-light);margin-bottom:6px;font-size:15px">📚 الكتالوج الفني الشامل للقطاعات</h3>
+    <p style="font-size:11px;color:var(--muted);text-align:center;margin-bottom:8px">مواصفات القطاعات، التخصيمات، والأوزان المعتمدة لكل شركة</p>
+    <div class="cat-filter" id="catCoBar"></div>
+    <div id="builtinCatList"></div>
+    <hr style="border-color:var(--border-sub);margin:12px 0">
+    <h4 style="color:var(--gold-light);font-size:13px;margin-bottom:8px;text-align:center">📂 كتالوجات وصور الورشة الإضافية</h4>
+    <div id="cat"></div>
+  </div>
+</div>
+
+<div id="p9" class="pg">
+  <div class="box box-gold">
+    <h3 style="text-align:center;color:var(--emerald);margin-bottom:4px;font-size:15px">📈 بورصة أسعار السوق اليومية</h3>
+    <p style="font-size:11px;color:var(--muted);text-align:center;margin-bottom:10px">تحديث أسعار الخامات والإكسسوارات اليومية لحساب التكلفة تلقائياً</p>
+    <div class="pr"><span>سعر طن الألومنيوم (أبيض/فضي):</span><input type="number" id="mkTonW" value="185000"></div>
+    <div class="pr"><span>سعر طن الألومنيوم (ملون/خشابي):</span><input type="number" id="mkTonC" value="205000"></div>
+    <div class="pr"><span>سعر عود UPVC متوسط (6م):</span><input type="number" id="mkUpvcBar" value="850"></div>
+    <div class="pr"><span>سعر متر الزجاج السنجل (م²):</span><input type="number" id="mkGlassS" value="320"></div>
+    <div class="pr"><span>سعر متر الزجاج الدبل (م²):</span><input type="number" id="mkGlassD" value="750"></div>
+    <div class="pr"><span>طقم إكسسوار ضلفة مفصلي:</span><input type="number" id="mkHwHinge" value="180"></div>
+    <div class="pr"><span>طقم إكسسوار ضلفة جرار:</span><input type="number" id="mkHwSlide" value="150"></div>
+    <div class="pr"><span>متر حديد تسليح UPVC:</span><input type="number" id="mkSteelM" value="45"></div>
+    <div class="pr"><span>سعر ضلفة السلك الجاهزة:</span><input type="number" id="mkScreen" value="250"></div>
+    <div class="row" style="margin-top:10px">
+      <div class="col"><button class="btn-emerald" style="margin:0" onclick="saveMarketPrices(true)">💾 حفظ الأسعار وإرسال إشعار 🔔</button></div>
+      <div class="col"><button class="btn-royal" style="margin:0" onclick="applyMarketToQuote();navTo(2,4)">⚡ تطبيق على المقايسة</button></div>
+    </div>
+  </div>
+</div>
+<div id="p5" class="pg">
+  <div id="alk" class="box box-gold" style="text-align:center">
+    <div style="font-size:32px;margin-bottom:6px">👑</div>
+    <h3 style="color:var(--gold-light);margin-bottom:6px">لوحة تحكم المالك والاشتراكات</h3>
+    <p style="font-size:11.5px;color:var(--muted);margin-bottom:10px">منطقة محمية لإدارة الاشتراكات وقاعدة البيانات</p>
+    <input type="password" id="ap" placeholder="أدخل الرقم السري للمالك (••••••)" style="margin-bottom:10px">
+    <button class="btn-royal" onclick="chk()">🔓 فتح لوحة المالك</button>
+  </div>
+  <div id="apn" style="display:none">
+    <div class="box box-gold">
+      <h3 style="color:var(--gold-light);text-align:center;margin-bottom:8px;font-size:14.5px">🔑 توليد كود اشتراك جديد</h3>
+      <div class="row">
+        <div class="col"><label>مدة الاشتراك</label><select id="subPlan"><option value="30">شهري (30 يوم)</option><option value="90">ربع سنوي (90 يوم)</option><option value="365">سنوي (365 يوم)</option><option value="9999">دائم (مدى الحياة)</option></select></div>
+        <div class="col"><label>هاتف العميل (اختياري)</label><input type="tel" id="subTargetPhone" placeholder="010xxxxxxxx"></div>
+      </div>
+      <button class="btn-royal" onclick="makeCode()">⚡ توليد كود تفعيل جديد</button>
+      <div id="genCodeBox" style="margin-top:8px;padding:10px;background:var(--bg-sec);border-radius:10px;text-align:center;border:1px dashed var(--gold);display:none">
+        <div style="font-size:10.5px;color:var(--muted)">الكود المُولّد (جاهز للإرسال):</div>
+        <div id="genCodeVal" style="font-size:17px;font-weight:900;color:var(--emerald);margin:4px 0;letter-spacing:1px"></div>
+        <button class="qs-btn" onclick="copyGenCode()">📋 نسخ الكود</button>
+      </div>
+    </div>
+
+    <div class="box">
+      <h3 style="color:var(--gold-light);text-align:center;margin-bottom:8px;font-size:14px">🔔 إرسال إشعار وتنبيه للورش</h3>
+      <input type="text" id="admNotifTxt" placeholder="اكتب تنبيهاً (مثال: تم تحديث أسعار طن الألومنيوم اليوم)" style="margin-bottom:7px">
+      <button class="btn-royal" onclick="sendAdminNotif()">📢 نشر الإشعار في الجرس</button>
+    </div>
+
+    <div class="box">
+      <h3 style="color:#38bdf8;text-align:center;margin-bottom:8px;font-size:14px">☁️ إعدادات الربط السحابي (Supabase)</h3>
+      <input type="text" id="cloudUrl" placeholder="رابط جدول Supabase REST URL" style="margin-bottom:6px">
+      <input type="text" id="cloudKey" placeholder="مفتاح API Key" style="margin-bottom:8px">
+      <button class="btn-dark" onclick="saveCloudConfig()">حفظ إعدادات السحابة</button>
+    </div>
+
+    <div class="box">
+      <h3 style="color:var(--emerald);text-align:center;margin-bottom:8px;font-size:14px">➕ إضافة قطاع جديد للبرنامج</h3>
+      <div class="row"><div class="col"><input type="text" id="nn" placeholder="اسم القطاع"></div><div class="col"><input type="text" id="nco" placeholder="الشركة (مثال: السلام)"></div></div>
+      <div class="row">
+        <div class="col"><select id="ng"><option value="hinge">مفصلي</option><option value="slide">جرار</option><option value="cw">كرتن وول</option><option value="upvc">UPVC</option><option value="extra">تكميلي</option></select></div>
+        <div class="col"><input type="number" id="nl" value="1" placeholder="الضلف"></div>
+        <div class="col"><input type="number" id="nwt" step="0.05" value="1.2" placeholder="وزن المتر"></div>
+      </div>
+      <div class="row">
+        <div class="col"><label>خصم ع</label><input type="number" id="nw" step="0.1" value="0"></div>
+        <div class="col"><label>خصم ر</label><input type="number" id="nh" step="0.1" value="0"></div>
+        <div class="col"><label>زجاج ع</label><input type="number" id="ngw" step="0.1" value="0"></div>
+        <div class="col"><label>زجاج ر</label><input type="number" id="ngh" step="0.1" value="0"></div>
+      </div>
+      <button class="btn-emerald" onclick="adP()">حفظ ونشر القطاع</button>
+    </div>
+
+    <div class="box">
+      <h3 style="color:var(--gold-light);text-align:center;margin-bottom:8px;font-size:14px">🖼️ إضافة صورة أو PDF للكتالوج</h3>
+      <input type="text" id="medTitle" placeholder="عنوان الصورة أو ملف PDF" style="margin-bottom:6px">
+      <div class="row"><div class="col"><select id="medType"><option value="img">صورة قطاع</option><option value="pdf">ملف كتالوج PDF</option></select></div><div class="col"><input type="file" id="medFile" accept="image/*,.pdf" style="font-size:11px"></div></div>
+      <input type="text" id="medUrl" placeholder="أو ضع رابط مباشر للصورة / PDF" style="margin-bottom:7px">
+      <button class="btn-royal" onclick="addMedia()">إضافة للكتالوج</button>
+      <div id="admMedia" style="margin-top:8px"></div>
+    </div>
+
+    <div class="box">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+        <h3 style="font-size:14px">⚙️ تعديل تخصيمات القطاعات</h3>
+        <button class="qs-btn" style="border-color:#ef4444;color:#f87171" onclick="resetDefaultDB()">🔄 استعادة الافتراضي</button>
+      </div>
+      <div id="admCat"></div>
+    </div>
+  </div>
+</div>
+<div id="p6" class="pg">
+  <div class="box box-gold" style="text-align:center;line-height:1.8">
+    <h3 style="color:var(--gold-light)">دليل المملكة الشامل ـ PRO</h3>
+    <p style="font-size:12.5px;color:var(--muted)">المنظومة الهندسية المتكاملة لإدارة ورش ومصانع الألوميتال و الـ UPVC والواجهات الزجاجية وحساب التقطيع والتسعير الذكي.</p>
+    <hr style="border-color:var(--border-sub);margin:10px 0">
+    <p style="font-size:12px">تطوير وبرمجة: <b style="color:var(--gold-light)">RAMY FAROUK MAHMOUD</b></p>
+    <p style="font-size:12px">للدعم الفني وتجديد الاشتراكات: <b style="color:var(--emerald)">01019301013</b></p>
+  </div>
+</div>
+
+<div id="p7" class="pg">
+  <div class="box box-gold" style="text-align:center">
+    <h3 style="color:var(--gold-light);margin-bottom:8px;font-size:15px">📐 حاسبة الزوايا وشطرات الحوائط (Miter Saw)</h3>
+    <label>أدخل زاوية الحائط المقاسة (بالدرجات — مثال: 135 أو 90)</label>
+    <input type="number" id="angInp" placeholder="مثال: 135" oninput="calcAngleDirect(this.value)" style="margin-bottom:10px">
+    <div style="font-size:11px;color:var(--muted);margin-bottom:6px">أو احسب الزاوية بالمتر (قياس مثلث الركن):</div>
+    <div class="row">
+      <div class="col"><label>ضلع أ (سم)</label><input type="number" id="triA" placeholder="50" oninput="calcAngleFromSides()"></div>
+      <div class="col"><label>ضلع ب (سم)</label><input type="number" id="triB" placeholder="50" oninput="calcAngleFromSides()"></div>
+      <div class="col"><label>الوتر جـ (سم)</label><input type="number" id="triC" placeholder="70.7" oninput="calcAngleFromSides()"></div>
+    </div>
+    <div id="angleResult" style="background:var(--bg-sec);border:1px solid var(--border);padding:12px;border-radius:12px;margin-top:8px;font-size:13px">أدخل الزاوية أو أضلاع المثلث</div>
+    <div id="angleSvgBox" style="margin-top:10px;background:#fff;border-radius:10px;padding:6px;display:inline-block"></div>
+  </div>
+</div>
+
+<div id="p8" class="pg">
+  <div class="box box-gold">
+    <h3 style="text-align:center;color:var(--emerald);margin-bottom:8px;font-size:15px">♻️ مخزن الفضلات والبواقي (الرواجع)</h3>
+    <div class="row">
+      <div class="col"><input type="text" id="remName" placeholder="اسم القطاع (مثال: حلق PS)"></div>
+      <div class="col" style="max-width:105px"><input type="number" id="remLen" placeholder="الطول سم"></div>
+      <button class="btn-emerald" onclick="addManualRemnant()" style="width:auto;padding:10px 14px;margin:0">إضافة</button>
+    </div>
+    <div id="remnantList" style="margin-top:8px"></div>
+  </div>
+</div>
+
+<nav class="bottom-nav" id="ft">
+  <button class="nav-btn act" id="nb1" onclick="navTo(2,1)"><span class="ico">📐</span><span>المقاسات</span></button>
+  <button class="nav-btn" id="nb2" onclick="navTo(2,2)"><span class="ico">✂️</span><span>التقطيع</span></button>
+  <button class="nav-btn" id="nb3" onclick="navTo(2,3)"><span class="ico">🪟</span><span>الزجاج</span></button>
+  <button class="nav-btn" id="nb4" onclick="navTo(2,4)"><span class="ico">💰</span><span>التسعير</span></button>
+  <button class="nav-btn" id="nb5" onclick="navTo(4,0)"><span class="ico">📚</span><span>الكتالوج</span></button>
+</nav>
+
+<script>
+window.onerror = function(msg, url, line) {
+  alert("⚠️ تنبيه برمجي سطر " + line + ": " + msg);
+};
+var OWNER_HASH = "e3682e367d2d299506a2c2f1699268a731c0b3a4b00399907d44b3c02b369c65";
+var cur = 0;
+var it = new Array();
+var prjs = new Array();
+var remnants = new Array();
+var mediaCat = new Array();
+var lastRemnants = new Array();
+var lastGlassSummary = new Array();
+var notifs = new Array();
+var marketPrices = { tonW: 185000, tonC: 205000, upvcBar: 850, glassS: 320, glassD: 750, hwHinge: 180, hwSlide: 150, steelM: 45, screen: 250 };
+var cloudCfg = { url: "", key: "" };
+var unitMode = "cm";
+var curFilter = "all";
+var curCo = "all";
+var catCoFilter = "all";
+var priceMode = "bars";
+var wsLogo = "";
+var cadCells = new Array("hingeR");
+function ge(id) { return document.getElementById(id); }
+
+function showToast(msg) {
+  var t = ge("toastMsg");
+  if (!t) return;
+  t.innerText = msg;
+  t.style.display = "block";
+  clearTimeout(window._tTimer);
+  window._tTimer = setTimeout(function() { t.style.display = "none"; }, 2600);
+}
+
+function pushNotif(txt) {
+  notifs.unshift({ txt: txt, dt: new Date().toLocaleTimeString("ar-EG", { hour: "2-digit", minute: "2-digit" }), read: false });
+  if (notifs.length > 20) notifs = notifs.slice(0, 20);
+  try { localStorage.setItem("kg_notifs", JSON.stringify(notifs)); } catch (e) {}
+  renderNotifs();
+}
+
+function renderNotifs() {
+  var list = ge("notifList"), dot = ge("notifDot");
+  if (!list || !dot) return;
+  var unread = 0, html = "";
+  for (var i = 0; i < notifs.length; i++) {
+    var n = notifs.at(i);
+    if (!n.read) unread++;
+    html += "<div style='padding:7px;border-bottom:1px solid var(--border-sub);background:" + (n.read ? "transparent" : "rgba(212,175,55,0.08)") + "'>";
+    html += "<div style='color:var(--text)'>" + n.txt + "</div>";
+    html += "<div style='font-size:9.5px;color:var(--muted)'>" + n.dt + "</div></div>";
+  }
+  list.innerHTML = html || "<div style='text-align:center;color:var(--muted);padding:10px'>لا توجد إشعارات حالياً</div>";
+  dot.innerText = unread;
+  dot.style.display = unread > 0 ? "inline-block" : "none";
+}
+
+function toggleNotif() {
+  var p = ge("notifPanel");
+  if (!p) return;
+  p.style.display = (p.style.display === "block") ? "none" : "block";
+  ge("mn").style.display = "none";
+}
+
+function markNotifsRead() {
+  for (var i = 0; i < notifs.length; i++) notifs.at(i).read = true;
+  try { localStorage.setItem("kg_notifs", JSON.stringify(notifs)); } catch (e) {}
+  renderNotifs();
+}
+
+function sendAdminNotif() {
+  var txt = ge("admNotifTxt").value.trim();
+  if (!txt) return;
+  pushNotif("📢 إدارة البرنامج: " + txt);
+  ge("admNotifTxt").value = "";
+  showToast("تم نشر الإشعار في الجرس ✓");
+}
+
+function speakCut(text) {
+  try {
+    if (!("speechSynthesis" in window)) { alert(text); return; }
+    window.speechSynthesis.cancel();
+    var u = new SpeechSynthesisUtterance(text);
+    u.lang = "ar-EG";
+    u.rate = 0.92;
+    window.speechSynthesis.speak(u);
+    showToast("🔊 جاري قراءة المقاسات...");
+  } catch (e) { alert(text); }
+}
+
+function setTheme(th) {
+  document.body.classList.remove("theme-sapphire", "theme-emerald", "light-mode");
+  if (th === "sapphire") document.body.classList.add("theme-sapphire");
+  else if (th === "emerald") document.body.classList.add("theme-emerald");
+  else if (th === "light") document.body.classList.add("light-mode");
+  if (ge("themeSelect")) ge("themeSelect").value = th;
+  try { localStorage.setItem("kg_theme_v4", th); } catch (e) {}
+}
+
+function makeCode() {
+  var days = parseInt(ge("subPlan").value) || 30;
+  var ph = ge("subTargetPhone").value.trim().replace(/\D/g, "");
+  var phTag = ph.length >= 4 ? ph.slice(-4) : "0000";
+  var expTs = (days >= 9999) ? 9999999999999 : (Date.now() + days * 86400000);
+  var raw = days + "|" + phTag + "|" + expTs;
+  var sig = 0;
+  for (var i = 0; i < raw.length; i++) sig = ((sig << 5) - sig + raw.charCodeAt(i) + 158032) | 0;
+  var token = btoa(raw + "|" + Math.abs(sig).toString(36).toUpperCase()).replace(/=/g, "");
+  ge("genCodeBox").style.display = "block";
+  ge("genCodeVal").innerText = "MK-" + token;
+}
+
+function copyGenCode() {
+  var txt = ge("genCodeVal").innerText;
+  navigator.clipboard.writeText(txt).then(function() { showToast("تم نسخ الكود ✓"); }).catch(function() { alert(txt); });
+}
+
+function validateSubscription(code, phone) {
+  if (!code) return { ok: false, msg: "يرجى إدخال كود الاشتراك" };
+  code = code.trim();
+  if (code === "MK-2030-PRO" || code === "ALU-2030" || code === "158032") return { ok: true, label: "اشتراك دائم PRO" };
+  if (code.indexOf("TRIAL-") === 0) {
+    var partsT = code.split("-");
+    var expT = parseInt(partsT.at(1)) || 0;
+    if (Date.now() < expT) return { ok: true, label: "تجريبي (" + Math.ceil((expT - Date.now()) / 86400000) + " أيام)" };
+    return { ok: false, msg: "انتهت فترة التجربة المجانية (3 أيام)." };
+  }
+  if (code.indexOf("MK-") === 0) {
+    try {
+      var parts = atob(code.slice(3)).split("|");
+      if (parts.length === 4) {
+        var days = parseInt(parts.at(0)), phTag = parts.at(1), expTs = parseInt(parts.at(2)), sigIn = parts.at(3);
+        var raw = days + "|" + phTag + "|" + expTs, sig = 0;
+        for (var i = 0; i < raw.length; i++) sig = ((sig << 5) - sig + raw.charCodeAt(i) + 158032) | 0;
+        if (Math.abs(sig).toString(36).toUpperCase() !== sigIn) return { ok: false, msg: "كود الاشتراك غير صحيح!" };
+        var cleanPh = (phone || "").replace(/\D/g, "");
+        if (phTag !== "0000" && cleanPh.slice(-4) !== phTag) return { ok: false, msg: "هذا الكود مخصص لرقم هاتف آخر!" };
+        if (Date.now() > expTs) return { ok: false, msg: "انتهت صلاحية الاشتراك." };
+        return { ok: true, label: "نشط (" + (days >= 9999 ? "مدى الحياة" : Math.ceil((expTs - Date.now()) / 86400000) + " يوم") + ")" };
+      }
+    } catch (e) {}
+  }
+  return { ok: false, msg: "كود التفعيل غير صالح. للدعم: 01019301013" };
+}
+function activateApp() {
+  var n = ge("regName").value.trim(), p = ge("regPhone").value.trim(), c = ge("regCode").value.trim();
+  if (!n || !p) { ge("authErr").innerText = "يرجى إدخال اسم الورشة ورقم الهاتف."; return; }
+  var res = validateSubscription(c, p);
+  if (!res.ok) { ge("authErr").innerText = res.msg; return; }
+  var u = { n: n, p: p, c: c, addr: "" };
+  try { localStorage.setItem("kg_auth", JSON.stringify(u)); } catch (e) {}
+  loadAuth(u, res.label);
+  showToast("مرحباً بك في دليل المملكة الشامل ـ PRO ✓");
+}
+
+function startTrial() {
+  var n = ge("regName").value.trim() || "ورشة ضيف", p = ge("regPhone").value.trim() || "01000000000";
+  var used = localStorage.getItem("kg_trial_used"), c = used ? used : ("TRIAL-" + (Date.now() + 3 * 86400000));
+  var res = validateSubscription(c, p);
+  if (!res.ok) { ge("authErr").innerText = res.msg; return; }
+  try { localStorage.setItem("kg_trial_used", c); } catch (e) {}
+  var u = { n: n, p: p, c: c, addr: "" };
+  try { localStorage.setItem("kg_auth", JSON.stringify(u)); } catch (e) {}
+  loadAuth(u, res.label);
+  showToast("تم تفعيل التجربة المجانية 3 أيام ✓");
+}
+
+function loadAuth(u, subLabel) {
+  ge("authGate").classList.add("unlocked");
+  ge("pt").innerText = u.n;
+  ge("uName").value = u.n;
+  ge("uPhone").value = u.p;
+  ge("uCode").value = u.c;
+  if (u.addr) ge("uAddr").value = u.addr;
+  if (subLabel) {
+    ge("subBadge").innerText = subLabel;
+    ge("subInfoBox").innerText = "حالة الاشتراك: " + subLabel + " ✓";
+  }
+  updateCloudBadge();
+}
+
+function logoutApp() {
+  try { localStorage.removeItem("kg_auth"); } catch (e) {}
+  ge("authGate").classList.remove("unlocked");
+  ge("mn").style.display = "none";
+}
+
+function loadMarketInputs() {
+  if (ge("mkTonW")) ge("mkTonW").value = marketPrices.tonW;
+  if (ge("mkTonC")) ge("mkTonC").value = marketPrices.tonC;
+  if (ge("mkUpvcBar")) ge("mkUpvcBar").value = marketPrices.upvcBar;
+  if (ge("mkGlassS")) ge("mkGlassS").value = marketPrices.glassS;
+  if (ge("mkGlassD")) ge("mkGlassD").value = marketPrices.glassD;
+  if (ge("mkHwHinge")) ge("mkHwHinge").value = marketPrices.hwHinge;
+  if (ge("mkHwSlide")) ge("mkHwSlide").value = marketPrices.hwSlide;
+  if (ge("mkSteelM")) ge("mkSteelM").value = marketPrices.steelM;
+  if (ge("mkScreen")) ge("mkScreen").value = marketPrices.screen;
+}
+
+function saveMarketPrices(notifyUser) {
+  marketPrices.tonW = parseFloat(ge("mkTonW").value) || 185000;
+  marketPrices.tonC = parseFloat(ge("mkTonC").value) || 205000;
+  marketPrices.upvcBar = parseFloat(ge("mkUpvcBar").value) || 850;
+  marketPrices.glassS = parseFloat(ge("mkGlassS").value) || 320;
+  marketPrices.glassD = parseFloat(ge("mkGlassD").value) || 750;
+  marketPrices.hwHinge = parseFloat(ge("mkHwHinge").value) || 180;
+  marketPrices.hwSlide = parseFloat(ge("mkHwSlide").value) || 150;
+  marketPrices.steelM = parseFloat(ge("mkSteelM").value) || 45;
+  marketPrices.screen = parseFloat(ge("mkScreen").value) || 250;
+  try { localStorage.setItem("kg_market", JSON.stringify(marketPrices)); } catch (e) {}
+  if (notifyUser) {
+    pushNotif("📈 تم تحديث بورصة الأسعار: طن الألومنيوم " + marketPrices.tonW.toLocaleString() + " ج.م | عود UPVC " + marketPrices.upvcBar + " ج.م");
+    showToast("تم حفظ أسعار السوق وإرسال إشعار ✓");
+  }
+}
+
+function applyMarketToQuote() {
+  var p = DB.at(cur) || DB.at(0);
+  if (p.isUPVC) {
+    ge("pr1").value = marketPrices.upvcBar;
+    ge("pr2").value = marketPrices.upvcBar;
+    ge("pr3").value = Math.round(marketPrices.upvcBar * 0.45);
+  } else {
+    ge("tonPr").value = marketPrices.tonW;
+    var kgPr = marketPrices.tonW / 1000;
+    var barWt = (p.wt || 1.2) * 6.5;
+    ge("pr1").value = Math.round(barWt * kgPr);
+    ge("pr2").value = Math.round(barWt * 1.15 * kgPr);
+    ge("pr3").value = Math.round(barWt * 0.55 * kgPr);
+  }
+  ge("pr4").value = marketPrices.glassS;
+  var estHw = 0;
+  for (var i = 0; i < it.length; i++) {
+    var x = it.at(i), prf = DB.at(x.pIdx) || DB.at(0), lf = x.leaves || prf.l || 1;
+    estHw += (prf.g === "slide" ? marketPrices.hwSlide : marketPrices.hwHinge) * lf * x.c;
+    if (x.flyScreen) estHw += marketPrices.screen * x.c;
+  }
+  ge("pr5").value = estHw;
+  run();
+  showToast("⚡ تم تطبيق أسعار البورصة على المقايسة ✓");
+}
+
+function saveDefaultPrices() {
+  var defPr = {
+    tonPr: ge("tonPr").value,
+    pr1: ge("pr1").value,
+    pr2: ge("pr2").value,
+    pr3: ge("pr3").value,
+    pr4: ge("pr4").value,
+    pr5: ge("pr5").value,
+    pr6: ge("pr6").value,
+    sqmSellPr: ge("sqmSellPr").value
+  };
+  try { localStorage.setItem("kg_def_pr", JSON.stringify(defPr)); } catch (e) {}
+  showToast("💾 تم تثبيت هذه الأسعار كافتراضي للورشة ✓");
+}
+var DEFAULT_DB = new Array(
+  {n:"PS صغير مفصلي (4800)",co:"السلام",g:"hinge",l:1,w:-4.8,h:-4.8,sgw:-3.2,sgh:-3.2,wt:1.15,spec:"عرض الحلق 48مم | تخانة 1.3مم | زجاج حتى 20مم"},
+  {n:"PS كبير مفصلي قلاب (5600)",co:"السلام",g:"hinge",l:1,w:-5.6,h:-5.6,sgw:-3.4,sgh:-3.4,wt:1.55,spec:"قلاب ثقيل بمقصات استلس | حلق 56مم"},
+  {n:"PS 100 باب 2 ضلفة متقابلة",co:"السلام",g:"hinge",l:2,w:-6.2,h:-3.5,sgw:-4.0,sgh:-6.0,wt:1.95,spec:"أبواب رئيسية مزدوجة | تخانة 1.8مم"},
+  {n:"قواطيع وثابت PS (Fixed)",co:"السلام",g:"cw",l:1,w:-4.8,h:-4.8,sgw:-2.4,sgh:-2.4,isCW:1,wt:1.25,spec:"برواز ثابت بدون ضلفة للقواطيع والواجهات"},
+  {n:"سوناتا 45 أبواب مفصلية (SH 45)",co:"الشريف",g:"hinge",l:1,w:-5.8,h:-3.6,sgw:-4.5,sgh:-6.5,wt:1.80,spec:"أبواب سوناتا بمجرى أوروبي وكالون مالتي"},
+  {n:"تانجو 60 جرار 4 ضلف (Tango)",co:"الشريف",g:"slide",l:4,w:5.6,h:-7.4,sgw:-11.9,sgh:-4.6,wt:1.50,spec:"جرار 4 ضلف متقابلة | سكة 60مم"},
+  {n:"فولكانو 120 جرار 4 ضلف",co:"فولكانو",g:"slide",l:4,w:7.2,h:-8.0,sgw:-13.0,sgh:-4.6,wt:1.85,spec:"جرار 4 ضلف عازل للواجهات الكبيرة"},
+  {n:"ألوميل S350 جرار 4 ضلف",co:"ألوميل",g:"slide",l:4,w:7.8,h:-7.8,sgw:-12.4,sgh:-3.8,wt:1.75,spec:"نظام ألوميل اليوناني 4 ضلف"},
+  {n:"UPVC تركي قلاب مفرد (حمامات)",co:"UPVC تركي",g:"upvc",l:1,w:-5.4,h:-5.4,sgw:-5.4,sgh:-5.4,isUPVC:1,wt:1.45,spec:"شباك قلاب للتهوية | لحام حراري +6مم"},
+  {n:"PS 4500 مفصلي",co:"السلام",g:"hinge",l:1,w:-4.5,h:-4.5,sgw:-3.3,sgh:-3.3,wt:1.10,spec:"عرض الحلق 45مم | تخانة 1.2مم"},
+  {n:"PS كبير مفصلي (5600)",co:"السلام",g:"hinge",l:1,w:-5.6,h:-5.6,sgw:-3.4,sgh:-3.4,wt:1.55,spec:"عرض الحلق 56مم | تخانة 1.6مم"},
+  {n:"PS صغير قلاب (Top Hung)",co:"السلام",g:"hinge",l:1,w:-4.8,h:-4.8,sgw:-3.2,sgh:-3.2,wt:1.15,spec:"نظام قلاب بمقصات استلس"},
+  {n:"PS 100 أبواب مفصلية",co:"السلام",g:"hinge",l:1,w:-5.6,h:-3.5,sgw:-3.9,sgh:-6.0,wt:1.85,spec:"قطاع أبواب ثقيل | تخانة 1.8مم"},
+  {n:"PS صغير جرار 2 (6600)",co:"السلام",g:"slide",l:2,w:1.5,h:-6.5,sgw:-12.0,sgh:-4.5,wt:1.20,spec:"عرض السكة 66مم | تخانة 1.3مم"},
+  {n:"PS صغير جرار 4 (6600)",co:"السلام",g:"slide",l:4,w:6.8,h:-6.5,sgw:-12.0,sgh:-4.5,wt:1.25,spec:"4 ضلف متقابلة | عرض السكة 66مم"},
+  {n:"PS 7000 جرار 2 ضلفة",co:"السلام",g:"slide",l:2,w:1.8,h:-7.0,sgw:-12.8,sgh:-4.2,wt:1.45,spec:"عرض السكة 70مم | تخانة 1.4مم"},
+  {n:"PS كبير جرار 2 (9600)",co:"السلام",g:"slide",l:2,w:2.0,h:-7.5,sgw:-13.5,sgh:-4.3,wt:1.70,spec:"عرض السكة 96مم | تخانة 1.6مم"},
+  {n:"PS كبير جرار 4 (9600)",co:"السلام",g:"slide",l:4,w:8.5,h:-7.5,sgw:-13.5,sgh:-4.3,wt:1.80,spec:"عرض السكة 96مم | 4 ضلف"},
+  {n:"كرتن وول السلام PS 200 (نظام كاب 50مم)",co:"السلام",g:"cw",l:1,w:-4.0,h:-5.0,sgw:-3.5,sgh:-3.5,isCW:1,wt:2.65,spec:"قوائم وعوارض 50مم | كاب خارجي | زجاج دبل حتى 28مم"},
+  {n:"كرتن وول السلام استركشر (Structural SG)",co:"السلام",g:"cw",l:1,w:-4.0,h:-5.0,sgw:-1.5,sgh:-1.5,isCW:1,wt:2.75,spec:"واجهات زجاجية استركشر بدون كاب | فاصل سيليكون 15مم"},
+  {n:"كرتن وول السلام كاسيت (Cassette)",co:"السلام",g:"cw",l:1,w:-4.0,h:-5.0,sgw:-2.2,sgh:-2.2,isCW:1,wt:2.90,spec:"نظام شاسيه كاسيت للزجاج الدبل الاستركشر"},
+  {n:"ضلفة قلاب كرتن وول مخفية (السلام)",co:"السلام",g:"hinge",l:1,w:-2.8,h:-2.8,sgw:-6.4,sgh:-6.4,wt:1.95,spec:"ضلفة قلاب مخفية للواجهات بمقصات استلس ثقيلة"},
+  {n:"فولكانو كرتن وول CV-35 (سليم 35مم)",co:"فولكانو",g:"cw",l:1,w:-3.5,h:-3.5,sgw:-2.2,sgh:-2.2,isCW:1,wt:2.35,spec:"عرض الوجه 35مم فقط لرؤية بانورامية"},
+  {n:"فولكانو كرتن وول CV-50 (كاب 50مم)",co:"فولكانو",g:"cw",l:1,w:-4.0,h:-5.0,sgw:-3.5,sgh:-3.5,isCW:1,wt:2.70,spec:"نظام كرتن وول 50مم عالي العزل | كاوتش EPDM"},
+  {n:"فولكانو استركشر SG-50 (بدون كاب)",co:"فولكانو",g:"cw",l:1,w:-4.0,h:-5.0,sgw:-1.6,sgh:-1.6,isCW:1,wt:2.85,spec:"واجهات فولكانو استركشر | فاصل سيليكون 16مم"},
+  {n:"ضلفة قلاب كرتن وول فولكانو (Hidden Vent)",co:"فولكانو",g:"hinge",l:1,w:-2.8,h:-2.8,sgw:-6.5,sgh:-6.5,wt:2.05,spec:"ضلفة قلاب مخفية للكرتن وول CV-50 / SG-50"},
+  {n:"جامبو جرار 2 (Jumbo 100)",co:"الشريف",g:"slide",l:2,w:0.6,h:-8.4,sgw:-13.8,sgh:-6.0,wt:1.90,spec:"عرض السكة 100مم | تخانة 1.8مم"},
+  {n:"جامبو جرار 4 (Jumbo 100)",co:"الشريف",g:"slide",l:4,w:11.5,h:-8.4,sgw:-13.8,sgh:-6.0,wt:2.00,spec:"عرض السكة 100مم | 4 ضلف"},
+  {n:"تانجو 60 جرار 2 (Tango)",co:"الشريف",g:"slide",l:2,w:0.4,h:-7.4,sgw:-11.9,sgh:-4.6,wt:1.45,spec:"عرض السكة 60مم | تصميم انسيابي"},
+  {n:"سوناتا 45 مفصلي (SH 45)",co:"الشريف",g:"hinge",l:1,w:-5.4,h:-5.4,sgw:-4.1,sgh:-4.1,wt:1.30,spec:"مجرى أوروبي | عرض 45مم"},
+  {n:"روك أبواب ثقيلة (Rock)",co:"الشريف",g:"hinge",l:1,w:-5.8,h:-3.6,sgw:-5.7,sgh:-7.9,wt:2.10,spec:"قطاع أبواب فائق المتانة"},
+  {n:"فولكانو 70 مفصلي عازل",co:"فولكانو",g:"hinge",l:1,w:-5.6,h:-5.6,sgw:-4.6,sgh:-4.6,wt:1.65,spec:"عزل حراري وصوتي | إكسسوار STAC"},
+  {n:"فولكانو 120 جرار 2 ضلفة",co:"فولكانو",g:"slide",l:2,w:0.8,h:-8.0,sgw:-13.0,sgh:-4.6,wt:1.75,spec:"عرض السكة 120مم | زجاج دبل"},
+  {n:"فولكانو كرتن وول CV-35",co:"فولكانو",g:"cw",l:1,w:-4.0,h:0,sgw:1.5,sgh:1.5,isCW:1,wt:2.35,spec:"كرتن وول سليم 35مم"},
+  {n:"ألوميل M9400 مفصلي",co:"ألوميل",g:"hinge",l:1,w:-5.2,h:-5.2,sgw:-4.3,sgh:-4.3,wt:1.50,spec:"نظام ألوميل اليوناني"},
+  {n:"ألوميل M11000 عازل حراري",co:"ألوميل",g:"hinge",l:1,w:-5.8,h:-5.8,sgw:-5.0,sgh:-5.0,wt:2.20,spec:"ثرمال بريك بولي أميد 24مم"},
+  {n:"ألوميل S350 جرار 2 ضلفة",co:"ألوميل",g:"slide",l:2,w:1.0,h:-7.8,sgw:-12.4,sgh:-3.8,wt:1.65,spec:"جرار ألوميل متطور"},
+  {n:"تكنال مفصلي (Technal)",co:"تكنال",g:"hinge",l:1,w:-5.5,h:-5.5,sgw:-4.7,sgh:-4.7,wt:1.75,spec:"نظام تكنال الفرنسي"},
+  {n:"السعد مفصلي",co:"السعد",g:"hinge",l:1,w:-4.0,h:-4.0,sgw:-2.5,sgh:-2.5,wt:0.75,spec:"قطاع اقتصادي خفيف"},
+  {n:"السعد جرار 2 ضلفة",co:"السعد",g:"slide",l:2,w:0.5,h:-5.5,sgw:-8.0,sgh:-2.5,wt:0.85,spec:"جرار اقتصادي"},
+  {n:"UPVC تركي 60مم مفصلي (3 غرف)",co:"UPVC تركي",g:"upvc",l:1,w:-5.4,h:-5.4,sgw:-5.4,sgh:-5.4,isUPVC:1,wt:1.45,spec:"Winhouse/Kompen 60mm | خصم ضلفة 5.4سم | لحام +6مم"},
+  {n:"UPVC تركي 60مم قلاب (Tilt&Turn)",co:"UPVC تركي",g:"upvc",l:1,w:-5.4,h:-5.4,sgw:-5.4,sgh:-5.4,isUPVC:1,wt:1.45,spec:"مفصلي قلاب مزدوج | إسبانيوليت 16مم"},
+  {n:"UPVC تركي 70مم عازل (5 غرف)",co:"UPVC تركي",g:"upvc",l:1,w:-6.0,h:-6.0,sgw:-5.6,sgh:-5.6,isUPVC:1,wt:1.75,spec:"70مم 5 غرف عزل | زجاج دبل حتى 32مم"},
+  {n:"UPVC تركي باب ثقيل (عتبة ألومنيوم)",co:"UPVC تركي",g:"upvc",l:1,w:-6.4,h:-4.2,sgw:-6.0,sgh:-8.2,isUPVC:1,wt:2.10,spec:"ضلفة باب 104مم | عتبة ألومنيوم 2سم"},
+  {n:"UPVC تركي جرار 2 ضلفة (2 سكة)",co:"UPVC تركي",g:"upvc",l:2,w:1.2,h:-7.2,sgw:-12.6,sgh:-4.4,isUPVC:1,wt:1.60,spec:"جرار سكة مزدوجة | عجل مزدوج"},
+  {n:"UPVC تركي جرار 4 ضلف (2 سكة)",co:"UPVC تركي",g:"upvc",l:4,w:8.4,h:-7.2,sgw:-12.6,sgh:-4.4,isUPVC:1,wt:1.65,spec:"جرار 4 ضلف متقابلة"},
+  {n:"UPVC تركي جرار 3 ضلف (3 سكة)",co:"UPVC تركي",g:"upvc",l:3,w:4.8,h:-7.2,sgw:-12.6,sgh:-4.4,isUPVC:1,wt:1.75,spec:"نظام 3 مجاري لفتح ثلثي المساحة"},
+  {n:"UPVC ألماني Rehau 60/70 مفصلي",co:"UPVC ألماني",g:"upvc",l:1,w:-5.8,h:-5.8,sgw:-5.6,sgh:-5.6,isUPVC:1,wt:1.85,spec:"Rehau Euro-Design | عزل حراري وصوتي ألماني"},
+  {n:"UPVC ألماني Deceuninck 70 عازل",co:"UPVC ألماني",g:"upvc",l:1,w:-6.0,h:-6.0,sgw:-5.8,sgh:-5.8,isUPVC:1,wt:1.90,spec:"Deceuninck Zendow 70mm"},
+  {n:"UPVC ألماني جرار رفع وجر (Lift&Slide)",co:"UPVC ألماني",g:"upvc",l:2,w:2.0,h:-8.6,sgw:-14.8,sgh:-4.4,isUPVC:1,wt:2.40,spec:"رفع وجر للواجهات الضخمة"},
+  {n:"HM مفصلي",co:"عام / ورش",g:"hinge",l:1,w:1.2,h:1.2,sgw:-0.9,sgh:-0.9,wt:0.85,spec:"قطاع الورش القياسي"},
+  {n:"ضلفة سلك ثابت / بليسيه",co:"تكميلي",g:"extra",l:1,w:-2.0,h:-2.0,sgw:0,sgh:0,wt:0.60,spec:"سلك ناموسية مع كاوتش تثبيت"},
+  {n:"شيش حصيرة ألومنيوم",co:"تكميلي",g:"extra",l:1,w:-1.0,h:18.0,sgw:0,sgh:0,isShutter:1,wt:1.30,spec:"صندوق + دليلين + شرائح فوم"},
+  {n:"فولكانو 44 مفصلي (ضلفة)",co:"فولكانو",g:"hinge",l:1,w:-3.8,h:-3.8,sgw:-8.6,sgh:-8.6,nl:0,wt:1.2},
+  {n:"فولكانو 44 مفصلي (ضلفتين)",co:"فولكانو",g:"hinge",l:2,w:-2.0,h:-3.8,sgw:-8.6,sgh:-8.6,nl:0,wt:1.25},
+  {n:"فولكانو 55 مفصلي (ضلفة)",co:"فولكانو",g:"hinge",l:1,w:-4.6,h:-4.6,sgw:-10.0,sgh:-10.0,nl:0,wt:1.65},
+  {n:"فولكانو 55 مفصلي (ضلفتين)",co:"فولكانو",g:"hinge",l:2,w:-2.6,h:-4.6,sgw:-10.0,sgh:-10.0,nl:0,wt:1.7},
+  {n:"فولكانو 55 باب مفصلي",co:"فولكانو",g:"hinge",l:1,w:-4.6,h:-2.8,sgw:-10.0,sgh:-10.0,nl:0,wt:1.8},
+  {n:"فولكانو VFS مفصلي (ضلفة)",co:"فولكانو",g:"hinge",l:1,w:-4.2,h:-4.2,sgw:-9.4,sgh:-9.4,nl:0,wt:1.35},
+  {n:"فولكانو VFS مفصلي (ضلفتين)",co:"فولكانو",g:"hinge",l:2,w:-2.4,h:-4.2,sgw:-9.4,sgh:-9.4,nl:0,wt:1.4},
+  {n:"70 ANOX مفصلي عازل (ضلفة)",co:"فولكانو",g:"hinge",l:1,w:-5.2,h:-5.2,sgw:-11.0,sgh:-11.0,nl:0,wt:1.95},
+  {n:"70 ANOX مفصلي عازل (ضلفتين)",co:"فولكانو",g:"hinge",l:2,w:-3.0,h:-5.2,sgw:-11.0,sgh:-11.0,nl:0,wt:2.0},
+  {n:"70 ANOX باب عازل",co:"فولكانو",g:"hinge",l:1,w:-5.2,h:-3.2,sgw:-11.0,sgh:-11.0,nl:0,wt:2.1},
+  {n:"70 Straight Line (ضلفة)",co:"فولكانو",g:"hinge",l:1,w:-5.0,h:-5.0,sgw:-10.8,sgh:-10.8,nl:0,wt:1.9},
+  {n:"70 Straight Line (ضلفتين)",co:"فولكانو",g:"hinge",l:2,w:-2.8,h:-5.0,sgw:-10.8,sgh:-10.8,nl:0,wt:1.95},
+  {n:"120 ANOX جرار 2 ضلفة",co:"فولكانو",g:"slide",l:2,w:-0.4,h:-8.6,sgw:-12.2,sgh:-12.2,nl:1,wt:2.05},
+  {n:"120 ANOX جرار 3 ضلفة",co:"فولكانو",g:"slide",l:3,w:4.0,h:-8.6,sgw:-12.2,sgh:-12.2,nl:1,wt:2.1},
+  {n:"120 ANOX جرار 4 ضلفة",co:"فولكانو",g:"slide",l:4,w:8.2,h:-8.6,sgw:-12.2,sgh:-12.2,nl:2,wt:2.15},
+  {n:"120 ANOX جرار 6 ضلفة",co:"فولكانو",g:"slide",l:6,w:16.5,h:-8.6,sgw:-12.2,sgh:-12.2,nl:2,wt:2.25},
+  {n:"الترا سليم جرار 2 ضلفة",co:"فولكانو",g:"slide",l:2,w:1.2,h:-7.8,sgw:-8.5,sgh:-8.5,nl:1,wt:1.6},
+  {n:"الترا سليم جرار 3 ضلفة",co:"فولكانو",g:"slide",l:3,w:5.2,h:-7.8,sgw:-8.5,sgh:-8.5,nl:1,wt:1.65},
+  {n:"الترا سليم جرار 4 ضلفة",co:"فولكانو",g:"slide",l:4,w:9.4,h:-7.8,sgw:-8.5,sgh:-8.5,nl:2,wt:1.7},
+  {n:"سليم 34 كرتن (Slim 34)",co:"فولكانو",g:"cw",l:1,w:-6.0,h:0,sgw:2.4,sgh:2.4,nl:0,isCW:1,wt:2.45},
+  {n:"كرتن فولكانو CV35",co:"فولكانو",g:"cw",l:1,w:-6.0,h:0,sgw:2.4,sgh:2.4,nl:0,isCW:1,wt:2.85},
+  {n:"Smart Curtain Wall (سمارت)",co:"فولكانو",g:"cw",l:1,w:-6.0,h:0,sgw:2.8,sgh:2.8,nl:0,isCW:1,wt:2.95}
+);
+var DB = JSON.parse(JSON.stringify(DEFAULT_DB));
+function syncCadCells() {
+  var p = DB.at(cur) || DB.at(0);
+  var cols = p.isCW ? (parseInt(ge("cwCols").value) || 1) : (parseInt(ge("customLeaves").value) || p.l || 1);
+  var rows = p.isCW ? (parseInt(ge("cwRows").value) || 1) : (parseInt(ge("cadRows").value) || 1);
+  var totalCells = cols * rows;
+  var defType = p.isCW ? "fixed" : ((p.g === "slide") ? "slide" : "hingeR");
+  while (cadCells.length < totalCells) cadCells.push(defType);
+  if (cadCells.length > totalCells) cadCells = cadCells.slice(0, totalCells);
+  drawLivePreview();
+}
+
+function cycleCadCell(idx) {
+  var types = "fixed,hingeR,hingeL,tilt,slide".split(",");
+  var curT = cadCells.at(idx) || "fixed";
+  var nextT = types.at((types.indexOf(curT) + 1) % types.length);
+  cadCells.splice(idx, 1, nextT);
+  drawLivePreview();
+}
+
+var cadColWidths = new Array();
+var cadRowHeights = new Array();
+
+function setCadColW(idx, val) {
+  cadColWidths.splice(idx, 1, parseFloat(val) || 0);
+  drawLivePreview();
+}
+
+function setCadRowH(idx, val) {
+  cadRowHeights.splice(idx, 1, parseFloat(val) || 0);
+  drawLivePreview();
+}
+
+function getCadGridSizes(W, H, cols, rows) {
+  var cArr = new Array(), rArr = new Array();
+  var usedW = 0, autoCols = 0;
+  for (var c = 0; c < cols; c++) {
+    var vW = (cadColWidths.length > c && cadColWidths.at(c) > 0) ? cadColWidths.at(c) : 0;
+    cArr.push(vW);
+    if (vW > 0) usedW += vW; else autoCols++;
+  }
+  var remW = Math.max(10, W - usedW);
+  for (var c2 = 0; c2 < cols; c2++) {
+    if (cArr.at(c2) <= 0) cArr.splice(c2, 1, remW / (autoCols || 1));
+  }
+
+  var usedH = 0, autoRows = 0;
+  for (var r = 0; r < rows; r++) {
+    var vH = (cadRowHeights.length > r && cadRowHeights.at(r) > 0) ? cadRowHeights.at(r) : 0;
+    rArr.push(vH);
+    if (vH > 0) usedH += vH; else autoRows++;
+  }
+  var remH = Math.max(10, H - usedH);
+  for (var r2 = 0; r2 < rows; r2++) {
+    if (rArr.at(r2) <= 0) rArr.splice(r2, 1, remH / (autoRows || 1));
+  }
+  return { colsW: cArr, rowsH: rArr };
+}
+
+function drawLivePreview() {
+  var box = ge("liveSvgContainer"), bar = ge("cadCellsBar"), dimsBar = ge("cadDimsBar");
+  if (!box) return;
+  var p = DB.at(cur) || DB.at(0);
+  var W = parseFloat(ge("w1").value) || 120;
+  var H = parseFloat(ge("h1").value) || 120;
+  var divT = ge("divType") ? ge("divType").value : "none";
+  var customL = ge("customLeaves") ? (parseInt(ge("customLeaves").value) || p.l || 1) : (p.l || 1);
+  var cols = p.isCW ? (parseInt(ge("cwCols").value) || 1) : (customL > 1 ? customL : (divT === "mullion" ? 2 : 1));
+  var rows = p.isCW ? (parseInt(ge("cwRows").value) || 1) : (ge("cadRows") ? (parseInt(ge("cadRows").value) || 1) : (divT === "transom" ? 2 : 1));
+  var totalCells = cols * rows;
+  var defType = p.isCW ? "fixed" : ((p.g === "slide") ? "slide" : "hingeR");
+  while (cadCells.length < totalCells) cadCells.push(defType);
+
+  var grid = getCadGridSizes(W, H, cols, rows);
+  var totW = 0, totH = 0;
+  for (var iW = 0; iW < cols; iW++) totW += grid.colsW.at(iW);
+  for (var iH = 0; iH < rows; iH++) totH += grid.rowsH.at(iH);
+
+  var svgW = 280, svgH = 180, pad = 26, drawW = svgW - pad * 2, drawH = svgH - pad * 2;
+  var strokeCol = p.isUPVC ? "#3b82f6" : (p.isCW ? "#10b981" : "#d4af37");
+  var s = "<svg width='" + svgW + "' height='" + svgH + "' viewBox='0 0 " + svgW + " " + svgH + "'>";
+  s += "<rect x='" + pad + "' y='" + pad + "' width='" + drawW + "' height='" + drawH + "' fill='rgba(56,189,248,0.12)' stroke='" + strokeCol + "' stroke-width='4' rx='2'/>";
+
+  var labelsMap = { fixed: "ثابت ⊞", hingeR: "مفصلي ◀", hingeL: "مفصلي ▶", tilt: "قلاب ▲", slide: "جرار ⇄" };
+  var chipsHtml = "", cellIdx = 0, curY = pad;
+
+  for (var rIdx = 0; rIdx < rows; rIdx++) {
+    var rRealH = grid.rowsH.at(rIdx);
+    var cellH = (rRealH / (totH || 1)) * drawH;
+    if (rIdx > 0) {
+      s += "<line x1='" + pad + "' y1='" + curY.toFixed(1) + "' x2='" + (pad + drawW) + "' y2='" + curY.toFixed(1) + "' stroke='" + strokeCol + "' stroke-width='3'/>";
+    }
+    var curX = pad;
+    for (var cIdx = 0; cIdx < cols; cIdx++) {
+      var cRealW = grid.colsW.at(cIdx);
+      var cellW = (cRealW / (totW || 1)) * drawW;
+      if (rIdx === 0 && cIdx > 0) {
+        s += "<line x1='" + curX.toFixed(1) + "' y1='" + pad + "' x2='" + curX.toFixed(1) + "' y2='" + (pad + drawH) + "' stroke='" + strokeCol + "' stroke-width='3'/>";
+      }
+      var cType = cadCells.at(cellIdx) || defType;
+      if (cType === "hingeR") {
+        s += "<polyline points='" + (curX + cellW) + "," + curY + " " + curX + "," + (curY + cellH / 2) + " " + (curX + cellW) + "," + (curY + cellH) + "' fill='none' stroke='#f3e5ab' stroke-width='1.5' stroke-dasharray='4,2'/>";
+      } else if (cType === "hingeL") {
+        s += "<polyline points='" + curX + "," + curY + " " + (curX + cellW) + "," + (curY + cellH / 2) + " " + curX + "," + (curY + cellH) + "' fill='none' stroke='#f3e5ab' stroke-width='1.5' stroke-dasharray='4,2'/>";
+      } else if (cType === "tilt") {
+        s += "<polyline points='" + curX + "," + (curY + cellH) + " " + (curX + cellW / 2) + "," + curY + " " + (curX + cellW) + "," + (curY + cellH) + "' fill='none' stroke='#38bdf8' stroke-width='1.5' stroke-dasharray='4,2'/>";
+      }
+      s += "<text x='" + (curX + cellW / 2) + "' y='" + (curY + cellH / 2 + 4) + "' fill='#f8fafc' font-size='8.5' font-weight='bold' text-anchor='middle'>" + cRealW.toFixed(0) + "×" + rRealH.toFixed(0) + "</text>";
+      chipsHtml += "<button class='cad-chip' onclick='cycleCadCell(" + cellIdx + ")'>باكية " + (cellIdx + 1) + ": <b>" + labelsMap[cType] + "</b></button>";
+      cellIdx++;
+      curX += cellW;
+    }
+    curY += cellH;
+  }
+
+  if (bar) bar.innerHTML = chipsHtml;
+  if (dimsBar) {
+    var dHtml = "";
+    if (cols > 1) {
+      dHtml += "<div class='row' style='margin-bottom:4px'>";
+      for (var dc = 0; dc < cols; dc++) {
+        var valC = (cadColWidths.length > dc && cadColWidths.at(dc) > 0) ? cadColWidths.at(dc) : "";
+        dHtml += "<div class='col'><input type='number' placeholder='عرض ع" + (dc + 1) + "' value='" + valC + "' onchange='setCadColW(" + dc + ",this.value)' style='padding:4px;font-size:11px'></div>";
+      }
+      dHtml += "</div>";
+    }
+    if (rows > 1) {
+      dHtml += "<div class='row' style='margin-bottom:0'>";
+      for (var dr = 0; dr < rows; dr++) {
+        var valR = (cadRowHeights.length > dr && cadRowHeights.at(dr) > 0) ? cadRowHeights.at(dr) : "";
+        dHtml += "<div class='col'><input type='number' placeholder='ارتفاع ر" + (dr + 1) + "' value='" + valR + "' onchange='setCadRowH(" + dr + ",this.value)' style='padding:4px;font-size:11px'></div>";
+      }
+      dHtml += "</div>";
+    }
+    dimsBar.innerHTML = dHtml;
+  }
+
+  s += "<text x='" + (svgW / 2) + "' y='15' fill='#f8fafc' font-size='11' font-weight='bold' text-anchor='middle'>← " + fmtDim(W) + " →</text>";
+  s += "<text x='13' y='" + (svgH / 2) + "' fill='#f8fafc' font-size='11' font-weight='bold' text-anchor='middle' transform='rotate(-90 13," + (svgH / 2) + ")'>" + fmtDim(H) + "</text></svg>";
+  box.innerHTML = s;
+}
+
+function toggleUnit() {
+  unitMode = (unitMode === "cm") ? "mm" : "cm";
+  ge("unitBtn").innerText = (unitMode === "cm") ? "سم" : "مم";
+  drawLivePreview();
+  run();
+}
+
+function fmtDim(v) {
+  return (unitMode === "mm") ? ((v * 10).toFixed(0) + " مم") : (v.toFixed(1) + " سم");
+}
+
+function uploadLogo(inp) {
+  if (!inp || !inp.files || inp.files.length === 0) return;
+  var r = new FileReader();
+  r.onload = function(e) {
+    wsLogo = e.target.result;
+    try { localStorage.setItem("kg_logo", wsLogo); } catch (err) {}
+    showToast("تم حفظ شعار الورشة ✓");
+  };
+  r.readAsDataURL(inp.files.item(0));
+}
+
+function calcAngleDirect(deg) {
+  var a = parseFloat(deg);
+  if (isNaN(a) || a <= 10 || a >= 179) return;
+  ge("angInp").value = a.toFixed(1);
+  var cutHalf = a / 2, sawTilt = 90 - cutHalf;
+  ge("angleResult").innerHTML = "<div style='font-size:13px;color:var(--gold-light)'>زاوية الحائط المقاسة: <b>" + a.toFixed(1) + "°</b></div><div style='font-size:16px;color:var(--emerald);margin:4px 0'>زاوية القص على المنشار: <b>" + cutHalf.toFixed(2) + "°</b></div><div style='font-size:12px;color:var(--muted)'>إمالة تدريج المنشار: <b>" + sawTilt.toFixed(2) + "°</b></div>";
+  var rad = (a * Math.PI) / 180, x1 = 110, y1 = 85, len = 65;
+  var x2 = x1 + len, y2 = y1, x3 = x1 + len * Math.cos(rad), y3 = y1 - len * Math.sin(rad);
+  var xm = x1 + (len * 0.8) * Math.cos(rad / 2), ym = y1 - (len * 0.8) * Math.sin(rad / 2);
+  if (ge("angleSvgBox")) {
+    ge("angleSvgBox").innerHTML = "<svg width='200' height='100' viewBox='0 0 200 100'><line x1='" + x1 + "' y1='" + y1 + "' x2='" + x2 + "' y2='" + y2 + "' stroke='#0f172a' stroke-width='5'/><line x1='" + x1 + "' y1='" + y1 + "' x2='" + x3.toFixed(1) + "' y2='" + y3.toFixed(1) + "' stroke='#0f172a' stroke-width='5'/><line x1='" + x1 + "' y1='" + y1 + "' x2='" + xm.toFixed(1) + "' y2='" + ym.toFixed(1) + "' stroke='#ef4444' stroke-width='2' stroke-dasharray='4,2'/><text x='15' y='22' font-size='11' font-weight='bold' fill='#059669'>قص: " + cutHalf.toFixed(1) + "°</text></svg>";
+  }
+}
+
+function calcAngleFromSides() {
+  var a = parseFloat(ge("triA").value) || 0, b = parseFloat(ge("triB").value) || 0, c = parseFloat(ge("triC").value) || 0;
+  if (a <= 0 || b <= 0 || c <= 0 || (a + b <= c)) return;
+  calcAngleDirect(Math.acos(Math.max(-1, Math.min(1, (a * a + b * b - c * c) / (2 * a * b)))) * (180 / Math.PI));
+}
+function saveCloudConfig() {
+  cloudCfg.url = ge("cloudUrl").value.trim();
+  cloudCfg.key = ge("cloudKey").value.trim();
+  try { localStorage.setItem("kg_cloud", JSON.stringify(cloudCfg)); } catch (e) {}
+  updateCloudBadge();
+  showToast("تم حفظ إعدادات السحابة ✓");
+  syncCloud(true);
+}
+
+function updateCloudBadge() {
+  var b = ge("cloudStatus");
+  if (!b) return;
+  if (cloudCfg.url && cloudCfg.url.length > 22) {
+    b.innerText = "☁️ متصل";
+    b.style.color = "#34d399";
+  } else {
+    b.innerText = "محلي";
+  }
+}
+
+function syncCloud(manual) {
+  if (!cloudCfg.url || cloudCfg.url.length <= 22) {
+    if (manual) alert("أدخل رابط Supabase من لوحة المالك أولاً.");
+    return;
+  }
+  var phone = ge("uPhone").value.trim();
+  if (!phone) return;
+  ge("cloudStatus").innerText = "⏳ رفع...";
+  fetch(cloudCfg.url + "?on_conflict=phone", {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+      "apikey": cloudCfg.key,
+      "Authorization": "Bearer " + cloudCfg.key,
+      "Prefer": "resolution=merge-duplicates"
+    },
+    body: JSON.stringify({
+      workshop: ge("uName").value,
+      phone: phone,
+      projects: prjs,
+      catalog_count: DB.length,
+      updated_at: new Date().toISOString()
+    })
+  })
+  .then(function(res) {
+    if (!res.ok) throw new Error();
+    updateCloudBadge();
+    if (manual) showToast("تمت المزامنة السحابية ✓");
+  })
+  .catch(function() {
+    ge("cloudStatus").innerText = "⚠️ محلي";
+    if (manual) alert("تعذر الاتصال بالسحابة.");
+  });
+}
+
+function pullCloud() {
+  if (!cloudCfg.url || cloudCfg.url.length <= 22) return;
+  var phone = ge("uPhone").value.trim();
+  if (!phone) { alert("أدخل رقم الهاتف أولاً."); return; }
+  fetch(cloudCfg.url + "?phone=eq." + encodeURIComponent(phone) + "&select=*", {
+    headers: { "apikey": cloudCfg.key, "Authorization": "Bearer " + cloudCfg.key }
+  })
+  .then(function(r) { return r.json(); })
+  .then(function(rows) {
+    if (rows && rows.length > 0 && rows.at(0).projects) {
+      prjs = rows.at(0).projects;
+      try { localStorage.setItem("kg_pr", JSON.stringify(prjs)); } catch (e) {}
+      rl();
+      showToast("تمت استعادة المشاريع ✓");
+    } else {
+      alert("لا توجد مشاريع على السحابة لهذا الرقم.");
+    }
+  })
+  .catch(function() { alert("تعذر الاتصال بالسحابة."); });
+}
+
+function exportBackup() {
+  var a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([JSON.stringify({ DB: DB, prjs: prjs, remnants: remnants, marketPrices: marketPrices })], { type: "application/json" }));
+  a.download = "Mamlaka_Pro_Backup.json";
+  a.click();
+}
+
+function importBackup(inp) {
+  if (!inp || !inp.files || inp.files.length === 0) return;
+  var r = new FileReader();
+  r.onload = function(e) {
+    try {
+      var obj = JSON.parse(e.target.result);
+      if (obj.DB) DB = obj.DB;
+      if (obj.prjs) prjs = obj.prjs;
+      if (obj.remnants) remnants = obj.remnants;
+      if (obj.marketPrices) { marketPrices = obj.marketPrices; loadMarketInputs(); }
+      rl();
+      run();
+      showToast("تمت الاستعادة بنجاح ✓");
+    } catch (err) {
+      alert("ملف غير صالح.");
+    }
+  };
+  r.readAsText(inp.files.item(0));
+}
+
+function tm() {
+  var m = ge("mn");
+  m.style.display = (m.style.display === "block") ? "none" : "block";
+  if (ge("notifPanel")) ge("notifPanel").style.display = "none";
+}
+
+function setFilter(f) {
+  curFilter = f;
+  var list = "all,hinge,slide,cw,upvc,extra".split(",");
+  for (var i = 0; i < list.length; i++) {
+    var bn = list.at(i);
+    if (ge("cf_" + bn)) ge("cf_" + bn).className = (bn === f) ? "cf-btn act" : "cf-btn";
+  }
+  rl();
+}
+
+function setCo(co) { curCo = co; rl(); }
+function setCatCo(co) { catCoFilter = co; rl(); }
+
+function setPriceMode(m) {
+  priceMode = m;
+  ge("pmBarsBtn").className = (m === "bars") ? "cf-btn act" : "cf-btn";
+  ge("pmSqmBtn").className = (m === "sqm") ? "cf-btn act" : "cf-btn";
+  ge("barsPricePanel").style.display = (m === "bars") ? "block" : "none";
+  ge("sqmPricePanel").style.display = (m === "sqm") ? "block" : "none";
+  run();
+}
+
+function sp(i) {
+  cur = i;
+  var p = DB.at(i);
+  ge("csn").innerText = p.n + " (" + (p.co || "عام") + ")";
+  if (ge("profQuickSpec")) {
+    ge("profQuickSpec").innerText = "تخصيم الضلفة: " + p.w + " / " + p.h + " | الزجاج: " + p.sgw + " / " + p.sgh + " | الوزن: " + p.wt + " كجم/م";
+  }
+  if (ge("customLeaves")) ge("customLeaves").value = p.l || 1;
+  cadCells = new Array();
+  syncCadCells();
+  ge("cwOptions").style.display = (p.isCW) ? "block" : "none";
+  ge("stdDivOptions").style.display = (p.isCW) ? "none" : "block";
+  rl();
+}
+
+function fillQ(w, h) {
+  ge("w1").value = w;
+  ge("h1").value = h;
+  drawLivePreview();
+}
+
+function navTo(pageNum, tabNum) {
+  go(pageNum);
+  if (pageNum === 2 && tabNum > 0) {
+    for (var i = 1; i <= 5; i++) {
+      if (ge("s" + i)) ge("s" + i).style.display = (i === tabNum) ? "block" : "none";
+    }
+  }
+  for (var n = 1; n <= 5; n++) {
+    if (ge("nb" + n)) ge("nb" + n).className = "nav-btn";
+  }
+  if (pageNum === 4 && ge("nb5")) ge("nb5").className = "nav-btn act";
+  else if (pageNum === 2 && tabNum > 0 && ge("nb" + tabNum)) ge("nb" + tabNum).className = "nav-btn act";
+}
+
+function go(n) {
+  var t = "بيانات الورشة,دليل المملكة الشامل ـ PRO,المشاريع المحفوظة,الكتالوج الفني,لوحة المالك,حول البرنامج,حاسبة الزوايا,مخزن الفضلات,بورصة الأسعار اليومية".split(",");
+  ge("pt").innerText = (n == 2 && ge("uName").value) ? ge("uName").value : t.at(n - 1);
+  if (ge("kpiStrip")) ge("kpiStrip").style.display = (n == 2) ? "grid" : "none";
+  for (var i = 1; i <= 9; i++) {
+    if (ge("p" + i)) ge("p" + i).style.display = (i == n) ? "block" : "none";
+  }
+  ge("mn").style.display = "none";
+  if (ge("notifPanel")) ge("notifPanel").style.display = "none";
+  if (n === 5 && cloudCfg.url) {
+    ge("cloudUrl").value = cloudCfg.url;
+    ge("cloudKey").value = cloudCfg.key;
+  }
+  if (n === 9) loadMarketInputs();
+  rl();
+}
+
+function addMedia() {
+  var title = ge("medTitle").value.trim() || "ملف كتالوج";
+  var type = ge("medType").value;
+  var url = ge("medUrl").value.trim();
+  var fileInput = ge("medFile");
+  if (fileInput && fileInput.files && fileInput.files.length > 0) {
+    var file = fileInput.files.item(0);
+    var reader = new FileReader();
+    reader.onload = function(e) {
+      mediaCat.unshift({ title: title, type: (file.type.indexOf("pdf") !== -1 ? "pdf" : "img"), data: e.target.result });
+      saveMedia();
+      pushNotif("📂 تم إضافة ملف كتالوج جديد: " + title);
+    };
+    reader.readAsDataURL(file);
+  } else if (url) {
+    mediaCat.unshift({ title: title, type: type, data: url });
+    saveMedia();
+    pushNotif("📂 تم إضافة ملف كتالوج جديد: " + title);
+  } else {
+    alert("اختر ملفاً أو ضع رابطاً.");
+  }
+}
+
+function saveMedia() {
+  try { localStorage.setItem("kg_med", JSON.stringify(mediaCat)); } catch (e) {}
+  ge("medTitle").value = "";
+  ge("medUrl").value = "";
+  ge("medFile").value = "";
+  rl();
+}
+
+function dlMedia(idx) {
+  mediaCat.splice(idx, 1);
+  try { localStorage.setItem("kg_med", JSON.stringify(mediaCat)); } catch (e) {}
+  rl();
+}
+function rl() {
+  var b = "", c = "", ac = "", am = "", ph = "", coHtml = "", catCoHtml = "", builtinCatHtml = "";
+  var companies = "all,السلام,الشريف,فولكانو,ألوميل,تكنال,السعد,UPVC تركي,UPVC ألماني,عام / ورش,تكميلي".split(",");
+  for (var k = 0; k < companies.length; k++) {
+    var cn = companies.at(k);
+    coHtml += "<button class='" + ((curCo === cn) ? "co-btn act" : "co-btn") + "' onclick='setCo(\"" + cn + "\")'>" + (cn === "all" ? "كل الشركات" : cn) + "</button>";
+    catCoHtml += "<button class='" + ((catCoFilter === cn) ? "co-btn act" : "co-btn") + "' onclick='setCatCo(\"" + cn + "\")'>" + (cn === "all" ? "كل الشركات" : cn) + "</button>";
+  }
+  if (ge("coFilterBar")) ge("coFilterBar").innerHTML = coHtml;
+  if (ge("catCoBar")) ge("catCoBar").innerHTML = catCoHtml;
+
+  var q = ge("profSearch") ? ge("profSearch").value.trim().toLowerCase() : "";
+  for (var i = 0; i < DB.length; i++) {
+    var p = DB.at(i);
+    if ((curFilter === "all" || p.g === curFilter) && (curCo === "all" || (p.co || "").indexOf(curCo) !== -1) && (!q || p.n.toLowerCase().indexOf(q) !== -1 || (p.co || "").toLowerCase().indexOf(q) !== -1)) {
+      var uCls = (p.isUPVC ? "sb upvc-btn" : "sb") + (i === cur ? " sel" : "");
+      b += "<button class='" + uCls + "' onclick='sp(" + i + ")'><span class='co-tag'>" + (p.co || "عام") + "</span>" + p.n + "</button>";
+    }
+    if (catCoFilter === "all" || (p.co || "").indexOf(catCoFilter) !== -1) {
+      var secSvg = p.isUPVC
+        ? "<svg width='44' height='44' viewBox='0 0 50 50'><rect x='8' y='8' width='34' height='34' rx='3' fill='none' stroke='#3b82f6' stroke-width='3'/><line x1='8' y1='20' x2='42' y2='20' stroke='#3b82f6' stroke-width='2'/><line x1='8' y1='30' x2='42' y2='30' stroke='#3b82f6' stroke-width='2'/></svg>"
+        : "<svg width='44' height='44' viewBox='0 0 50 50'><path d='M10 10 H40 V25 H30 V40 H20 V25 H10 Z' fill='rgba(212,175,55,0.18)' stroke='#d4af37' stroke-width='2.5'/></svg>";
+      builtinCatHtml += "<div class='pl' style='display:flex;gap:10px;align-items:center'>" + secSvg + "<div style='flex:1'><span class='badge-co'>" + (p.co || "عام") + "</span> <b>" + p.n + "</b><div style='font-size:10.5px;color:var(--muted);margin-top:2px'>" + (p.spec || "") + "</div><div style='font-size:10px;color:var(--emerald);margin-top:2px'>تخصيم ضلفة: (" + p.w + " / " + p.h + ") | زجاج: (" + p.sgw + " / " + p.sgh + ") | وزن: " + p.wt + " كجم/م</div></div><button class='qs-btn' onclick='sp(" + i + ");navTo(2,1)'>استخدام</button></div>";
+    }
+    ac += "<div class='pl'>" + p.n + " (" + (p.co || "عام") + ") <button onclick='dlProf(" + i + ")' style='background:#ef4444;color:#fff;padding:2px 7px;float:left'>حذف</button><div class='row' style='margin-top:6px'><div class='col'><label>ع</label><input type='number' step='0.1' value='" + p.w + "' onchange='edProf(" + i + ",1,this.value)'></div><div class='col'><label>ر</label><input type='number' step='0.1' value='" + p.h + "' onchange='edProf(" + i + ",2,this.value)'></div><div class='col'><label>ز.ع</label><input type='number' step='0.1' value='" + (p.sgw || 0) + "' onchange='edProf(" + i + ",3,this.value)'></div><div class='col'><label>ز.ر</label><input type='number' step='0.1' value='" + (p.sgh || 0) + "' onchange='edProf(" + i + ",4,this.value)'></div><div class='col'><label>وزن</label><input type='number' step='0.05' value='" + (p.wt || 1.2) + "' onchange='edProf(" + i + ",6,this.value)'></div></div></div>";
+  }
+  for (var m = 0; m < mediaCat.length; m++) {
+    var md = mediaCat.at(m);
+    c += "<div class='box' style='text-align:center'><b>" + md.title + "</b><br>" + (md.type === "pdf" ? "<a href='" + md.data + "' target='_blank' class='btn-royal' style='display:inline-block;text-decoration:none;margin-top:6px'>📄 فتح PDF</a>" : "<img src='" + md.data + "' style='max-width:100%;border-radius:10px;margin-top:6px'>") + "</div>";
+    am += "<div style='display:flex;justify-content:space-between;padding:6px;border-bottom:1px solid var(--border-sub);font-size:11.5px'><span>" + md.title + "</span><button onclick='dlMedia(" + m + ")' style='background:#ef4444;color:#fff;padding:2px 7px'>حذف</button></div>";
+  }
+  if (ge("sBtns")) ge("sBtns").innerHTML = b;
+  if (ge("builtinCatList")) ge("builtinCatList").innerHTML = builtinCatHtml;
+  if (ge("cat")) ge("cat").innerHTML = c;
+  if (ge("admMedia")) ge("admMedia").innerHTML = am;
+  if (ge("admCat")) ge("admCat").innerHTML = ac;
+
+  var statuses = "🟡 معاينة,🔵 تقطيع,🟣 زجاج,🟢 جاهز للتركيب".split(",");
+  for (var j = 0; j < prjs.length; j++) {
+    var prItem = prjs.at(j), st = prItem.st || statuses.at(0);
+    ph += "<div style='border-bottom:1px solid var(--border-sub);padding:10px 0;display:flex;justify-content:space-between;align-items:center;font-size:12px'><div><b>" + prItem.n + "</b> (" + (prItem.it ? prItem.it.length : 0) + " بنود) — <span style='color:var(--emerald)'>" + (prItem.tot || "") + "</span><br><span style='font-size:10.5px;color:var(--muted)'>" + (prItem.dt || "") + "</span> <button onclick='cycleProjStatus(" + j + ")' style='background:var(--bg-sec);border:1px solid var(--border-sub);color:var(--text);padding:2px 7px;font-size:10px;border-radius:6px'>" + st + "</button></div><div style='display:flex;gap:4px'><button onclick='ldP(" + j + ")' style='background:var(--emerald);color:#fff;padding:6px 10px'>فتح</button> <button onclick='dlP(" + j + ")' style='background:#ef4444;color:#fff;padding:6px 9px'>X</button></div></div>";
+  }
+  if (ge("prjList")) ge("prjList").innerHTML = ph || "<div style='text-align:center;color:var(--muted);padding:15px'>لا توجد مشاريع محفوظة</div>";
+
+  var remH = "";
+  for (var r = 0; r < remnants.length; r++) {
+    var rm = remnants.at(r);
+    remH += "<div style='display:flex;justify-content:space-between;align-items:center;padding:9px;border-bottom:1px solid var(--border-sub);font-size:12px'><span>♻️ <b>" + rm.n + "</b> — <b style='color:var(--emerald)'>" + rm.l + " سم</b></span><button onclick='dlRemnant(" + r + ")' style='background:#ef4444;color:#fff;padding:4px 8px;font-size:11px'>حذف</button></div>";
+  }
+  if (ge("remnantList")) ge("remnantList").innerHTML = remH || "<div style='text-align:center;color:var(--muted);padding:15px;font-size:12px'>مخزن الفضلات فارغ.</div>";
+}
+
+function cycleProjStatus(j) {
+  var statuses = "🟡 معاينة,🔵 تقطيع,🟣 زجاج,🟢 جاهز للتركيب".split(",");
+  var prItem = prjs.at(j);
+  prItem.st = statuses.at((statuses.indexOf(prItem.st || statuses.at(0)) + 1) % statuses.length);
+  try { localStorage.setItem("kg_pr", JSON.stringify(prjs)); } catch (e) {}
+  rl();
+}
+
+function edProf(i, f, val) {
+  var v = parseFloat(val) || 0, p = DB.at(i);
+  if (f == 1) p.w = v;
+  if (f == 2) p.h = v;
+  if (f == 3) p.sgw = (v > 0 && !p.isCW) ? -v : v;
+  if (f == 4) p.sgh = (v > 0 && !p.isCW) ? -v : v;
+  if (f == 6) p.wt = v;
+  try { localStorage.setItem("kg_db", JSON.stringify(DB)); } catch (e) {}
+  rl();
+  run();
+  showToast("تم التحديث ✓");
+}
+
+function dlProf(i) {
+  if (DB.length <= 1) return;
+  DB.splice(i, 1);
+  if (cur >= DB.length) cur = 0;
+  try { localStorage.setItem("kg_db", JSON.stringify(DB)); } catch (e) {}
+  rl();
+  run();
+}
+
+function resetDefaultDB() {
+  if (confirm("استعادة القطاعات الافتراضية؟")) {
+    DB = JSON.parse(JSON.stringify(DEFAULT_DB));
+    cur = 0;
+    try { localStorage.setItem("kg_db", JSON.stringify(DB)); } catch (e) {}
+    rl();
+    run();
+    showToast("تمت الاستعادة ✓");
+  }
+}
+
+function svU() {
+  var n = ge("uName").value.trim(), p = ge("uPhone").value.trim(), c = ge("uCode").value, addr = ge("uAddr").value.trim();
+  if (n) {
+    try { localStorage.setItem("kg_auth", JSON.stringify({ n: n, p: p, c: c, addr: addr })); } catch (e) {}
+    ge("pt").innerText = n;
+  }
+  navTo(2, 1);
+}
+
+function chk() {
+  if (ge("ap").value.trim() === "158032") {
+    ge("alk").style.display = "none";
+    ge("apn").style.display = "block";
+    rl();
+    showToast("مرحباً بك في لوحة المالك 👑");
+  } else {
+    alert("الرقم السري غير صحيح!");
+  }
+}
+
+function adP() {
+  var name = ge("nn").value.trim();
+  if (!name) { alert("اكتب اسم القطاع"); return; }
+  DB.unshift({
+    n: name,
+    co: ge("nco").value.trim() || "عام / ورش",
+    g: ge("ng").value,
+    l: +ge("nl").value || 1,
+    w: +ge("nw").value || 0,
+    h: +ge("nh").value || 0,
+    sgw: +ge("ngw").value || 0,
+    sgh: +ge("ngh").value || 0,
+    wt: +ge("nwt").value || 1.2,
+    isCW: (ge("ng").value === "cw") ? 1 : 0,
+    isUPVC: (ge("ng").value === "upvc") ? 1 : 0,
+    spec: "قطاع مضاف"
+  });
+  try { localStorage.setItem("kg_db", JSON.stringify(DB)); } catch (e) {}
+  ge("nn").value = "";
+  cur = 0;
+  rl();
+  run();
+  pushNotif("➕ تم إضافة قطاع جديد للبرنامج: " + name);
+  showToast("تم إضافة القطاع ✓");
+}
+function addItems() {
+  var p = DB.at(cur), added = 0;
+  var divT = ge("divType") ? ge("divType").value : "none";
+  var gType = ge("glassType") ? ge("glassType").value : "سنجل 6 مم";
+  var cwC = ge("cwCols") ? (+ge("cwCols").value || 0) : 0;
+  var cwR = ge("cwRows") ? (+ge("cwRows").value || 0) : 0;
+  var withScreen = ge("addFlyScreen") && ge("addFlyScreen").checked ? 1 : 0;
+  var leavesFixed = ge("customLeaves") ? (parseInt(ge("customLeaves").value) || p.l || 1) : (p.l || 1);
+  var uKind = ge("unitKind") ? ge("unitKind").value : "win";
+  if ((ge("cadRows") ? (parseInt(ge("cadRows").value) || 1) : 1) > 1 && divT === "none") divT = "transom";
+
+  for (var k = 1; k <= 3; k++) {
+    var w = parseFloat(ge("w" + k).value) || 0;
+    var h = parseFloat(ge("h" + k).value) || 0;
+    var c = parseInt(ge("c" + k).value) || 1;
+    if (w > 0 && h > 0) {
+      it.push({
+        pIdx: cur,
+        pName: p.n,
+        co: p.co || "عام",
+        g: p.g,
+        isCW: p.isCW || 0,
+        isUPVC: p.isUPVC || 0,
+        isShutter: p.isShutter || 0,
+        w: w,
+        h: h,
+        c: c,
+        leaves: leavesFixed,
+        unitKind: uKind,
+        divType: divT,
+        glassType: gType,
+        cwCols: cwC,
+        cwRows: cwR,
+        flyScreen: withScreen
+      });
+      ge("w" + k).value = "";
+      ge("h" + k).value = "";
+      ge("c" + k).value = 1;
+      added++;
+    }
+  }
+  if (added === 0) { alert("أدخل العرض والارتفاع أولاً"); return; }
+  run();
+  navTo(2, 2);
+  showToast("تم حساب التقطيع والإكسسوارات ✓");
+}
+
+function dupItem(idx) {
+  it.splice(idx + 1, 0, JSON.parse(JSON.stringify(it.at(idx))));
+  run();
+  showToast("تم التكرار ✓");
+}
+
+function delItem(idx) {
+  it.splice(idx, 1);
+  run();
+}
+
+function clr() {
+  if (it.length > 0 && confirm("مسح جميع المقاسات؟")) {
+    it = new Array();
+    run();
+  }
+}
+
+function toggleCutRow(cb) {
+  var tr = cb.closest("tr");
+  if (tr) {
+    if (cb.checked) tr.classList.add("cut-done");
+    else tr.classList.remove("cut-done");
+  }
+}
+
+function getEngineeringAdvice(item, p, sW, sH) {
+  var warns = new Array();
+  if (sW > 650 || sH > 650 || item.w > 650 || item.h > 650) {
+    warns.push("⚠️ تنبيه طول: المقاس يتجاوز طول العود القياسي (6.5م).");
+  }
+  if (p.g === "hinge" && !p.isCW && sW > 95) {
+    warns.push("🛡️ نصيحة: عرض الضلفة (" + sW.toFixed(1) + " سم) كبير، يُنصح بـ 3 مفصلات.");
+  }
+  if (item.h > 225 && !p.isCW) {
+    warns.push("📐 نصيحة: الارتفاع يتجاوز 225 سم، يُفضل عارضة تقوية.");
+  }
+  return warns.length ? "<div class='eng-warn no-print'>" + warns.join("<br>") + "</div>" : "";
+}
+
+function packBars(cuts, barLen, krf) {
+  if (!cuts || cuts.length === 0) {
+    return { bars: 0, waste: 0, usedLen: 0, rems: new Array(), plan: new Array() };
+  }
+  var sorted = cuts.slice().sort(function(a, b) { return b - a; });
+  var bins = new Array(), plan = new Array(), errCount = 0, usedLen = 0;
+  for (var i = 0; i < sorted.length; i++) {
+    var len = sorted.at(i);
+    usedLen += len;
+    if (len > barLen) { errCount++; continue; }
+    var placed = false;
+    for (var j = 0; j < bins.length; j++) {
+      if (bins.at(j) >= len + krf) {
+        bins.splice(j, 1, bins.at(j) - (len + krf));
+        plan.at(j).push(len);
+        placed = true;
+        break;
+      }
+    }
+        if (!placed) {
+      bins.push(barLen - len);
+      plan.push(Array.of(len));
+    }    
+  }
+  var totalWaste = 0, usableRems = new Array();
+  for (var b = 0; b < bins.length; b++) {
+    var remVal = bins.at(b);
+    totalWaste += remVal;
+    if (remVal >= 50) usableRems.push(Math.round(remVal));
+  }
+  return { bars: bins.length + errCount, waste: Math.round(totalWaste), usedLen: usedLen, rems: usableRems, plan: plan };
+}
+function run() {
+  var barLen = parseFloat(ge("bar").value) || 650;
+  var krf = parseFloat(ge("krf").value) || 0.5;
+  var badd = parseFloat(ge("badd").value) || 8;
+  var frameCuts = new Array(), sashCuts = new Array(), barCuts = new Array();
+  var totalGlassSqm = 0, totalWeightKg = 0, totalUnits = 0;
+  var cardsHtml = "", accHtml = "", lblHtml = "", glassMap = {}, hwTotals = {};
+  lastRemnants = new Array();
+  function addHw(name, qty) { hwTotals[name] = (hwTotals[name] || 0) + qty; }
+  var chkCell = "<td class='no-print'><input type='checkbox' style='width:15px;height:15px;accent-color:#10b981' onchange='toggleCutRow(this)'></td>";
+
+  for (var i = 0; i < it.length; i++) {
+    var item = it.at(i), p = DB.at(item.pIdx) || DB.at(0), W = item.w, H = item.h, C = item.c;
+    var leaves = item.leaves || p.l || 1, isDoor = (item.unitKind === "door");
+    totalUnits += C;
+    var sqm = (W * H * C) / 10000, rowsHtml = "", unitHwList = new Array(), sW = 0, sH = 0;
+    var voiceTxt = "بند " + (i + 1) + "، " + item.pName + "، " + leaves + " ضلفة، العدد " + C + ". ";
+
+    if (p.isCW) {
+      var cwW = W + p.w, cwH = H + p.w, cols = item.cwCols || 1, rows = item.cwRows || 1;
+      var mullionQty = (cols + 1) * C, transomQty = (rows + 1) * (cols || 1) * C, cellW = cwW / (cols || 1), cellH = cwH / (rows || 1);
+      for (var m = 0; m < mullionQty; m++) frameCuts.push(cwH);
+      for (var t = 0; t < transomQty; t++) sashCuts.push(cellW);
+      var gwCW = cellW + p.sgw, ghCW = cellH + p.sgh, gQtyCW = cols * rows * C;
+      totalGlassSqm += (gwCW * ghCW * gQtyCW) / 10000;
+      totalWeightKg += ((mullionQty * cwH + transomQty * cellW) / 100) * (p.wt || 2.5);
+      rowsHtml += "<tr>" + chkCell + "<td>قوائم رأسية</td><td>" + mullionQty + "</td><td>" + fmtDim(cwH) + "</td><td><span class='b-ang'>90°</span></td></tr>";
+      rowsHtml += "<tr>" + chkCell + "<td>عوارض أفقية</td><td>" + transomQty + "</td><td>" + fmtDim(cellW) + "</td><td><span class='b-ang'>90°</span></td></tr>";
+      rowsHtml += "<tr style='background:rgba(56,189,248,0.08)'>" + chkCell + "<td>🪟 زجاج الواجهة</td><td>" + gQtyCW + "</td><td style='color:#38bdf8'>" + fmtDim(gwCW) + " × " + fmtDim(ghCW) + "</td><td>زجاج</td></tr>";
+      var gKeyCW = fmtDim(gwCW) + " × " + fmtDim(ghCW) + " (" + item.glassType + ")";
+      glassMap[gKeyCW] = (glassMap[gKeyCW] || 0) + gQtyCW;
+            for (var u = 0; u < C; u++) { barCuts.push(cwW, cwW, cwH, cwH); }
+            rowsHtml += "<tr>" + chkCell + "<td>اطار خارجى (ع × ر)</td><td>" + (2 * C) + " + " + (2 * C) + "</td><td>" + fmtDim(cwW) + " / " + fmtDim(cwH) + "</td><td><span class='b-ang'>45° / 90°</span></td></tr>";
+            var tCleats = (cols + 1) * (rows + 1) * 2 * C;
+      addHw("قطعة ألومنيوم تجميع الإطار الخارجي", 4 * C);
+      addHw("لقمة تجميع عوارض وقوائم (T-Cleat)", tCleats);
+      unitHwList.push((4 * C) + " قطعة ألومنيوم تجميع إطار", tCleats + " لقمة تجميع داخلية");
+      unitHwList.push(((cols + 1) * (rows + 1) * 2 * C) + " زاوية تجميع");
+      voiceTxt += "قوائم " + cwH.toFixed(1) + "، عوارض " + cellW.toFixed(1);
+    } else if (p.isShutter) {
+      var shW = W + p.w, shH = H + p.h;
+      for (var u = 0; u < C; u++) { frameCuts.push(shH, shH); barCuts.push(shW); }
+      totalWeightKg += (((shH * 2 + shW) * C) / 100) * (p.wt || 1.3);
+      rowsHtml += "<tr>" + chkCell + "<td>دليل شيش</td><td>" + (2 * C) + "</td><td>" + fmtDim(shH) + "</td><td><span class='b-ang'>90°</span></td></tr>";
+      rowsHtml += "<tr>" + chkCell + "<td>صندوق + طنبورة</td><td>" + C + "</td><td>" + fmtDim(shW) + "</td><td><span class='b-ang'>90°</span></td></tr>";
+      addHw("موتور / ماكينة شيش", C);
+      unitHwList.push(C + " موتور/ماكينة شيش");
+      voiceTxt += "دليل " + shH.toFixed(1) + "، صندوق " + shW.toFixed(1);
+    } else {
+      var fW = W, fH = H, bW = W + badd, bH = H + badd, weldAdd = p.isUPVC ? 0.6 : 0;
+      for (var u = 0; u < C; u++) {
+        frameCuts.push(fW + weldAdd, fW + weldAdd, fH + weldAdd, fH + weldAdd);
+        if (!p.isUPVC) barCuts.push(bW, bW, bH, bH);
+        if (item.divType === "mullion") frameCuts.push(fH - 6);
+        if (item.divType === "transom") frameCuts.push(fW - 6);
+      }
+      var angCut = (p.g === "slide") ? "90° / 45°" : "45° شطف";
+      rowsHtml += "<tr>" + chkCell + "<td>حلق عرض" + (p.isUPVC ? " (+6مم لحام)" : "") + "</td><td>" + (2 * C) + "</td><td>" + fmtDim(fW + weldAdd) + "</td><td><span class='b-ang'>" + angCut + "</span></td></tr>";
+      rowsHtml += "<tr>" + chkCell + "<td>حلق ارتفاع" + (p.isUPVC ? " (+6مم لحام)" : "") + "</td><td>" + (2 * C) + "</td><td>" + fmtDim(fH + weldAdd) + "</td><td><span class='b-ang'>" + angCut + "</span></td></tr>";
+      if (!p.isUPVC) rowsHtml += "<tr>" + chkCell + "<td>بار خارجي (ع × ر)</td><td>" + (2 * C) + " + " + (2 * C) + "</td><td>" + fmtDim(bW) + " / " + fmtDim(bH) + "</td><td><span class='b-ang'>45°</span></td></tr>";
+      if (item.divType === "mullion") rowsHtml += "<tr>" + chkCell + "<td>سؤاس رأسي وسط</td><td>" + C + "</td><td>" + fmtDim(fH - 6) + "</td><td><span class='b-ang'>90°</span></td></tr>";
+      if (item.divType === "transom") rowsHtml += "<tr>" + chkCell + "<td>عارضة أفقية</td><td>" + C + "</td><td>" + fmtDim(fW - 6) + "</td><td><span class='b-ang'>90°</span></td></tr>";
+
+      sW = ((W + p.w) / leaves) + weldAdd;
+      sH = (H + p.h) + weldAdd;
+      var sashQty = leaves * 2 * C;
+      for (var s = 0; s < sashQty; s++) sashCuts.push(sW, sH);
+      rowsHtml += "<tr>" + chkCell + "<td>ضلفة عرض (" + leaves + " ضلفة)</td><td>" + sashQty + "</td><td>" + fmtDim(sW) + "</td><td><span class='b-ang'>45°</span></td></tr>";
+      rowsHtml += "<tr>" + chkCell + "<td>ضلفة ارتفاع (" + leaves + " ضلفة)</td><td>" + sashQty + "</td><td>" + fmtDim(sH) + "</td><td><span class='b-ang'>45°</span></td></tr>";
+
+      var totLeaves = leaves * C;
+      if (p.g === "slide") {
+        var rollers = totLeaves * 2, locks = totLeaves, bumpers = totLeaves, corners = (p.isUPVC ? 0 : (4 + 4 * leaves) * C);
+        addHw("عجل جرار", rollers); addHw("سكاتة جرار", locks); addHw("مصد جرار", bumpers);
+        if (corners > 0) addHw("زاوية تجميع", corners);
+        unitHwList.push(rollers + " عجل", locks + " سكاتة", bumpers + " مصد");
+        if (corners > 0) unitHwList.push(corners + " زاوية");
+      } else {
+        var hinges = totLeaves * ((isDoor || p.wt >= 1.8) ? 3 : 2), handles = totLeaves, cornersH = (p.isUPVC ? 0 : (4 + 4 * leaves) * C);
+        addHw(isDoor ? "مفصلة باب ثقيلة" : "مفصلة شباك", hinges);
+        addHw(isDoor ? "كالون وأوكرة باب" : "مقبض / إسبانيوليت", handles);
+        if (cornersH > 0) addHw("زاوية تجميع", cornersH);
+        unitHwList.push(hinges + " مفصلة", handles + (isDoor ? " كالون وأوكرة" : " مقبض"));
+        if (cornersH > 0) unitHwList.push(cornersH + " زاوية");
+      }
+      if (p.isUPVC) {
+        var steelM = Math.ceil((((fW + fH) * 2 + (sW + sH) * 2 * leaves) * C) / 100);
+        addHw("حديد تسليح مجلفن (متر)", steelM);
+        unitHwList.push(steelM + "م حديد تسليح");
+      }
+      if (item.flyScreen) {
+        var scrW = (p.g === "slide") ? sW : (W - 2.0), scrH = (p.g === "slide") ? sH : (H - 2.0);
+        for (var sc = 0; sc < C; sc++) barCuts.push(scrW, scrW, scrH, scrH);
+        rowsHtml += "<tr style='background:rgba(16,185,129,0.08)'>" + chkCell + "<td>🕸️ ضلفة سلك مدمجة</td><td>" + (2 * C) + " + " + (2 * C) + "</td><td style='color:var(--emerald)'>" + fmtDim(scrW) + " × " + fmtDim(scrH) + "</td><td><span class='b-ang'>45°</span></td></tr>";
+        addHw("ضلفة سلك + شبك فيبر", C);
+      }
+
+      var gLeaves = leaves, gW = (W + (p.sgw || -3.5)) / gLeaves, gH = H + (p.sgh || -3.5);
+      if (item.divType === "mullion" && gLeaves === 1) { gLeaves = 2; gW = (W + (p.sgw || -3.5) - 3) / 2; }
+      if (item.divType === "transom") { gLeaves = leaves * 2; gH = (H + (p.sgh || -3.5) - 3) / 2; }
+      var gQty = gLeaves * C;
+      totalGlassSqm += (gW * gH * gQty) / 10000;
+      rowsHtml += "<tr style='background:rgba(56,189,248,0.08)'>" + chkCell + "<td>🪟 زجاج (" + item.glassType + ")</td><td>" + gQty + "</td><td style='color:#38bdf8'>" + fmtDim(gW) + " × " + fmtDim(gH) + "</td><td>زجاج</td></tr>";
+      var gKey = fmtDim(gW) + " × " + fmtDim(gH) + " (" + item.glassType + ")";
+      glassMap[gKey] = (glassMap[gKey] || 0) + gQty;
+
+      totalWeightKg += ((((fW + fH) * 2 + (sW + sH) * 2 * leaves) * C) / 100) * (p.wt || 1.2);
+      voiceTxt += "حلق عرض " + fW.toFixed(1) + "، حلق ارتفاع " + fH.toFixed(1) + "، ضلفة عرض " + sW.toFixed(1) + "، ضلفة ارتفاع " + sH.toFixed(1);
+    }
+
+    var cardCls = "card" + (p.isUPVC ? " upvc-card" : (p.isCW ? " cw-card" : ""));
+    var badgeCls = "badge-co" + (p.isUPVC ? " badge-upvc" : "");
+    cardsHtml += "<div class='" + cardCls + "'><div class='card-hdr'><div><span class='" + badgeCls + "'>" + item.co + "</span><b>" + item.pName + "</b> <span class='badge-pill'>" + leaves + " ضلفة</span><div style='font-size:11px;color:var(--muted);margin-top:3px'>المقاس: <b style='color:var(--text)'>" + fmtDim(W) + " × " + fmtDim(H) + "</b> | العدد: <span class='b1'>" + C + "</span> | المساحة: " + sqm.toFixed(2) + " م²</div></div><div class='no-print' style='display:flex;gap:4px'><button class='b-icon act-sm' onclick='speakCut(\"" + voiceTxt + "\")'>🔊</button><button class='b-icon act-sm' onclick='dupItem(" + i + ")'>📋</button><button class='b-icon act-sm' style='color:#f87171' onclick='delItem(" + i + ")'>✕</button></div></div><table class='lux-tbl'><tr><th class='no-print' style='width:28px'>قص</th><th>القطعة</th><th>العدد</th><th>المقاس</th><th>القص</th></tr>" + rowsHtml + "</table>" + getEngineeringAdvice(item, p, sW, sH) + "<div class='acc-mini'><span class='acc-pill'>🔩 الإكسسوار: " + unitHwList.join(" + ") + "</span></div></div>";
+    lblHtml += "<div class='box' style='border-right:5px solid var(--gold);margin-bottom:8px;font-size:12px'><b>🏷️ تيكيت #" + (i + 1) + "</b> | العميل: " + (ge("cname").value || "عام") + "<br>القطاع: <b>" + item.pName + "</b> (" + leaves + " ضلفة) | المقاس: <b>" + fmtDim(W) + " × " + fmtDim(H) + "</b> (العدد: " + C + ")</div>";
+  }
+  var pkF = packBars(frameCuts, barLen, krf), pkS = packBars(sashCuts, barLen, krf), pkB = packBars(barCuts, barLen, krf);
+  var totalBars = pkF.bars + pkS.bars + pkB.bars, totalUsedLen = pkF.usedLen + pkS.usedLen + pkB.usedLen, totalCapLen = totalBars * barLen;
+  var effPct = totalCapLen > 0 ? ((totalUsedLen / totalCapLen) * 100).toFixed(1) : 0;
+  if (ge("effBadgeBox")) {
+    ge("effBadgeBox").style.display = (it.length > 0) ? "block" : "none";
+    ge("effBadgeBox").innerHTML = "📊 كفاءة التقطيع: <b style='color:var(--emerald)'>" + effPct + "%</b> | الهالك: <b style='color:#f87171'>" + (100 - effPct).toFixed(1) + "%</b>";
+  }
+
+  for (var rf = 0; rf < pkF.rems.length; rf++) lastRemnants.push({ n: "حلق", l: pkF.rems.at(rf) });
+  for (var rs = 0; rs < pkS.rems.length; rs++) lastRemnants.push({ n: "ضلفة", l: pkS.rems.at(rs) });
+    for (var rb = 0; rb < pkB.rems.length; rb++) lastRemnants.push({ n: "اطار خارجى", l: pkB.rems.at(rb) });
+
+  for (var hk in hwTotals) {
+    if (Object.prototype.hasOwnProperty.call(hwTotals, hk)) {
+      accHtml += "<div style='display:flex;justify-content:space-between;padding:8px;border-bottom:1px solid var(--border-sub);font-size:12px'><span>🔩 <b>" + hk + "</b></span><span class='b1'>" + hwTotals[hk] + "</span></div>";
+    }
+  }
+  lastGlassSummary = new Array();
+  var gSumHtml = "";
+  for (var gk in glassMap) {
+    if (Object.prototype.hasOwnProperty.call(glassMap, gk)) {
+      lastGlassSummary.push(glassMap[gk] + " قطعة — " + gk);
+      gSumHtml += "<div style='display:flex;justify-content:space-between;padding:7px;border-bottom:1px solid var(--border-sub);font-size:12px'><span>🪟 <b>" + gk + "</b></span><span class='b1'>" + glassMap[gk] + " قطعة</span></div>";
+    }
+  }
+  if (ge("glassSummaryList")) ge("glassSummaryList").innerHTML = gSumHtml || "<div style='text-align:center;color:var(--muted);font-size:12px'>لا توجد مقاسات زجاج</div>";
+
+  var mapHtml = "";
+  function renderPlan(title, planArr) {
+    for (var idx = 0; idx < planArr.length; idx++) {
+      var segs = planArr.at(idx), used = 0, segHtml = "";
+      for (var s = 0; s < segs.length; s++) {
+        var val = segs.at(s), pct = (val / barLen) * 100;
+        used += val + krf;
+        segHtml += "<div class='bar-seg' style='width:" + pct.toFixed(1) + "%'>" + val.toFixed(0) + "</div>";
+      }
+      var rem = Math.max(0, barLen - used), remPct = (rem / barLen) * 100;
+      if (remPct > 2) segHtml += "<div class='bar-rem' style='width:" + remPct.toFixed(1) + "%'>" + rem.toFixed(0) + "</div>";
+      mapHtml += "<div class='bar-vis'><div style='font-size:10.5px;color:var(--muted)'>" + title + " — عود #" + (idx + 1) + " (هالك: " + rem.toFixed(0) + " سم)</div><div class='bar-track'>" + segHtml + "</div></div>";
+    }
+  }
+  renderPlan("الحلق", pkF.plan);
+  renderPlan("الضلفة", pkS.plan);
+    renderPlan("اطار خارجى", pkB.plan);
+  if (ge("barMapBox")) {
+    ge("barMapBox").style.display = (it.length > 0) ? "block" : "none";
+    ge("barMapList").innerHTML = mapHtml;
+  }
+  var sumBarsHtml = "";
+  if (it.length > 0) {
+    sumBarsHtml += "<div class='box box-gold' style='margin-bottom:10px'>";
+    sumBarsHtml += "<div style='font-size:13px;font-weight:900;color:var(--gold-light);text-align:center;margin-bottom:7px'>📦 ملخص الأعواد المطلوبة لكل قطاع (مجمّع لكل المقاسات)</div>";
+        if (pkB.bars > 0) sumBarsHtml += "<div class='pr'><span>🔸 اطار خارجى (كرتن وول):</span><span class='b1'>" + pkB.bars + " عود (" + (pkB.usedLen / 100).toFixed(2) + " م.ط)</span></div>";
+    if (pkF.bars > 0) sumBarsHtml += "<div class='pr'><span>🔹 قطاع القوائم الرأسية / الحلق:</span><span class='b1'>" + pkF.bars + " عود (" + (pkF.usedLen / 100).toFixed(2) + " م.ط)</span></div>";
+    if (pkS.bars > 0) sumBarsHtml += "<div class='pr'><span>🔹 قطاع العوارض الأفقية / الضلفة:</span><span class='b1'>" + pkS.bars + " عود (" + (pkS.usedLen / 100).toFixed(2) + " م.ط)</span></div>";
+    sumBarsHtml += "<div style='font-size:12px;color:var(--emerald);text-align:center;margin-top:7px'>إجمالي الألومنيوم الكلي: <b>" + totalBars + " عود</b> | الوزن الصافي: <b>" + totalWeightKg.toFixed(1) + " كجم</b></div>";
+    sumBarsHtml += "</div>";
+  }
+  cardsHtml = sumBarsHtml + cardsHtml;
+  ge("cutCards").innerHTML = cardsHtml || "<div class='box' style='text-align:center;color:var(--muted);padding:25px'>لا توجد مقاسات مضافة حالياً.</div>";
+  ge("accList").innerHTML = accHtml || "<div style='text-align:center;color:var(--muted)'>لا توجد إكسسوارات</div>";
+  ge("lblContainer").innerHTML = lblHtml || "<div style='text-align:center;color:var(--muted)'>لا توجد ملصقات</div>";
+
+  var totalAreaAll = 0;
+  for (var a = 0; a < it.length; a++) totalAreaAll += (it.at(a).w * it.at(a).h * it.at(a).c) / 10000;
+  if (ge("totAreaLbl")) ge("totAreaLbl").innerText = totalAreaAll.toFixed(2);
+  var tonPr = parseFloat(ge("tonPr").value) || 0;
+  if (tonPr > 0 && totalWeightKg > 0) {
+    ge("tonNote").innerText = "سعر الكيلو: " + (tonPr / 1000).toFixed(1) + " ج.م | تكلفة الوزن: " + Math.round(totalWeightKg * (tonPr / 1000)).toLocaleString() + " ج.م";
+  } else if (ge("tonNote")) {
+    ge("tonNote").innerText = "";
+  }
+
+  var materialsCost = pkF.bars * (parseFloat(ge("pr1").value) || 0) + pkS.bars * (parseFloat(ge("pr2").value) || 0) + pkB.bars * (parseFloat(ge("pr3").value) || 0) + totalGlassSqm * (parseFloat(ge("pr4").value) || 0) + (parseFloat(ge("pr5").value) || 0);
+  var grandTotal = (priceMode === "sqm") ? Math.round(totalAreaAll * (parseFloat(ge("sqmSellPr").value) || 0)) : Math.round(materialsCost + (parseFloat(ge("pr6").value) || 0));
+  var netProfit = Math.round(grandTotal - (materialsCost + (parseFloat(ge("expCost").value) || 0)));
+  var profitPct = grandTotal > 0 ? ((netProfit / grandTotal) * 100).toFixed(1) : 0;
+
+  ge("gt").innerText = grandTotal.toLocaleString();
+  ge("remPay").innerText = Math.max(0, grandTotal - (parseFloat(ge("deposit").value) || 0)).toLocaleString();
+  ge("avgSqm").innerText = (totalAreaAll > 0 ? Math.round(grandTotal / totalAreaAll) : 0).toLocaleString();
+  if (ge("netProfitVal")) {
+    ge("netProfitVal").innerText = netProfit.toLocaleString() + " ج.م";
+    ge("netProfitVal").style.color = netProfit >= 0 ? "#34d399" : "#f87171";
+    ge("profitPctVal").innerText = profitPct + "%";
+  }
+  ge("fUnits").innerText = totalUnits;
+  ge("fBars").innerText = totalBars;
+  ge("fWt").innerText = totalWeightKg.toFixed(1);
+  ge("fTot").innerText = grandTotal.toLocaleString();
+}
+
+function exportCutExcel() {
+  if (it.length === 0) { alert("لا توجد مقاسات."); return; }
+  var csv = "\uFEFFم;الشركة;اسم القطاع;العرض;الارتفاع;الضلف;العدد;الحلق;الضلفة;الزجاج\n";
+  for (var i = 0; i < it.length; i++) {
+    var x = it.at(i), p = DB.at(x.pIdx) || DB.at(0), leaves = x.leaves || p.l || 1;
+    csv += (i + 1) + ";" + x.co + ";" + x.pName + ";" + x.w + ";" + x.h + ";" + leaves + ";" + x.c + ";" + x.w + "×" + x.h + ";" + ((x.w + p.w) / leaves).toFixed(1) + "×" + (x.h + p.h).toFixed(1) + ";" + ((x.w + (p.sgw || -3.5)) / leaves).toFixed(1) + "×" + (x.h + (p.sgh || -3.5)).toFixed(1) + "\n";
+  }
+  var a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob(new Array(csv), { type: "text/csv;charset=utf-8;" }));
+  a.download = "تقطيع_دليل_المملكة_PRO.csv";
+  a.click();
+  showToast("تم تحميل ملف Excel ✓");
+}
+
+function exportQuoteExcel() {
+  if (it.length === 0) { alert("لا توجد بنود."); return; }
+  var csv = "\uFEFFدليل المملكة الشامل - PRO | عرض سعر\nالعميل:;" + (ge("cname").value || "عام") + "\nم;القطاع;الشركة;المقاس;الضلف;الكمية;المساحة\n";
+  for (var i = 0; i < it.length; i++) {
+    var x = it.at(i);
+    csv += (i + 1) + ";" + x.pName + ";" + x.co + ";" + x.w + "×" + x.h + ";" + (x.leaves || 1) + ";" + x.c + ";" + ((x.w * x.h * x.c) / 10000).toFixed(2) + "\n";
+  }
+  csv += "\n;;;;;الإجمالي:;" + ge("gt").innerText + "\n";
+  var a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob(new Array(csv), { type: "text/csv;charset=utf-8;" }));
+  a.download = "عرض_سعر_دليل_المملكة_PRO.csv";
+  a.click();
+  showToast("تم تحميل ملف Excel ✓");
+}
+
+function shareGlassWA() {
+  if (!lastGlassSummary.length) { alert("لا توجد مقاسات زجاج."); return; }
+  window.open("https://wa.me" + encodeURIComponent("*طلبية زجاج - " + (ge("uName").value || "دليل المملكة الشامل ـ PRO") + "*\n" + lastGlassSummary.join("\n")), "_blank");
+}
+
+function saveRemnantsToStock() {
+  if (!lastRemnants.length) { alert("لا توجد فضلات أكبر من 50 سم."); return; }
+  var dt = new Date().toLocaleDateString("ar-EG");
+  for (var i = 0; i < lastRemnants.length; i++) remnants.unshift({ n: lastRemnants.at(i).n, l: lastRemnants.at(i).l, dt: dt });
+  try { localStorage.setItem("kg_rem", JSON.stringify(remnants)); } catch (e) {}
+  rl();
+  showToast("تم ترحيل الفضلات ✓");
+}
+
+function addManualRemnant() {
+  var n = ge("remName").value.trim(), l = parseFloat(ge("remLen").value) || 0;
+  if (!n || l <= 0) return;
+  remnants.unshift({ n: n, l: l, dt: new Date().toLocaleDateString("ar-EG") });
+  try { localStorage.setItem("kg_rem", JSON.stringify(remnants)); } catch (e) {}
+  ge("remName").value = "";
+  ge("remLen").value = "";
+  rl();
+}
+
+function dlRemnant(idx) {
+  remnants.splice(idx, 1);
+  try { localStorage.setItem("kg_rem", JSON.stringify(remnants)); } catch (e) {}
+  rl();
+}
+
+function svProj() {
+  if (!it.length) { alert("أضف مقاسات أولاً"); return; }
+  prjs.unshift({ n: ge("cname").value.trim() || ("مقايسة #" + (prjs.length + 1)), phone: ge("cphone").value.trim(), it: JSON.parse(JSON.stringify(it)), dt: new Date().toLocaleString("ar-EG"), st: "🟡 معاينة", tot: ge("gt").innerText + " ج.م" });
+  try { localStorage.setItem("kg_pr", JSON.stringify(prjs)); } catch (e) {}
+  rl();
+  syncCloud(false);
+  showToast("تم حفظ المقايسة ✓");
+}
+
+function ldP(j) {
+  var prItem = prjs.at(j);
+  if (!prItem) return;
+  it = JSON.parse(JSON.stringify(prItem.it));
+  ge("cname").value = prItem.n;
+  if (prItem.phone) ge("cphone").value = prItem.phone;
+  navTo(2, 2);
+  run();
+}
+
+function dlP(j) {
+  if (confirm("حذف المشروع؟")) {
+    prjs.splice(j, 1);
+    try { localStorage.setItem("kg_pr", JSON.stringify(prjs)); } catch (e) {}
+    rl();
+  }
+}
+
+function printMode(mode) {
+  document.body.classList.add(mode);
+  var hdrId = (mode === "print-quote") ? "printQuoteHdr" : ((mode === "print-cut") ? "printCutHdr" : "");
+  if (hdrId && ge(hdrId)) {
+    var logoHtml = wsLogo ? "<img src='" + wsLogo + "' style='max-height:60px'><br>" : "";
+    ge(hdrId).innerHTML = logoHtml + "<h2>" + (ge("uName").value || "دليل المملكة الشامل ـ PRO") + "</h2><div>" + (ge("uAddr").value || "") + "</div><hr>";
+  }
+  window.print();
+  setTimeout(function() { document.body.classList.remove(mode); }, 500);
+}
+function shareQuoteWA() {
+  if (!it.length) { alert("أضف مقاسات أولاً."); return; }
+  var ph = ge("cphone").value.replace(/\D/g, "");
+  var msg = "*عرض سعر - " + (ge("uName").value || "دليل المملكة الشامل ـ PRO") + "*\nالعميل: " + (ge("cname").value || "الكريم") + "\n";
+  for (var i = 0; i < it.length; i++) {
+    var x = it.at(i);
+    msg += (i + 1) + ". " + x.pName + " (" + fmtDim(x.w) + "×" + fmtDim(x.h) + ") [" + (x.leaves || 1) + " ضلفة] عدد: " + x.c + "\n";
+  }
+  msg += "*الإجمالي: " + ge("gt").innerText + " ج.م*";
+  window.open("https://wa.me" + (ph ? (ph.startsWith("0") ? "2" + ph : ph) : "") + "?text=" + encodeURIComponent(msg), "_blank");
+}
+
+(function initApp() {
+  try {
+    var savedTh = localStorage.getItem("kg_theme_v4");
+    if (savedTh) setTheme(savedTh);
+    var s1 = localStorage.getItem("kg_db");
+    if (s1) DB = JSON.parse(s1);
+    var s2 = localStorage.getItem("kg_pr");
+    if (s2) prjs = JSON.parse(s2);
+    var s3 = localStorage.getItem("kg_cloud");
+    if (s3) { cloudCfg = JSON.parse(s3); updateCloudBadge(); }
+    var s4 = localStorage.getItem("kg_med");
+    if (s4) mediaCat = JSON.parse(s4);
+    var s5 = localStorage.getItem("kg_rem");
+    if (s5) remnants = JSON.parse(s5);
+    var s6 = localStorage.getItem("kg_logo");
+    if (s6) wsLogo = s6;
+    var s7 = localStorage.getItem("kg_notifs");
+    if (s7) notifs = JSON.parse(s7);
+    else pushNotif("👑 مرحباً بك في دليل المملكة الشامل ـ PRO! تم تفعيل بورصة الأسعار واستوديو الأوتوكاد.");
+    var s8 = localStorage.getItem("kg_market");
+    if (s8) marketPrices = JSON.parse(s8);
+      if (!cloudCfg.url) {
+    cloudCfg = {
+      url: "https://andxmqhtkcnswujlmmsm.supabase.co/rest/v1/workshops",
+      key: "sb_publishable_2jgEx9CEoOh3cbP6LJqHQQ_gsrKMSDK"
+    };
+  }
+  updateCloudBadge();
+  if (localStorage.getItem("kg_db_ver") !== "2026.2") {
+    DB = JSON.parse(JSON.stringify(DEFAULT_DB));
+    localStorage.setItem("kg_db", JSON.stringify(DB));
+    localStorage.setItem("kg_db_ver", "2026.2");
+  }
+    loadMarketInputs();
+    var s9 = localStorage.getItem("kg_def_pr");
+    if (s9) {
+      var dp = JSON.parse(s9);
+      if (dp.tonPr) ge("tonPr").value = dp.tonPr;
+      if (dp.pr1) ge("pr1").value = dp.pr1;
+      if (dp.pr2) ge("pr2").value = dp.pr2;
+      if (dp.pr3) ge("pr3").value = dp.pr3;
+      if (dp.pr4) ge("pr4").value = dp.pr4;
+      if (dp.pr5) ge("pr5").value = dp.pr5;
+      if (dp.pr6) ge("pr6").value = dp.pr6;
+      if (dp.sqmSellPr) ge("sqmSellPr").value = dp.sqmSellPr;
+    }
+    var sAuth = localStorage.getItem("kg_auth");
+    if (sAuth) {
+      var uData = JSON.parse(sAuth), chkSub = validateSubscription(uData.c, uData.p);
+      if (chkSub.ok) loadAuth(uData, chkSub.label);
+      else ge("authErr").innerText = chkSub.msg;
+    }
+  } catch (e) {}
+  renderNotifs();
+  rl();
+  syncCadCells();
+  run();
+})();
+</script>
+</body>
+</html>
