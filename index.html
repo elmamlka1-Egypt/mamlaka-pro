@@ -523,30 +523,38 @@
   </div>
 </div>
 
-<header>
-  <div style="display:flex;align-items:center;gap:6px">
-    <button class="b-icon" onclick="tm()" style="border-color:var(--gold);color:var(--gold-light)">☰</button>
-    <div>
-      <div id="pt" class="brand-title">دليل المملكة الشامل ـ PRO</div>
-      <div style="display:flex;gap:4px;margin-top:1px">
-        <span id="subBadge" class="badge-pill">مفعل</span>
-        <span id="cloudStatus" class="badge-pill">محلي</span>
-      </div>
+<header style="display:flex;flex-direction:column;gap:8px;padding:10px 12px;background:var(--bg);border-bottom:1.5px solid var(--gold);box-shadow:0 4px 15px rgba(0,0,0,0.45);position:sticky;top:0;z-index:900;">
+  
+  <!-- الصف الأول: القائمة + اسم البرنامج مرتاح + شارات الحالة -->
+  <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;">
+    <div style="display:flex;align-items:center;gap:8px;min-width:0;flex:1;">
+      <button class="b-icon" onclick="tm()" style="border-color:var(--gold);color:var(--gold-light);flex-shrink:0;width:36px;height:36px;font-size:17px;">☰</button>
+      <div id="pt" class="brand-title" style="font-size:15px;font-weight:900;color:var(--gold-light);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">دليل المملكة الشامل PRO</div>
+    </div>
+    
+    <div style="display:flex;align-items:center;gap:4px;flex-shrink:0;">
+      <span id="subBadge" class="badge-pill" style="font-size:10px;padding:3px 7px;white-space:nowrap;">مفعل</span>
+      <span id="cloudStatus" class="badge-pill" style="font-size:10px;padding:3px 7px;white-space:nowrap;">محلي</span>
     </div>
   </div>
-  <div style="display:flex;gap:5px;align-items:center">
-    <button class="b-icon" onclick="toggleNotif()" style="position:relative;border-color:var(--gold)" title="الإشعارات والتحديثات">
-      🔔<span id="notifDot" style="display:none;position:absolute;top:-3px;right:-3px;background:#ef4444;color:#fff;font-size:9px;padding:1px 5px;border-radius:10px;font-weight:900">0</span>
+
+  <!-- الصف الثاني: شريط الأدوات السريع متناسق العرض -->
+  <div style="display:grid;grid-template-columns:auto 1fr auto auto;gap:6px;align-items:center;width:100%;padding-top:6px;border-top:1px solid var(--border);">
+    <button class="b-icon" onclick="toggleNotif()" style="position:relative;border-color:var(--gold);height:32px;padding:0 10px;" title="الإشعارات والتحديثات">
+      🔔<span id="notifDot" style="display:none;position:absolute;top:-4px;right:-4px;background:#ef4444;color:#fff;font-size:9px;padding:1px 5px;border-radius:10px;font-weight:900">0</span>
     </button>
-    <select id="themeSelect" onchange="setTheme(this.value)" style="width:auto;padding:6px 6px;font-size:10.5px;border-color:var(--border)">
-      <option value="royal">👑 ملكي</option>
-      <option value="sapphire">💎 ياقوتي</option>
-      <option value="emerald">🌿 زمردي</option>
-      <option value="light">☀️ نهاري</option>
+    
+    <select id="themeSelect" onchange="setTheme(this.value)" style="width:100%;height:32px;padding:0 8px;font-size:11px;border-color:var(--border);border-radius:8px;">
+      <option value="royal">👑 الثيم الملكي</option>
+      <option value="sapphire">💎 الثيم الياقوتي</option>
+      <option value="emerald">🌿 الثيم الزمردي</option>
+      <option value="light">☀️ الثيم النهاري</option>
     </select>
-    <button class="b-icon" onclick="toggleUnit()" id="unitBtn">سم</button>
-    <button class="b-icon" onclick="clr()" style="color:#f87171">🗑️</button>
+    
+    <button class="b-icon" onclick="toggleUnit()" id="unitBtn" style="height:32px;padding:0 12px;font-weight:bold;">سم</button>
+    <button class="b-icon" onclick="clr()" style="color:#f87171;height:32px;padding:0 10px;" title="مسح البيانات">🗑️</button>
   </div>
+
 </header>
 
 <div id="notifPanel" style="display:none;position:fixed;top:56px;left:12px;right:12px;max-width:400px;background:#0f121a;padding:12px;border-radius:18px;border:1px solid var(--gold);box-shadow:0 20px 50px rgba(0,0,0,0.95);z-index:110">
@@ -567,13 +575,15 @@
 <div id="mn">
   <button class="mi" onclick="go(1)">🏢 1. بيانات الورشة والشعار والاشتراك</button>
   <button class="mi" onclick="go(2)">🧮 2. الحاسبة الهندسية والأوتوكاد والتسعير</button>
-  <button class="mi" onclick="go(9)" style="border-right-color:#10b981;color:#6ee7b7">📈 3. بورصة أسعار السوق اليومية (قطاعات وإكسسوار)</button>
-  <button class="mi" onclick="go(4)">📚 4. الكتالوج الفني الشامل للشركات</button>
-  <button class="mi" onclick="go(7)">📐 5. حاسبة الزوايا وشطرات الحوائط</button>
-  <button class="mi" onclick="go(8)">♻️ 6. مخزن الفضلات والبواقي (الرواجع)</button>
-  <button class="mi" onclick="go(3)">📁 7. المشاريع المحفوظة ومتابعة التنفيذ</button>
-  <button class="mi" onclick="go(5)" style="border-right-color:#ef4444;color:#fca5a5">👑 8. لوحة تحكم المالك وتوليد الاشتراكات</button>
-  <button class="mi" onclick="go(6)">ℹ️ 9. حول البرنامج وحقوق الملكية</button>
+  <button class="mi" onclick="go(11)" style="border-right-color:#a855f7;color:#d8b4fe">🎨 3. استوديو العرض المجسم 3D (شبابيك وأبواب)</button>
+  <button class="mi" onclick="go(9)" style="border-right-color:#10b981;color:#6ee7b7">📈 4. بورصة أسعار السوق اليومية (قطاعات وإكسسوار)</button>
+  <button class="mi" onclick="go(4)">📚 5. الكتالوج الفني الشامل للشركات</button>
+  <button class="mi" onclick="go(7)">📐 6. حاسبة الزوايا وشطرات الحوائط</button>
+  <button class="mi" onclick="go(10)" style="border-right-color:#38bdf8;color:#7dd3fc">🏛️ 7. حاسبة الدورانات والأقواس (أوتوكاد)</button>
+  <button class="mi" onclick="go(8)">♻️ 8. مخزن الفضلات والبواقي (الرواجع)</button>
+  <button class="mi" onclick="go(3)">📁 9. المشاريع المحفوظة ومتابعة التنفيذ</button>
+  <button class="mi" onclick="go(5)" style="border-right-color:#ef4444;color:#fca5a5">👑 10. لوحة تحكم المالك وتوليد الاشتراكات</button>
+  <button class="mi" onclick="go(6)">ℹ️ 11. حول البرنامج وحقوق الملكية</button>
 </div>
 <div id="p1" class="pg">
   <div class="box box-gold" style="text-align:center">
@@ -804,6 +814,43 @@
     </div>
   </div>
 </div>
+<div id="p10" class="pg">
+  <div class="box box-gold">
+    <h3 style="text-align:center;color:#38bdf8;margin-bottom:12px;">🏛️ حاسبة الدورانات والأقواس (أوتوكاد)</h3>
+    
+    <div style="margin-bottom:10px;">
+      <label style="display:block;font-size:12px;color:var(--muted);margin-bottom:4px;">عرض الفتحة الصافي / الوتر (سم):</label>
+      <input type="number" id="archW" placeholder="مثال: 120" oninput="calcArchPro()">
+    </div>
+
+    <div style="margin-bottom:12px;">
+      <label style="display:block;font-size:12px;color:var(--muted);margin-bottom:4px;">ارتفاع الدوران / السهم (سم):</label>
+      <input type="number" id="archH" placeholder="مثال: 40" oninput="calcArchPro()">
+    </div>
+
+    <div style="margin-bottom:12px;">
+      <label style="display:block;font-size:12px;color:var(--muted);margin-bottom:4px;">ارتفاع القائم السفلي للشباك (سم - اختياري):</label>
+      <input type="number" id="archLeg" value="100" placeholder="مثال: 100" oninput="calcArchPro()">
+    </div>
+
+    <button class="btn-royal" onclick="calcArchPro()" style="width:100%;margin-bottom:12px;">
+      📐 احسب وارسم أوتوكاد
+    </button>
+
+    <div id="cadBox" style="display:none;background:#070b14;border:1px solid #1e3a8a;border-radius:10px;padding:8px;margin-bottom:12px;text-align:center;">
+      <div style="font-size:11px;color:#60a5fa;margin-bottom:4px;">رسم هندسي تفاعلي بمقياس رسم (CAD Preview)</div>
+      <canvas id="archCanvas" width="320" height="260" style="width:100%;max-width:320px;background:#090d16;border-radius:6px;border:1px dashed #1e293b;"></canvas>
+    </div>
+
+    <div id="archResBox" style="display:none;background:#0c0e14;border:1px solid #1e293b;border-radius:8px;padding:12px;font-size:13px;line-height:1.9;">
+      <div>📏 <b>طول القوس (صافي التقطيع):</b> <span id="outArcL" style="color:#4ade80;font-weight:bold;"></span> سم</div>
+      <div>➕ <b>طول العود المطلوب للتكريب (+30 سم):</b> <span id="outRawL" style="color:#a78bfa;font-weight:bold;"></span> سم</div>
+      <div>⭕ <b>نصف القطر (R - للبرجل/الفورمة):</b> <span id="outRad" style="color:#38bdf8;font-weight:bold;"></span> سم</div>
+      <div>📐 <b>زاوية القوس المركزية:</b> <span id="outAng" style="color:#fbbf24;font-weight:bold;"></span>°</div>
+      <div>✂️ <b>زاوية شطف القائم مع القوس:</b> <span id="outCut" style="color:#f472b6;font-weight:bold;"></span>°</div>
+    </div>
+  </div>
+</div>
 <div id="p5" class="pg">
   <div id="alk" class="box box-gold" style="text-align:center">
     <div style="font-size:32px;margin-bottom:6px">👑</div>
@@ -910,6 +957,149 @@
       <button class="btn-emerald" onclick="addManualRemnant()" style="width:auto;padding:10px 14px;margin:0">إضافة</button>
     </div>
     <div id="remnantList" style="margin-top:8px"></div>
+  </div>
+</div>
+<div id="p11" class="pg">
+  <div class="box box-gold">
+    <h3 style="text-align:center;color:#d8b4fe;margin-bottom:10px;">🎨 استوديو 3D (شبابيك وأبواب ومطابخ HPL)</h3>
+
+    <!-- اختيار القسم الرئيسي -->
+    <div style="margin-bottom:10px;">
+      <label style="display:block;font-size:11px;color:var(--muted);margin-bottom:3px;">اختر القسم الهندسي:</label>
+      <select id="cat3d" onchange="switchCat3D()" style="width:100%;padding:9px;border-radius:8px;border:1px solid #7c3aed;background:#1e1b4b;color:#fff;font-weight:bold;">
+        <option value="win">🪟 الشبابيك والأبواب والدورانات</option>
+        <option value="kit">🍳 المطابخ الألوميتال و HPL وإكسسواراتها</option>
+      </select>
+    </div>
+
+    <!-- المقاسات -->
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px;">
+      <div>
+        <label style="display:block;font-size:11px;color:var(--muted);margin-bottom:3px;">العرض الإجمالي (سم):</label>
+        <input type="number" id="w3d" value="160" oninput="render3DModel()">
+      </div>
+      <div>
+        <label style="display:block;font-size:11px;color:var(--muted);margin-bottom:3px;">الارتفاع (سم):</label>
+        <input type="number" id="h3d" value="120" oninput="render3DModel()">
+      </div>
+    </div>
+
+    <!-- خيارات الشبابيك والأبواب -->
+    <div id="winOpts3d">
+      <div style="margin-bottom:10px;">
+        <label style="display:block;font-size:11px;color:var(--muted);margin-bottom:3px;">نوع الشباك / الباب:</label>
+        <select id="type3d" onchange="render3DModel()" style="width:100%;padding:9px;border-radius:8px;border:1px solid #334155;background:#0c0e14;color:#fff;">
+          <option value="slide2">شباك جرار (ضلفتين)</option>
+          <option value="slide3">شباك جرار (3 درف)</option>
+          <option value="hinge2">شباك مفصلي (ضلفتين)</option>
+          <option value="hinge1">شباك مفصلي / قلاب (ضلفة واحدة)</option>
+          <option value="door1">باب مفصلي (زجاج علوي + بانل سفلي)</option>
+          <option value="door2">باب بلكونة مزدوج (ضلفتين)</option>
+          <option value="arch">شباك بدوران علوي (أرش)</option>
+        </select>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px;">
+        <div>
+          <label style="display:block;font-size:11px;color:var(--muted);margin-bottom:3px;">لون القطاع:</label>
+          <select id="col3d" onchange="render3DModel()" style="width:100%;padding:9px;border-radius:8px;border:1px solid #334155;background:#0c0e14;color:#fff;">
+            <option value="#f8fafc">أبيض ناصع</option>
+            <option value="#d6c5a9">شمبانيا / بيج</option>
+            <option value="#1e293b">أسود مط (أنثراسيت)</option>
+            <option value="#6b3e26">خشابي قرو (بني)</option>
+            <option value="#94a3b8">فضي ألومنيوم</option>
+          </select>
+        </div>
+        <div>
+          <label style="display:block;font-size:11px;color:var(--muted);margin-bottom:3px;">نوع الزجاج:</label>
+          <select id="gls3d" onchange="render3DModel()" style="width:100%;padding:9px;border-radius:8px;border:1px solid #334155;background:#0c0e14;color:#fff;">
+            <option value="rgba(56,189,248,0.35)">عاكس أزرق</option>
+            <option value="rgba(180,120,60,0.42)">عاكس بني (فاميه)</option>
+            <option value="rgba(226,232,240,0.22)">شفاف أبيض</option>
+            <option value="rgba(203,213,225,0.65)">مصنفر (حمامات)</option>
+          </select>
+        </div>
+      </div>
+    </div>
+
+    <!-- خيارات المطابخ الألوميتال و HPL وملحقاتها -->
+    <div id="kitOpts3d" style="display:none;">
+      <div style="margin-bottom:8px;">
+        <label style="display:block;font-size:11px;color:var(--muted);margin-bottom:3px;">قطاع الألومنيوم للمطبخ:</label>
+        <select id="kitProf3d" onchange="render3DModel()" style="width:100%;padding:9px;border-radius:8px;border:1px solid #334155;background:#0c0e14;color:#fff;">
+          <option value="قطاع مطابخ دبل ثقيل (فريم HPL)">قطاع مطابخ دبل ثقيل (فريم HPL)</option>
+          <option value="قطاع جولا (Gola - مقبض مخفي مودرن)">قطاع جولا (Gola - مقبض مخفي مودرن)</option>
+          <option value="قطاع مطابخ 2×4 عادي (حشو فيبر/كلادينج)">قطاع مطابخ 2×4 عادي (حشو فيبر/كلادينج)</option>
+          <option value="قطاع شاسيه ألومنيوم داخلي + ضلف HPL">قطاع شاسيه ألومنيوم داخلي + ضلف HPL</option>
+        </select>
+      </div>
+      <div style="margin-bottom:8px;">
+        <label style="display:block;font-size:11px;color:var(--muted);margin-bottom:3px;">تصميم وحدة المطبخ:</label>
+        <select id="kitType3d" onchange="render3DModel()" style="width:100%;padding:9px;border-radius:8px;border:1px solid #334155;background:#0c0e14;color:#fff;">
+          <option value="full">مطبخ متكامل (علوي + سفلي + رخامة + شفاط)</option>
+          <option value="base">وحدة سفلية (ضلف + أدراج + رخامة)</option>
+          <option value="wall">وحدة علوية (ضلف + ضلفة زجاج مطبقية)</option>
+          <option value="tall">دولاب خزين / بانتري كامل الارتفاع</option>
+        </select>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px;">
+        <div>
+          <label style="display:block;font-size:11px;color:var(--muted);margin-bottom:3px;">ألوان وخامات HPL / كلادينج:</label>
+          <select id="kitCol3d" onchange="render3DModel()" style="width:100%;padding:9px;border-radius:8px;border:1px solid #334155;background:#0c0e14;color:#fff;">
+            <optgroup label="🪵 مطابخ HPL (مقاومة للخدش والحرارة)">
+              <option value="#854d0e|hpl">HPL خشابي سنديان طبيعي</option>
+              <option value="#451a03|hpl">HPL خشابي جوزي غامق</option>
+              <option value="#57534e|hpl">HPL ملمس خرساني / حجري</option>
+              <option value="#d6d3d1|hpl">HPL رخامي أبيض كرارة</option>
+              <option value="#1e293b|hpl">HPL أسود مط مضاد للبصمة</option>
+              <option value="#a8a29e|hpl">HPL كشمير / جريج مط</option>
+            </optgroup>
+            <optgroup label="✨ كلادينج وبولي لاك">
+              <option value="#991b1b|std">أحمر كلادينج × أسود</option>
+              <option value="#f8fafc|std">أبيض بولي لاك لامع</option>
+              <option value="#1e3a8a|std">أزرق ملكي × أبيض</option>
+            </optgroup>
+          </select>
+        </div>
+        <div>
+          <label style="display:block;font-size:11px;color:var(--muted);margin-bottom:3px;">لون الرخامة والوزرة:</label>
+          <select id="marble3d" onchange="render3DModel()" style="width:100%;padding:9px;border-radius:8px;border:1px solid #334155;background:#0c0e14;color:#fff;">
+            <option value="#090d16">جلاكسي أسود لامع</option>
+            <option value="#e2e8f0">كوارتز أبيض رخامي</option>
+            <option value="#78716c">جرانيت بني / بيج</option>
+          </select>
+        </div>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px;">
+        <div>
+          <label style="display:block;font-size:11px;color:var(--muted);margin-bottom:3px;">نوع المقابض والإكسسوار:</label>
+          <select id="handle3d" onchange="render3DModel()" style="width:100%;padding:9px;border-radius:8px;border:1px solid #334155;background:#0c0e14;color:#fff;">
+            <option value="#cbd5e1">مقبض ستانلس فضي</option>
+            <option value="#fbbf24">مقبض ذهبي مودرن</option>
+            <option value="#0f172a">مقبض أسود بلت إن</option>
+          </select>
+        </div>
+        <div>
+          <label style="display:block;font-size:11px;color:var(--muted);margin-bottom:3px;">إضاءة ليد (LED):</label>
+          <select id="led3d" onchange="render3DModel()" style="width:100%;padding:9px;border-radius:8px;border:1px solid #334155;background:#0c0e14;color:#fff;">
+            <option value="on">إضاءة ليد دافئة (مفعلة)</option>
+            <option value="off">بدون إضاءة</option>
+          </select>
+        </div>
+      </div>
+    </div>
+
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px;">
+      <button class="btn-royal" onclick="toggleOpen3D()" style="background:linear-gradient(135deg,#7c3aed,#4f46e5);">🚪 فتح / غلق الضلف والأدراج</button>
+      <button class="btn-royal" onclick="resetView3D()" style="background:linear-gradient(135deg,#0284c7,#0369a1);">🔄 ضبط الزاوية 3D</button>
+    </div>
+
+    <div id="stage3d" ontouchstart="startRot3D(event)" ontouchmove="moveRot3D(event)" onmousedown="startRot3D(event)" onmousemove="moveRot3D(event)" onmouseup="endRot3D()" style="background:radial-gradient(circle at center, #1e293b 0%, #090d16 100%);border:1px solid #4c1d95;border-radius:12px;height:330px;display:flex;justify-content:center;align-items:center;perspective:950px;overflow:hidden;position:relative;touch-action:none;cursor:grab;">
+      <div style="position:absolute;top:8px;right:10px;font-size:10px;color:#a78bfa;">👆 اسحب بصباعك لتدوير المجسم 360°</div>
+      <div id="dimLabel3d" style="position:absolute;bottom:8px;left:10px;font-size:11px;color:#4ade80;font-weight:bold;">160 × 120 سم</div>
+      <div id="model3dBox" style="transform-style:preserve-3d;transform:rotateX(5deg) rotateY(-22deg);transition:transform 0.1s ease-out;"></div>
+    </div>
+
+    <div id="specs3dBox" style="margin-top:10px;background:#0c0e14;border:1px solid #1e293b;border-radius:8px;padding:10px;font-size:12px;color:#cbd5e1;line-height:1.7;"></div>
   </div>
 </div>
 
@@ -1177,46 +1367,46 @@ function saveDefaultPrices() {
   showToast("💾 تم تثبيت هذه الأسعار كافتراضي للورشة ✓");
 }
 var DEFAULT_DB = new Array(
-  {n:"PS صغير مفصلي (4800)",co:"السلام",g:"hinge",l:1,w:-4.8,h:-4.8,sgw:-3.2,sgh:-3.2,wt:1.15,spec:"عرض الحلق 48مم | تخانة 1.3مم | زجاج حتى 20مم"},
+  {n:"PS 4800 مفصلي (ضلفة)",co:"السلام",g:"hinge",l:1,w:-4.3,h:-4.3,sgw:-10.3,sgh:-10.3,nl:0,wt:1.15},
   {n:"PS كبير مفصلي قلاب (5600)",co:"السلام",g:"hinge",l:1,w:-5.6,h:-5.6,sgw:-3.4,sgh:-3.4,wt:1.55,spec:"قلاب ثقيل بمقصات استلس | حلق 56مم"},
   {n:"PS 100 باب 2 ضلفة متقابلة",co:"السلام",g:"hinge",l:2,w:-6.2,h:-3.5,sgw:-4.0,sgh:-6.0,wt:1.95,spec:"أبواب رئيسية مزدوجة | تخانة 1.8مم"},
   {n:"قواطيع وثابت PS (Fixed)",co:"السلام",g:"cw",l:1,w:-4.8,h:-4.8,sgw:-2.4,sgh:-2.4,isCW:1,wt:1.25,spec:"برواز ثابت بدون ضلفة للقواطيع والواجهات"},
   {n:"سوناتا 45 أبواب مفصلية (SH 45)",co:"الشريف",g:"hinge",l:1,w:-5.8,h:-3.6,sgw:-4.5,sgh:-6.5,wt:1.80,spec:"أبواب سوناتا بمجرى أوروبي وكالون مالتي"},
-  {n:"تانجو 60 جرار 4 ضلف (Tango)",co:"الشريف",g:"slide",l:4,w:5.6,h:-7.4,sgw:-11.9,sgh:-4.6,wt:1.50,spec:"جرار 4 ضلف متقابلة | سكة 60مم"},
-  {n:"فولكانو 120 جرار 4 ضلف",co:"فولكانو",g:"slide",l:4,w:7.2,h:-8.0,sgw:-13.0,sgh:-4.6,wt:1.85,spec:"جرار 4 ضلف عازل للواجهات الكبيرة"},
+  {n:"تانجو جرار 4 ضلفة",co:"الشريف",g:"slide",l:4,w:5.5,h:-7.3,sgw:-37.0,sgh:-18.0,nl:2,wt:1.75},
+  {n:"فولكانو 120 جرار 4 ضلفة",co:"الدولية 21",g:"slide",l:4,w:1.65,h:-8.5,sgw:-13.0,sgh:-23.4,nl:2,wt:2.15},
   {n:"ألوميل S350 جرار 4 ضلف",co:"ألوميل",g:"slide",l:4,w:7.8,h:-7.8,sgw:-12.4,sgh:-3.8,wt:1.75,spec:"نظام ألوميل اليوناني 4 ضلف"},
   {n:"UPVC تركي قلاب مفرد (حمامات)",co:"UPVC تركي",g:"upvc",l:1,w:-5.4,h:-5.4,sgw:-5.4,sgh:-5.4,isUPVC:1,wt:1.45,spec:"شباك قلاب للتهوية | لحام حراري +6مم"},
   {n:"PS 4500 مفصلي",co:"السلام",g:"hinge",l:1,w:-4.5,h:-4.5,sgw:-3.3,sgh:-3.3,wt:1.10,spec:"عرض الحلق 45مم | تخانة 1.2مم"},
   {n:"PS كبير مفصلي (5600)",co:"السلام",g:"hinge",l:1,w:-5.6,h:-5.6,sgw:-3.4,sgh:-3.4,wt:1.55,spec:"عرض الحلق 56مم | تخانة 1.6مم"},
   {n:"PS صغير قلاب (Top Hung)",co:"السلام",g:"hinge",l:1,w:-4.8,h:-4.8,sgw:-3.2,sgh:-3.2,wt:1.15,spec:"نظام قلاب بمقصات استلس"},
   {n:"PS 100 أبواب مفصلية",co:"السلام",g:"hinge",l:1,w:-5.6,h:-3.5,sgw:-3.9,sgh:-6.0,wt:1.85,spec:"قطاع أبواب ثقيل | تخانة 1.8مم"},
-  {n:"PS صغير جرار 2 (6600)",co:"السلام",g:"slide",l:2,w:1.5,h:-6.5,sgw:-12.0,sgh:-4.5,wt:1.20,spec:"عرض السكة 66مم | تخانة 1.3مم"},
-  {n:"PS صغير جرار 4 (6600)",co:"السلام",g:"slide",l:4,w:6.8,h:-6.5,sgw:-12.0,sgh:-4.5,wt:1.25,spec:"4 ضلف متقابلة | عرض السكة 66مم"},
+  {n:"PS صغير جرار 2 ضلفة",co:"السلام",g:"slide",l:2,w:0,h:-6.6,sgw:-11.0,sgh:-17.6,nl:1,wt:1.35},
+  {n:"PS صغير جرار 4 ضلفة",co:"السلام",g:"slide",l:4,w:5.8,h:-6.5,sgw:-11.0,sgh:-17.5,nl:2,wt:1.45},
   {n:"PS 7000 جرار 2 ضلفة",co:"السلام",g:"slide",l:2,w:1.8,h:-7.0,sgw:-12.8,sgh:-4.2,wt:1.45,spec:"عرض السكة 70مم | تخانة 1.4مم"},
-  {n:"PS كبير جرار 2 (9600)",co:"السلام",g:"slide",l:2,w:2.0,h:-7.5,sgw:-13.5,sgh:-4.3,wt:1.70,spec:"عرض السكة 96مم | تخانة 1.6مم"},
-  {n:"PS كبير جرار 4 (9600)",co:"السلام",g:"slide",l:4,w:8.5,h:-7.5,sgw:-13.5,sgh:-4.3,wt:1.80,spec:"عرض السكة 96مم | 4 ضلف"},
-  {n:"كرتن وول السلام PS 200 (نظام كاب 50مم)",co:"السلام",g:"cw",l:1,w:-4.0,h:-5.0,sgw:-3.5,sgh:-3.5,isCW:1,wt:2.65,spec:"قوائم وعوارض 50مم | كاب خارجي | زجاج دبل حتى 28مم"},
-  {n:"كرتن وول السلام استركشر (Structural SG)",co:"السلام",g:"cw",l:1,w:-4.0,h:-5.0,sgw:-1.5,sgh:-1.5,isCW:1,wt:2.75,spec:"واجهات زجاجية استركشر بدون كاب | فاصل سيليكون 15مم"},
+  {n:"PS كبير جرار 2 ضلفة",co:"السلام",g:"slide",l:2,w:-2.0,h:-9.5,sgw:-14.0,sgh:-21.5,nl:1,wt:1.95},
+  {n:"PS كبير جرار 4 ضلفة",co:"السلام",g:"slide",l:4,w:2.5,h:-9.5,sgw:-14.0,sgh:-21.5,nl:2,wt:2.05},
+  {n:"كرتن وول السلام PS 200 (غطاء/مخفي)",co:"السلام",g:"curtain",l:1,w:0,h:0,sgw:-2.5,sgh:-2.5,nl:0,wt:2.8},
+  {n:"كرتن وول السلام PS 100 (استركشر)",co:"السلام",g:"curtain",l:1,w:0,h:0,sgw:-2.2,sgh:-2.2,nl:0,wt:2.4},
   {n:"كرتن وول السلام كاسيت (Cassette)",co:"السلام",g:"cw",l:1,w:-4.0,h:-5.0,sgw:-2.2,sgh:-2.2,isCW:1,wt:2.90,spec:"نظام شاسيه كاسيت للزجاج الدبل الاستركشر"},
   {n:"ضلفة قلاب كرتن وول مخفية (السلام)",co:"السلام",g:"hinge",l:1,w:-2.8,h:-2.8,sgw:-6.4,sgh:-6.4,wt:1.95,spec:"ضلفة قلاب مخفية للواجهات بمقصات استلس ثقيلة"},
   {n:"فولكانو كرتن وول CV-35 (سليم 35مم)",co:"فولكانو",g:"cw",l:1,w:-3.5,h:-3.5,sgw:-2.2,sgh:-2.2,isCW:1,wt:2.35,spec:"عرض الوجه 35مم فقط لرؤية بانورامية"},
   {n:"فولكانو كرتن وول CV-50 (كاب 50مم)",co:"فولكانو",g:"cw",l:1,w:-4.0,h:-5.0,sgw:-3.5,sgh:-3.5,isCW:1,wt:2.70,spec:"نظام كرتن وول 50مم عالي العزل | كاوتش EPDM"},
   {n:"فولكانو استركشر SG-50 (بدون كاب)",co:"فولكانو",g:"cw",l:1,w:-4.0,h:-5.0,sgw:-1.6,sgh:-1.6,isCW:1,wt:2.85,spec:"واجهات فولكانو استركشر | فاصل سيليكون 16مم"},
   {n:"ضلفة قلاب كرتن وول فولكانو (Hidden Vent)",co:"فولكانو",g:"hinge",l:1,w:-2.8,h:-2.8,sgw:-6.5,sgh:-6.5,wt:2.05,spec:"ضلفة قلاب مخفية للكرتن وول CV-50 / SG-50"},
-  {n:"جامبو جرار 2 (Jumbo 100)",co:"الشريف",g:"slide",l:2,w:0.6,h:-8.4,sgw:-13.8,sgh:-6.0,wt:1.90,spec:"عرض السكة 100مم | تخانة 1.8مم"},
-  {n:"جامبو جرار 4 (Jumbo 100)",co:"الشريف",g:"slide",l:4,w:11.5,h:-8.4,sgw:-13.8,sgh:-6.0,wt:2.00,spec:"عرض السكة 100مم | 4 ضلف"},
-  {n:"تانجو 60 جرار 2 (Tango)",co:"الشريف",g:"slide",l:2,w:0.4,h:-7.4,sgw:-11.9,sgh:-4.6,wt:1.45,spec:"عرض السكة 60مم | تصميم انسيابي"},
-  {n:"سوناتا 45 مفصلي (SH 45)",co:"الشريف",g:"hinge",l:1,w:-5.4,h:-5.4,sgw:-4.1,sgh:-4.1,wt:1.30,spec:"مجرى أوروبي | عرض 45مم"},
+  {n:"الجامبو جرار 2 ضلفة",co:"الشريف",g:"slide",l:2,w:-0.6,h:-8.4,sgw:-29.5,sgh:-22.8,nl:1,wt:2.1},
+  {n:"الجامبو جرار 4 ضلفة",co:"الشريف",g:"slide",l:4,w:6.0,h:-8.4,sgw:-51.6,sgh:-31.2,nl:2,wt:2.2},
+  {n:"تانجو جرار 2 ضلفة",co:"الشريف",g:"slide",l:2,w:1.0,h:-7.3,sgw:-21.0,sgh:-18.0,nl:1,wt:1.65},
+  {n:"سوناتا 45 مفصلي (ضلفة)",co:"الشريف",g:"hinge",l:1,w:-4.4,h:-4.4,sgw:-10.4,sgh:-10.4,nl:0,wt:1.1},
   {n:"روك أبواب ثقيلة (Rock)",co:"الشريف",g:"hinge",l:1,w:-5.8,h:-3.6,sgw:-5.7,sgh:-7.9,wt:2.10,spec:"قطاع أبواب فائق المتانة"},
   {n:"فولكانو 70 مفصلي عازل",co:"فولكانو",g:"hinge",l:1,w:-5.6,h:-5.6,sgw:-4.6,sgh:-4.6,wt:1.65,spec:"عزل حراري وصوتي | إكسسوار STAC"},
-  {n:"فولكانو 120 جرار 2 ضلفة",co:"فولكانو",g:"slide",l:2,w:0.8,h:-8.0,sgw:-13.0,sgh:-4.6,wt:1.75,spec:"عرض السكة 120مم | زجاج دبل"},
+  {n:"فولكانو 120 جرار 2 ضلفة",co:"الدولية 21",g:"slide",l:2,w:-0.25,h:-8.5,sgw:-14.8,sgh:-23.4,nl:1,wt:2.1},
   {n:"فولكانو كرتن وول CV-35",co:"فولكانو",g:"cw",l:1,w:-4.0,h:0,sgw:1.5,sgh:1.5,isCW:1,wt:2.35,spec:"كرتن وول سليم 35مم"},
   {n:"ألوميل M9400 مفصلي",co:"ألوميل",g:"hinge",l:1,w:-5.2,h:-5.2,sgw:-4.3,sgh:-4.3,wt:1.50,spec:"نظام ألوميل اليوناني"},
   {n:"ألوميل M11000 عازل حراري",co:"ألوميل",g:"hinge",l:1,w:-5.8,h:-5.8,sgw:-5.0,sgh:-5.0,wt:2.20,spec:"ثرمال بريك بولي أميد 24مم"},
   {n:"ألوميل S350 جرار 2 ضلفة",co:"ألوميل",g:"slide",l:2,w:1.0,h:-7.8,sgw:-12.4,sgh:-3.8,wt:1.65,spec:"جرار ألوميل متطور"},
   {n:"تكنال مفصلي (Technal)",co:"تكنال",g:"hinge",l:1,w:-5.5,h:-5.5,sgw:-4.7,sgh:-4.7,wt:1.75,spec:"نظام تكنال الفرنسي"},
   {n:"السعد مفصلي",co:"السعد",g:"hinge",l:1,w:-4.0,h:-4.0,sgw:-2.5,sgh:-2.5,wt:0.75,spec:"قطاع اقتصادي خفيف"},
-  {n:"السعد جرار 2 ضلفة",co:"السعد",g:"slide",l:2,w:0.5,h:-5.5,sgw:-8.0,sgh:-2.5,wt:0.85,spec:"جرار اقتصادي"},
+  {n:"السعد جرار 2 ضلفة",co:"السعد",g:"slide",l:2,w:-19.5,h:-5.5,sgw:-14.5,sgh:-16.0,nl:1,wt:1.1},
   {n:"UPVC تركي 60مم مفصلي (3 غرف)",co:"UPVC تركي",g:"upvc",l:1,w:-5.4,h:-5.4,sgw:-5.4,sgh:-5.4,isUPVC:1,wt:1.45,spec:"Winhouse/Kompen 60mm | خصم ضلفة 5.4سم | لحام +6مم"},
   {n:"UPVC تركي 60مم قلاب (Tilt&Turn)",co:"UPVC تركي",g:"upvc",l:1,w:-5.4,h:-5.4,sgw:-5.4,sgh:-5.4,isUPVC:1,wt:1.45,spec:"مفصلي قلاب مزدوج | إسبانيوليت 16مم"},
   {n:"UPVC تركي 70مم عازل (5 غرف)",co:"UPVC تركي",g:"upvc",l:1,w:-6.0,h:-6.0,sgw:-5.6,sgh:-5.6,isUPVC:1,wt:1.75,spec:"70مم 5 غرف عزل | زجاج دبل حتى 32مم"},
@@ -1230,8 +1420,8 @@ var DEFAULT_DB = new Array(
   {n:"HM مفصلي",co:"عام / ورش",g:"hinge",l:1,w:1.2,h:1.2,sgw:-0.9,sgh:-0.9,wt:0.85,spec:"قطاع الورش القياسي"},
   {n:"ضلفة سلك ثابت / بليسيه",co:"تكميلي",g:"extra",l:1,w:-2.0,h:-2.0,sgw:0,sgh:0,wt:0.60,spec:"سلك ناموسية مع كاوتش تثبيت"},
   {n:"شيش حصيرة ألومنيوم",co:"تكميلي",g:"extra",l:1,w:-1.0,h:18.0,sgw:0,sgh:0,isShutter:1,wt:1.30,spec:"صندوق + دليلين + شرائح فوم"},
-  {n:"فولكانو 44 مفصلي (ضلفة)",co:"فولكانو",g:"hinge",l:1,w:-3.8,h:-3.8,sgw:-8.6,sgh:-8.6,nl:0,wt:1.2},
-  {n:"فولكانو 44 مفصلي (ضلفتين)",co:"فولكانو",g:"hinge",l:2,w:-2.0,h:-3.8,sgw:-8.6,sgh:-8.6,nl:0,wt:1.25},
+  {n:"فولكانو 44 مفصلي (ضلفة Z صغيرة)",co:"الدولية 21",g:"hinge",l:1,w:-4.5,h:-4.5,sgw:-14.2,sgh:-14.2,nl:0,wt:1.35},
+  {n:"فولكانو 44 مفصلي (ضلفتين Z صغيرة)",co:"الدولية 21",g:"hinge",l:2,w:-2.6,h:-4.5,sgw:-12.25,sgh:-14.2,nl:0,wt:1.4},
   {n:"فولكانو 55 مفصلي (ضلفة)",co:"فولكانو",g:"hinge",l:1,w:-4.6,h:-4.6,sgw:-10.0,sgh:-10.0,nl:0,wt:1.65},
   {n:"فولكانو 55 مفصلي (ضلفتين)",co:"فولكانو",g:"hinge",l:2,w:-2.6,h:-4.6,sgw:-10.0,sgh:-10.0,nl:0,wt:1.7},
   {n:"فولكانو 55 باب مفصلي",co:"فولكانو",g:"hinge",l:1,w:-4.6,h:-2.8,sgw:-10.0,sgh:-10.0,nl:0,wt:1.8},
@@ -1251,7 +1441,29 @@ var DEFAULT_DB = new Array(
   {n:"الترا سليم جرار 4 ضلفة",co:"فولكانو",g:"slide",l:4,w:9.4,h:-7.8,sgw:-8.5,sgh:-8.5,nl:2,wt:1.7},
   {n:"سليم 34 كرتن (Slim 34)",co:"فولكانو",g:"cw",l:1,w:-6.0,h:0,sgw:2.4,sgh:2.4,nl:0,isCW:1,wt:2.45},
   {n:"كرتن فولكانو CV35",co:"فولكانو",g:"cw",l:1,w:-6.0,h:0,sgw:2.4,sgh:2.4,nl:0,isCW:1,wt:2.85},
-  {n:"Smart Curtain Wall (سمارت)",co:"فولكانو",g:"cw",l:1,w:-6.0,h:0,sgw:2.8,sgh:2.8,nl:0,isCW:1,wt:2.95}
+  {n:"Smart Curtain Wall (سمارت)",co:"فولكانو",g:"cw",l:1,w:-6.0,h:0,sgw:2.8,sgh:2.8,nl:0,isCW:1,wt:2.95},
+  {n:"فولكانو 70 جرار 2 ضلفة",co:"الدولية 21",g:"slide",l:2,w:-0.35,h:-7.4,sgw:-10.9,sgh:-18.0,nl:1,wt:1.75},
+  {n:"فولكانو 70 جرار 4 ضلفة",co:"الدولية 21",g:"slide",l:4,w:1.3,h:-7.4,sgw:-9.25,sgh:-18.0,nl:2,wt:1.8},
+  {n:"سوناتا 45 مفصلي (ضلفتين)",co:"الشريف",g:"hinge",l:2,w:-4.8,h:-4.4,sgw:-10.8,sgh:-10.4,nl:0,wt:1.15},
+  {n:"PS 4800 مفصلي (ضلفتين)",co:"السلام",g:"hinge",l:2,w:-4.7,h:-4.3,sgw:-10.7,sgh:-10.3,nl:0,wt:1.2},
+  {n:"باب PS 4800 مفصلي 2 ضلفة",co:"السلام",g:"hinge",l:2,w:-4.5,h:-2.6,sgw:-12.5,sgh:-10.6,nl:0,wt:1.35},
+  {n:"الجامبو جرار 3 ضلفة",co:"الشريف",g:"slide",l:3,w:7.0,h:-8.4,sgw:-36.2,sgh:-22.8,nl:2,wt:2.15},
+  {n:"ألوميل M9000 جرار 2 ضلفة",co:"ألوميل",g:"slide",l:2,w:-2.0,h:-6.6,sgw:-12.0,sgh:-16.6,nl:1,wt:1.5},
+  {n:"ألوميل M9000 جرار 4 ضلفة (M9004)",co:"ألوميل",g:"slide",l:4,w:6.5,h:-6.6,sgw:-12.0,sgh:-16.6,nl:2,wt:1.6},
+  {n:"ألوميل M940 جرار 2 ضلفة",co:"ألوميل",g:"slide",l:2,w:-2.0,h:-6.5,sgw:-11.5,sgh:-16.0,nl:1,wt:1.45},
+  {n:"ألوميل M940 تقابل صغير 4 ضلفة",co:"ألوميل",g:"slide",l:4,w:5.0,h:-6.5,sgw:-11.5,sgh:-16.0,nl:2,wt:1.5},
+  {n:"ألوميل M940 تقابل كبير 4 ضلفة",co:"ألوميل",g:"slide",l:4,w:3.5,h:-6.5,sgw:-11.5,sgh:-16.0,nl:2,wt:1.55},
+  {n:"ألوميل M9200 تقابل كبير 4 ضلفة",co:"ألوميل",g:"slide",l:4,w:2.2,h:-6.6,sgw:-13.0,sgh:-17.0,nl:2,wt:1.85},
+  {n:"UPVC مفصلي 60مم (وينتك/فيرات بن - ضلفة)",co:"UPVC",g:"upvc",l:1,w:-4.2,h:-4.2,sgw:-11.4,sgh:-11.4,nl:0,wt:1.3,isUPVC:1},
+  {n:"UPVC مفصلي 70مم (ديكونيك - ضلفتين)",co:"UPVC",g:"upvc",l:2,w:-4.8,h:-4.6,sgw:-12.4,sgh:-12.0,nl:0,wt:1.5,isUPVC:1},
+  {n:"UPVC جرار 2 ضلفة (وينتك/فيرات بن)",co:"UPVC",g:"upvc",l:2,w:1.5,h:-6.2,sgw:-10.5,sgh:-16.5,nl:1,wt:1.45,isUPVC:1},
+  {n:"UPVC وينتك جرار 2 ضلفة",co:"UPVC",g:"slide",l:2,w:2.0,h:-7.3,sgw:-11.0,sgh:-17.3,nl:1,wt:1.45,isUPVC:1},
+  {n:"UPVC كومبن جرار 2 ضلفة",co:"UPVC",g:"slide",l:2,w:1.0,h:-8.0,sgw:-11.5,sgh:-18.0,nl:1,wt:1.5,isUPVC:1},
+  {n:"السعد جرار 4 ضلفة",co:"السعد",g:"slide",l:4,w:-34.0,h:-5.5,sgw:-29.0,sgh:-16.0,nl:2,wt:1.15},
+  {n:"فالف كبير جرار 2 ضلفة",co:"فالف",g:"slide",l:2,w:2.2,h:-6.0,sgw:-9.8,sgh:-15.8,nl:1,wt:1.75},
+  {n:"فالف كبير جرار 4 ضلفة",co:"فالف",g:"slide",l:4,w:9.0,h:-6.0,sgw:-9.8,sgh:-15.8,nl:2,wt:1.85},
+  {n:"ميني فالف جرار 2 ضلفة",co:"فالف",g:"slide",l:2,w:0,h:-5.4,sgw:-9.0,sgh:-14.4,nl:1,wt:1.3},
+  {n:"ميني فالف جرار 4 ضلفة",co:"فالف",g:"slide",l:4,w:4.5,h:-5.4,sgw:-9.0,sgh:-14.4,nl:2,wt:1.35}
 );
 var DB = JSON.parse(JSON.stringify(DEFAULT_DB));
 function syncCadCells() {
@@ -1603,10 +1815,10 @@ function navTo(pageNum, tabNum) {
 }
 
 function go(n) {
-  var t = "بيانات الورشة,دليل المملكة الشامل ـ PRO,المشاريع المحفوظة,الكتالوج الفني,لوحة المالك,حول البرنامج,حاسبة الزوايا,مخزن الفضلات,بورصة الأسعار اليومية".split(",");
+  var t = "بيانات الورشة,دليل المملكة الشامل ـ PRO,المشاريع المحفوظة,الكتالوج الفني,لوحة المالك,حول البرنامج,حاسبة الزوايا,مخزن الفضلات,بورصة الأسعار اليومية,حاسبة الدورانات,استوديو العرض 3D".split(",");
   ge("pt").innerText = (n == 2 && ge("uName").value) ? ge("uName").value : t.at(n - 1);
   if (ge("kpiStrip")) ge("kpiStrip").style.display = (n == 2) ? "grid" : "none";
-  for (var i = 1; i <= 9; i++) {
+  for (var i = 1; i <= 11; i++) {
     if (ge("p" + i)) ge("p" + i).style.display = (i == n) ? "block" : "none";
   }
   ge("mn").style.display = "none";
@@ -1616,7 +1828,283 @@ function go(n) {
     ge("cloudKey").value = cloudCfg.key;
   }
   if (n === 9) loadMarketInputs();
+  if (n === 11) render3DModel();
   rl();
+}
+
+// --- محرك استوديو العرض المجسم 3D ---
+var rotX3d = 5, rotY3d = -22, isDrag3d = false, lastX3d = 0, lastY3d = 0, isOpen3d = false;
+
+function startRot3D(e) {
+  isDrag3d = true;
+  var pt = e.touches ? e.touches[0] : e;
+  lastX3d = pt.clientX;
+  lastY3d = pt.clientY;
+}
+function moveRot3D(e) {
+  if (!isDrag3d) return;
+  var pt = e.touches ? e.touches[0] : e;
+  rotY3d += (pt.clientX - lastX3d) * 0.6;
+  rotX3d -= (pt.clientY - lastY3d) * 0.6;
+  if (rotX3d > 45) rotX3d = 45;
+  if (rotX3d < -45) rotX3d = -45;
+  lastX3d = pt.clientX;
+  lastY3d = pt.clientY;
+  if (ge("model3dBox")) ge("model3dBox").style.transform = "rotateX(" + rotX3d + "deg) rotateY(" + rotY3d + "deg)";
+}
+function endRot3D() { isDrag3d = false; }
+
+function resetView3D() {
+  rotX3d = 5; rotY3d = -22;
+  if (ge("model3dBox")) ge("model3dBox").style.transform = "rotateX(5deg) rotateY(-22deg)";
+}
+
+function toggleOpen3D() {
+  isOpen3d = !isOpen3d;
+  render3DModel();
+}
+
+function switchCat3D() {
+  var cat = ge("cat3d") ? ge("cat3d").value : "win";
+  if (ge("winOpts3d")) ge("winOpts3d").style.display = (cat === "win") ? "block" : "none";
+  if (ge("kitOpts3d")) ge("kitOpts3d").style.display = (cat === "kit") ? "block" : "none";
+  if (cat === "kit") {
+    if (ge("w3d")) ge("w3d").value = 240;
+    if (ge("h3d")) ge("h3d").value = 210;
+  } else {
+    if (ge("w3d")) ge("w3d").value = 160;
+    if (ge("h3d")) ge("h3d").value = 120;
+  }
+  render3DModel();
+}
+
+function renderKitchen3D(pxW, pxH, W) {
+  var kProf = ge("kitProf3d") ? ge("kitProf3d").value : "قطاع مطابخ ألوميتال";
+  var kType = ge("kitType3d").value;
+  var kRaw = ge("kitCol3d").value.split("|");
+  var kCol = kRaw.shift();
+  var isHPL = (kRaw.shift() === "hpl");
+  var mCol = ge("marble3d").value;
+  var hCol = ge("handle3d").value;
+  var ledOn = (ge("led3d").value === "on");
+  var colsCount = Math.max(2, Math.round(W / 55));
+  var unitW = pxW / colsCount;
+  var ledGlow = ledOn ? "box-shadow:0 12px 22px rgba(251,191,36,0.75);" : "";
+  var doorOpenRot = isOpen3d ? "rotateY(-60deg)" : "rotateY(0deg)";
+  var drawerPull = isOpen3d ? "translateZ(26px)" : "translateZ(2px)";
+
+  var upperHTML = "";
+  if (kType === "full" || kType === "wall") {
+    var uH = (kType === "full") ? pxH * 0.34 : pxH * 0.65;
+    var uDoors = "";
+    for (var u = 0; u < colsCount; u++) {
+      var isDish = (u === 1);
+      var bg = isDish ? "rgba(186,230,253,0.35)" : kCol;
+      var bd = isDish ? "border:5px solid " + kCol + ";" : "border:1px solid rgba(0,0,0,0.45);";
+      uDoors += '<div style="width:' + unitW + 'px;height:100%;box-sizing:border-box;background:' + bg + ';' + bd + 'position:relative;transform-origin:left center;transform:' + doorOpenRot + ';transition:all 0.5s;"><div style="position:absolute;bottom:8px;right:6px;width:3px;height:16px;background:' + hCol + ';"></div></div>';
+    }
+    upperHTML = '<div style="width:' + pxW + 'px;height:' + uH + 'px;background:#1e293b;position:relative;transform-style:preserve-3d;' + ledGlow + '"><div style="display:flex;width:100%;height:100%;transform-style:preserve-3d;">' + uDoors + '</div></div>';
+  }
+  var lowerHTML = "";
+  if (kType === "full" || kType === "base") {
+    var lH = (kType === "full") ? pxH * 0.42 : pxH * 0.72;
+    var lUnits = "";
+    for (var b = 0; b < colsCount; b++) {
+      if (b === 0) {
+        var drH = lH / 3;
+        lUnits += '<div style="width:' + unitW + 'px;height:100%;display:flex;flex-direction:column;transform-style:preserve-3d;"><div style="height:' + drH + 'px;background:' + kCol + ';border:1px solid #000;transform:' + drawerPull + ';transition:all 0.5s;"></div><div style="height:' + drH + 'px;background:' + kCol + ';border:1px solid #000;transform:' + drawerPull + ';transition:all 0.5s;"></div><div style="height:' + drH + 'px;background:' + kCol + ';border:1px solid #000;"></div></div>';
+      } else {
+        lUnits += '<div style="width:' + unitW + 'px;height:100%;box-sizing:border-box;background:' + kCol + ';border:1px solid #000;position:relative;transform-origin:left center;transform:' + doorOpenRot + ';transition:all 0.5s;"><div style="position:absolute;top:8px;right:6px;width:3px;height:16px;background:' + hCol + ';"></div></div>';
+      }
+    }
+    lowerHTML = '<div style="width:' + pxW + 'px;transform-style:preserve-3d;"><div style="width:' + (pxW + 6) + 'px;margin-left:-3px;height:9px;background:' + mCol + ';transform:translateZ(6px);"></div><div style="width:' + pxW + 'px;height:' + lH + 'px;display:flex;transform-style:preserve-3d;">' + lUnits + '</div><div style="width:' + (pxW - 6) + 'px;margin:0 auto;height:10px;background:#334155;"></div></div>';
+  }
+
+  var tallHTML = "";
+  if (kType === "tall") {
+    var tDoors = "";
+    for (var t = 0; t < colsCount; t++) {
+      tDoors += '<div style="width:' + unitW + 'px;height:100%;box-sizing:border-box;background:' + kCol + ';border:1px solid #000;position:relative;transform-origin:left center;transform:' + doorOpenRot + ';transition:all 0.5s;"><div style="position:absolute;top:45%;right:6px;width:3px;height:26px;background:' + hCol + ';"></div></div>';
+    }
+    tallHTML = '<div style="width:' + pxW + 'px;height:' + pxH + 'px;display:flex;transform-style:preserve-3d;">' + tDoors + '</div>';
+  }
+
+  var gap = (kType === "full") ? '<div style="height:' + (pxH * 0.22) + 'px;"></div>' : '';
+  ge("model3dBox").innerHTML = '<div style="transform-style:preserve-3d;">' + upperHTML + gap + lowerHTML + tallHTML + '</div>';
+
+  if (ge("specs3dBox")) {
+    var matNote = isHPL ? "ألواح <b>HPL مضغوط عالي الكثافة</b>" : "ألواح <b>كلادينج / بولي لاك</b>";
+    ge("specs3dBox").innerHTML = "📋 <b>مواصفات المطبخ:</b> القطاع: <b>" + kProf + "</b> | الخامة: " + matNote + " | <b>" + colsCount + " وحدة</b> + <b>" + (colsCount * 4) + " مفصلة باكم</b> + <b>3 مجرى تلسكوبي</b> + <b>مطبقية ستانلس</b>";
+  }
+}
+function render3DModel() {
+  if (!ge("model3dBox")) return;
+  var cat = ge("cat3d") ? ge("cat3d").value : "win";
+  var W = parseFloat(ge("w3d") ? ge("w3d").value : 160) || 160;
+  var H = parseFloat(ge("h3d") ? ge("h3d").value : 120) || 120;
+  if (ge("dimLabel3d")) ge("dimLabel3d").innerText = W + " × " + H + " سم";
+
+  var maxW = 210, maxH = 230;
+  var scale = Math.min(maxW / W, maxH / H);
+  var pxW = Math.max(90, W * scale);
+  var pxH = Math.max(90, H * scale);
+
+  if (cat === "kit" && ge("kitType3d")) {
+    renderKitchen3D(pxW, pxH, W);
+    return;
+  }
+
+  var type = ge("type3d").value;
+  var frameCol = ge("col3d").value;
+  var glassCol = ge("gls3d").value;
+  var depth = 18;
+  var borderCol = (frameCol === "#1e293b") ? "#475569" : "#64748b";
+  var archRadius = (type === "arch") ? (pxW / 2) + "px " + (pxW / 2) + "px 0 0" : "2px";
+  var sashesHTML = "";
+  var leafBase = "height:100%;box-sizing:border-box;border:6px solid " + frameCol + ";outline:1px solid " + borderCol + ";background:" + glassCol + ";transition:all 0.5s ease;position:relative;box-shadow:inset 0 0 12px rgba(255,255,255,0.25);";
+  if (type === "slide2") {
+    var move = isOpen3d ? "translateX(42%)" : "translateX(0)";
+    sashesHTML = '<div style="width:52%;' + leafBase + 'position:absolute;left:0;top:0;transform:' + move + ' translateZ(4px);"></div><div style="width:52%;' + leafBase + 'position:absolute;right:0;top:0;transform:translateZ(-2px);"></div>';
+  } else if (type === "slide3") {
+    var m1 = isOpen3d ? "translateX(33%)" : "translateX(0)";
+    var m2 = isOpen3d ? "translateX(-33%)" : "translateX(0)";
+    sashesHTML = '<div style="width:36%;' + leafBase + 'position:absolute;left:0;top:0;transform:' + m1 + ' translateZ(5px);"></div><div style="width:36%;' + leafBase + 'position:absolute;left:32%;top:0;transform:translateZ(0px);"></div><div style="width:36%;' + leafBase + 'position:absolute;right:0;top:0;transform:' + m2 + ' translateZ(-4px);"></div>';
+  } else if (type === "hinge2" || type === "door2") {
+    var rotL = isOpen3d ? "rotateY(-65deg)" : "rotateY(0deg)";
+    var rotR = isOpen3d ? "rotateY(65deg)" : "rotateY(0deg)";
+    var panel = (type === "door2") ? '<div style="position:absolute;bottom:0;left:0;width:100%;height:35%;background:' + frameCol + ';border-top:2px solid ' + borderCol + ';"></div>' : '';
+    sashesHTML = '<div style="display:flex;width:100%;height:100%;transform-style:preserve-3d;"><div style="width:50%;' + leafBase + 'transform-origin:left center;transform:' + rotL + ';">' + panel + '</div><div style="width:50%;' + leafBase + 'transform-origin:right center;transform:' + rotR + ';">' + panel + '</div></div>';
+  } else if (type === "hinge1" || type === "arch") {
+    var rotS = isOpen3d ? "rotateY(-65deg)" : "rotateY(0deg)";
+    sashesHTML = '<div style="width:100%;' + leafBase + 'border-radius:' + archRadius + ';transform-origin:left center;transform:' + rotS + ';"></div>';
+  } else if (type === "door1") {
+    var rotD = isOpen3d ? "rotateY(-65deg)" : "rotateY(0deg)";
+    sashesHTML = '<div style="width:100%;' + leafBase + 'transform-origin:left center;transform:' + rotD + ';"><div style="position:absolute;bottom:0;left:0;width:100%;height:38%;background:' + frameCol + ';border-top:3px solid ' + borderCol + ';"></div></div>';
+  }
+
+  ge("model3dBox").innerHTML = '<div style="width:' + pxW + 'px;height:' + pxH + 'px;position:relative;transform-style:preserve-3d;"><div style="width:100%;height:100%;box-sizing:border-box;border:8px solid ' + frameCol + ';outline:1px solid ' + borderCol + ';border-radius:' + archRadius + ';position:relative;transform-style:preserve-3d;box-shadow:0 15px 30px rgba(0,0,0,0.6);">' + sashesHTML + '</div><div style="position:absolute;top:0;right:0;width:' + depth + 'px;height:100%;background:' + frameCol + ';filter:brightness(0.75);transform-origin:right center;transform:rotateY(90deg);"></div><div style="position:absolute;top:0;left:0;width:' + depth + 'px;height:100%;background:' + frameCol + ';filter:brightness(0.75);transform-origin:left center;transform:rotateY(-90deg);"></div><div style="position:absolute;top:0;left:0;width:100%;height:' + depth + 'px;background:' + frameCol + ';filter:brightness(0.85);transform-origin:top center;transform:rotateX(-90deg);"></div><div style="position:absolute;bottom:0;left:0;width:100%;height:' + depth + 'px;background:' + frameCol + ';filter:brightness(0.65);transform-origin:bottom center;transform:rotateX(90deg);"></div></div>';
+
+  if (ge("specs3dBox")) {
+    var area = ((W * H) / 10000).toFixed(2);
+    var selOpt = ge("type3d").options.item(ge("type3d").selectedIndex);
+    var typeLabel = selOpt ? selOpt.text : "";
+    ge("specs3dBox").innerHTML = "📋 <b>بيانات الفتحة للعميل:</b> المساحة الكلية = <b>" + area + " م²</b> | نظام التشغيل: <b>" + typeLabel + "</b>";
+  }
+}
+
+
+
+function calcArchPro() {
+  var W = parseFloat(ge("archW").value);
+  var H = parseFloat(ge("archH").value);
+  var Leg = parseFloat(ge("archLeg").value) || 0;
+
+  if (!W || !H || W <= 0 || H <= 0) {
+    return;
+  }
+
+  var R = (H / 2) + ((W * W) / (8 * H));
+  var sinHalf = (W / 2) / R;
+  if (sinHalf > 1) sinHalf = 1;
+  var theta = 2 * Math.asin(sinHalf);
+  var arcL = R * theta;
+  var deg = theta * (180 / Math.PI);
+  var cutDeg = Math.abs(90 - (deg / 2));
+
+  ge("outArcL").innerText = arcL.toFixed(1);
+  ge("outRawL").innerText = (arcL + 30).toFixed(1);
+  ge("outRad").innerText = R.toFixed(1);
+  ge("outAng").innerText = deg.toFixed(1);
+  ge("outCut").innerText = cutDeg.toFixed(1);
+  ge("archResBox").style.display = "block";
+  ge("cadBox").style.display = "block";
+
+  var canvas = ge("archCanvas");
+  var ctx = canvas.getContext("2d");
+  var cw = canvas.width;
+  var ch = canvas.height;
+  ctx.clearRect(0, 0, cw, ch);
+
+  ctx.strokeStyle = "rgba(30, 58, 138, 0.25)";
+  ctx.lineWidth = 1;
+  for (var gx = 0; gx < cw; gx += 20) {
+    ctx.beginPath(); ctx.moveTo(gx, 0); ctx.lineTo(gx, ch); ctx.stroke();
+  }
+  for (var gy = 0; gy < ch; gy += 20) {
+    ctx.beginPath(); ctx.moveTo(0, gy); ctx.lineTo(cw, gy); ctx.stroke();
+  }
+
+  var totalH = H + Leg;
+  var pad = 45;
+  var scaleX = (cw - pad * 2) / W;
+  var scaleY = (ch - pad * 2) / totalH;
+  var scale = Math.min(scaleX, scaleY);
+
+  var drawW = W * scale;
+  var drawH = H * scale;
+  var drawLeg = Leg * scale;
+  var drawR = R * scale;
+
+  var startX = (cw - drawW) / 2;
+  var endX = startX + drawW;
+  var bottomY = ch - 30;
+  var springY = bottomY - drawLeg;
+  var topY = springY - drawH;
+  var centerX = cw / 2;
+  var centerY = topY + drawR;
+
+  ctx.fillStyle = "rgba(56, 189, 248, 0.12)";
+  ctx.beginPath();
+  ctx.moveTo(startX, bottomY);
+  ctx.lineTo(startX, springY);
+  var startAngle = Math.atan2(springY - centerY, startX - centerX);
+  var endAngle = Math.atan2(springY - centerY, endX - centerX);
+  ctx.arc(centerX, centerY, drawR, startAngle, endAngle, false);
+  ctx.lineTo(endX, bottomY);
+  ctx.closePath();
+  ctx.fill();
+
+  ctx.strokeStyle = "#38bdf8";
+  ctx.lineWidth = 3;
+  ctx.beginPath();
+  ctx.moveTo(startX, bottomY);
+  ctx.lineTo(startX, springY);
+  ctx.arc(centerX, centerY, drawR, startAngle, endAngle, false);
+  ctx.lineTo(endX, bottomY);
+  ctx.lineTo(startX, bottomY);
+  ctx.stroke();
+
+  ctx.setLineDash([4, 4]);
+  ctx.strokeStyle = "#94a3b8";
+  ctx.lineWidth = 1;
+  ctx.beginPath();
+  ctx.moveTo(startX, springY);
+  ctx.lineTo(endX, springY);
+  ctx.stroke();
+
+  ctx.strokeStyle = "#fbbf24";
+  ctx.beginPath();
+  ctx.moveTo(centerX, springY);
+  ctx.lineTo(centerX, topY);
+  ctx.stroke();
+  ctx.setLineDash([]);
+
+  ctx.font = "bold 11px sans-serif";
+  ctx.textAlign = "center";
+
+  ctx.fillStyle = "#4ade80";
+  ctx.fillText("W = " + W + " cm", centerX, bottomY + 16);
+
+  ctx.fillStyle = "#fbbf24";
+  ctx.fillText("H=" + H, centerX + 24, springY - (drawH / 2) + 4);
+
+  ctx.fillStyle = "#38bdf8";
+  ctx.fillText("R = " + R.toFixed(1) + " cm | قوس = " + arcL.toFixed(1) + " cm", centerX, topY - 10);
+
+  if (Leg > 0) {
+    ctx.fillStyle = "#cbd5e1";
+    ctx.fillText(Leg + "cm", startX - 22, springY + (drawLeg / 2));
+  }
 }
 
 function addMedia() {
