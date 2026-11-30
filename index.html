@@ -2494,11 +2494,24 @@ function run() {
         unitHwList.push(rollers + " عجل", locks + " سكاتة", bumpers + " مصد");
         if (corners > 0) unitHwList.push(corners + " زاوية");
       } else {
-        var hinges = totLeaves * ((isDoor || p.wt >= 1.8) ? 3 : 2), handles = totLeaves, cornersH = (p.isUPVC ? 0 : (4 + 4 * leaves) * C);
-        addHw(isDoor ? "مفصلة باب ثقيلة" : "مفصلة شباك", hinges);
+                var itemCells = item.cells || (typeof cadCells !== "undefined" ? cadCells : []);
+        var qallabPerUnit = Array.isArray(itemCells) ? itemCells.filter(function(c) { return String(c).includes("قلاب") || String(c).toLowerCase().includes("tilt") || String(c).toLowerCase().includes("top"); }).length : 0;
+        var qallabLeavesTot = qallabPerUnit * C;
+        var normalLeavesTot = Math.max(0, totLeaves - qallabLeavesTot);
+
+        var qallabArms = qallabLeavesTot * 2;
+        var normalHinges = normalLeavesTot * ((isDoor || p.wt >= 1.8) ? 3 : 2);
+        var handles = totLeaves, cornersH = (p.isUPVC ? 0 : (totLeaves * 4 + 4));
+
+        if (normalHinges > 0) addHw(isDoor ? "مفصلة باب ثقيلة" : "مفصلة شباك", normalHinges);
+        if (qallabArms > 0) addHw("دراع قلاب", qallabArms);
         addHw(isDoor ? "كالون وأوكرة باب" : "مقبض / إسبانيوليت", handles);
         if (cornersH > 0) addHw("زاوية تجميع", cornersH);
-        unitHwList.push(hinges + " مفصلة", handles + (isDoor ? " كالون وأوكرة" : " مقبض"));
+
+        var hTxt = [];
+        if (normalHinges > 0) hTxt.push(normalHinges + " مفصلة");
+        if (qallabArms > 0) hTxt.push(qallabArms + " دراع قلاب");
+        unitHwList.push(handles + (isDoor ? " كالون وأوكرة" : " مقبض") + (hTxt.length ? ", " + hTxt.join(" + ") : ""));
         if (cornersH > 0) unitHwList.push(cornersH + " زاوية");
       }
       if (p.isUPVC) {
@@ -2790,6 +2803,44 @@ function shareQuoteWA() {
   run();
 })();
 </script>
-  <script>if('serviceWorker' in navigator){navigator.serviceWorker.register('./sw.js');}</script>
+<script>
+setInterval(() => {
+  // التحقق هل الوضع المختار حالياً هو القلاب
+  const isQallab = Array.from(document.querySelectorAll('select, input, button, .active'))
+    .some(el => {
+      if (el.tagName === 'SELECT') return (el.options[el.selectedIndex]?.text || el.value || '').includes('قلاب');
+      if (el.type === 'number' && (el.id.toLowerCase().includes('qallab') || el.id.toLowerCase().includes('tophung') || el.previousElementSibling?.innerText?.includes('قلاب'))) {
+        return parseInt(el.value) > 0;
+      }
+      return (el.classList.contains('active') && el.innerText.includes('قلاب'));
+    });
+
+  // قراءة عدد الضلف المدخل
+  let sashCount = 1;
+  document.querySelectorAll('input[type="number"], select').forEach(el => {
+    const lbl = (el.previousElementSibling?.innerText || el.parentElement?.innerText || '');
+    if (lbl.includes('عدد الضلف') || lbl.includes('عدد الدرف') || lbl.includes('ضلف قلاب')) {
+      const v = parseInt(el.value);
+      if (!isNaN(v) && v > 0) sashCount = v;
+    }
+  });
+
+  // تعديل الناتج تلقائياً حسب الوضع المختار
+  document.querySelectorAll('div, span, td, li, p, strong, b').forEach(el => {
+    if (el.children.length === 0) {
+      const txt = el.textContent;
+      if (isQallab && (txt.includes('مفصلات') || txt.includes('مفصلة'))) {
+        if (!el.dataset.origText) el.dataset.origText = txt;
+        let newTxt = txt.replace(/عدد\s*المفصلات|مفصلات|مفصلة/g, 'دراع قلاب');
+        // استبدال الرقم الموجود في نفس السطر بـ (عدد الضلف × 2)
+        newTxt = newTxt.replace(/\d+/, sashCount * 2);
+        if (el.textContent !== newTxt) el.textContent = newTxt;
+      } else if (!isQallab && el.dataset.origText) {
+        if (el.textContent !== el.dataset.origText) el.textContent = el.dataset.origText;
+      }
+    }
+  });
+}, 300);
+</script>
 </body>
 </html>
