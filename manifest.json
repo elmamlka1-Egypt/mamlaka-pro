@@ -6,13 +6,12 @@
   "display": "standalone",
   "background_color": "#090b10",
   "theme_color": "#f5b942",
-  "orientation": "portrait",
   "icons": [
     {
-      "src": "https://flaticon.com",
+      "src": "data:image/svg+xml,%3Csvg xmlns='http://w3.org' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='100' fill='%23090b10'/%3E%3Cpath d='M96 368h320v40H96zm16-48L64 160l112 72 80-112 80 112 112-72-48 160z' fill='%23f5b942'/%3E%3C/svg%3E",
       "sizes": "512x512",
-      "type": "image/png",
-      "purpose": "any maskable"
+      "type": "image/svg+xml",
+      "purpose": "any"
     }
   ]
 }
