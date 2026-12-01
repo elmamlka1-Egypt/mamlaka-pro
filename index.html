@@ -3583,54 +3583,109 @@ setInterval(() => {
         });
     }
 </script>
-<!-- نظام إحصائيات الزوار والتجارب المجانية المربوط بالسحابة -->
+<!-- نظام الإحصائيات السحابي (جدول الزوار + الموقع + مزامنة الإشعارات) -->
 <script>
 const SB_PROJECT_URL = 'https://supabase.co';
 const SB_PUBLIC_KEY  = 'sb_publishable_2jgEx9CEoOh3cbP6LJqHQQ_gsrKMSDK';
+const SB_HEADERS = {
+  'apikey': SB_PUBLIC_KEY,
+  'Authorization': `Bearer ${SB_PUBLIC_KEY}`,
+  'Content-Type': 'application/json'
+};
 
-(async function initVisitorTracker() {
+(async function initCloudSystem() {
+  // 1. بصمة الجهاز + جلب الـ IP والموقع الجغرافي (الدولة والمدينة)
   let devId = localStorage.getItem('kg_dev_fp');
   if (!devId) {
-    devId = 'DEV-' + Math.random().toString(36).substring(2, 10).toUpperCase();
+    devId = 'DEV-' + Math.random().toString(36).substring(2, 9).toUpperCase();
     localStorage.setItem('kg_dev_fp', devId);
   }
-  let userIP = 'غير معروف';
+
+  let ipWithLoc = 'غير معروف';
   try {
-    const res = await fetch('https://ipify.org');
-    const data = await res.json();
-    userIP = data.ip || 'غير معروف';
-  } catch (e) {}
+    const geoRes = await fetch('https://ipwho.is');
+    const geo = await geoRes.json();
+    if (geo && geo.ip) {
+      const loc = [geo.country, geo.city].filter(Boolean).join(' - ');
+      ipWithLoc = loc ? `${geo.ip} (${loc})` : geo.ip;
+    }
+  } catch (e) {
+    try {
+      const r2 = await fetch('https://ipify.org');
+      const d2 = await r2.json();
+      ipWithLoc = d2.ip || 'غير معروف';
+    } catch (e2) {}
+  }
 
   const visitRecord = {
     device_id: devId,
-    ip_address: userIP,
+    ip_address: ipWithLoc,
     workshop: localStorage.getItem('kg_ws_name') || 'زائر / تجربة',
-    phone: localStorage.getItem('kg_ws_phone') || 'لم يسجل هاتف',
-    status: localStorage.getItem('kg_sub_type') || 'فتح البرنامج / تجربة 3 أيام',
+    phone: localStorage.getItem('kg_ws_phone') || 'لم يسجل',
+    status: localStorage.getItem('kg_sub_type') || 'فتح البرنامج',
     visit_time: new Date().toLocaleString('ar-EG')
   };
 
-  let localStats = JSON.parse(localStorage.getItem('kg_all_stats') || '[]');
-  const exists = localStats.find(x => x.device_id === devId);
-  if (!exists) { localStats.unshift(visitRecord); }
-  else { exists.visit_time = visitRecord.visit_time; exists.ip_address = userIP; }
-  localStorage.setItem('kg_all_stats', JSON.stringify(localStats));
-
+  // 2. حفظ وتثبيت الزائر في السحابة (تحديث إذا كان موجوداً أو إضافة جديد)
   try {
-    await fetch(`${SB_PROJECT_URL}/rest/v1/app_visitors`, {
-      method: 'POST',
-      headers: {
-        'apikey': SB_PUBLIC_KEY,
-        'Authorization': `Bearer ${SB_PUBLIC_KEY}`,
-        'Content-Type': 'application/json',
-        'Prefer': 'resolution=merge-duplicates'
-      },
-      body: JSON.stringify(visitRecord)
-    });
+    const chk = await fetch(`${SB_PROJECT_URL}/rest/v1/app_visitors?device_id=eq.${devId}`, { headers: SB_HEADERS });
+    const found = await chk.json();
+    if (Array.isArray(found) && found.length > 0) {
+      await fetch(`${SB_PROJECT_URL}/rest/v1/app_visitors?device_id=eq.${devId}`, {
+        method: 'PATCH',
+        headers: SB_HEADERS,
+        body: JSON.stringify({ ip_address: ipWithLoc, visit_time: visitRecord.visit_time, workshop: visitRecord.workshop, phone: visitRecord.phone })
+      });
+    } else {
+      await fetch(`${SB_PROJECT_URL}/rest/v1/app_visitors`, {
+        method: 'POST',
+        headers: SB_HEADERS,
+        body: JSON.stringify(visitRecord)
+      });
+    }
   } catch (err) {}
 
-  // مراقبة ذكية: تضع بطاقة الإحصائيات فوق بطاقة "توليد كود اشتراك جديد" بمجرد فتح لوحة المالك
+  // 3. جلب الإشعارات السحابية تلقائياً لكل الزوار (حتى في المتصفح الخفي)
+  try {
+    const nRes = await fetch(`${SB_PROJECT_URL}/rest/v1/notifications?select=*&order=id.desc&limit=3`, { headers: SB_HEADERS });
+    const notes = await nRes.json();
+    if (Array.isArray(notes) && notes.length > 0) {
+      const latest = notes;
+      const lastSeen = localStorage.getItem('kg_seen_note_id');
+      if (String(latest.id) !== String(lastSeen)) {
+        const banner = document.createElement('div');
+        banner.style.cssText = 'position:fixed;top:12px;left:50%;transform:translateX(-50%);width:92%;max-width:400px;background:#064e3b;color:#fff;padding:12px 14px;border-radius:12px;border:2px solid #10b981;z-index:99999;box-shadow:0 8px 25px rgba(0,0,0,0.5);text-align:right;font-size:13px;';
+        banner.innerHTML = `<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;"><b style="color:#34d399;">🔔 إشعار من إدارة البرنامج</b><button onclick="localStorage.setItem('kg_seen_note_id','${latest.id}');this.parentElement.parentElement.remove();" style="background:#ef4444;color:#fff;border:none;border-radius:6px;padding:2px 8px;font-weight:bold;cursor:pointer;">إغلاق ✕</button></div><div>${latest.message || latest.title || ''}</div>`;
+        document.body.appendChild(banner);
+      }
+    }
+  } catch (e) {}
+  // 4. ربط زر "نشر الإشعار في الجرس" في لوحة المالك بالسحابة مباشرة + عرض جدول الزوار
   setInterval(() => {
+    // ربط زر نشر الإشعار ليحفظ في Supabase تلقائياً
+    const btns = document.querySelectorAll('button');
+    for (let b of btns) {
+      if (b.innerText && b.innerText.includes('نشر الإشعار') && !b.dataset.cloudBound) {
+        b.dataset.cloudBound = '1';
+        b.addEventListener('click', async () => {
+          const card = b.parentElement;
+          const inputs = card ? card.querySelectorAll('input, textarea') : [];
+          let msgText = '';
+          inputs.forEach(inp => { if (inp.value && inp.value.trim()) msgText += (msgText ? ' - ' : '') + inp.value.trim(); });
+          if (msgText) {
+            try {
+              await fetch(`${SB_PROJECT_URL}/rest/v1/notifications`, {
+                method: 'POST',
+                headers: SB_HEADERS,
+                body: JSON.stringify({ title: 'تنبيه الإدارة', message: msgText })
+              });
+            } catch (e) {}
+          }
+        });
+      }
+    }
+
+    // حقن جدول الزوار والإحصائيات داخل لوحة تحكم المالك
     if (document.getElementById('ownerStatsBox')) return;
     const allTitles = document.querySelectorAll('h2, h3, h4, div, span');
     for (let el of allTitles) {
@@ -3639,12 +3694,26 @@ const SB_PUBLIC_KEY  = 'sb_publishable_2jgEx9CEoOh3cbP6LJqHQQ_gsrKMSDK';
         if (card && card.parentElement) {
           const statsDiv = document.createElement('div');
           statsDiv.id = 'ownerStatsBox';
-          statsDiv.style.cssText = 'background:#071912;color:#fff;padding:14px;border-radius:14px;margin-bottom:14px;border:1.5px solid #10b981;text-align:right;box-shadow:0 4px 12px rgba(0,0,0,0.3);';
+          statsDiv.style.cssText = 'background:#071912;color:#fff;padding:12px;border-radius:14px;margin-bottom:14px;border:1.5px solid #10b981;text-align:right;box-shadow:0 4px 12px rgba(0,0,0,0.3);';
           statsDiv.innerHTML = `
-            <h4 style="color:#34d399;margin-bottom:8px;text-align:center;font-size:15px;">📊 إحصائيات دخول البرنامج والتجارب المجانية</h4>
-            <div style="font-size:13px;margin-bottom:10px;text-align:center;">إجمالي الأجهزة المسجلة: <b id="statTotalCount" style="color:#fbbf24;font-size:17px;">${localStats.length}</b> جهاز</div>
-            <button type="button" onclick="refreshOwnerStats()" style="width:100%;background:linear-gradient(135deg,#059669,#047857);color:#fff;border:none;padding:10px;border-radius:8px;font-weight:bold;margin-bottom:10px;cursor:pointer;font-size:13px;">🔄 تحديث الإحصائيات من السحابة</button>
-            <div id="statUsersList" style="max-height:240px;overflow-y:auto;font-size:12px;"></div>
+            <h4 style="color:#34d399;margin-bottom:6px;text-align:center;font-size:15px;">📊 جدول إحصائيات الزوار والموقع الجغرافي</h4>
+            <div style="font-size:13px;margin-bottom:8px;text-align:center;">إجمالي الزوار الثابت بالسحابة: <b id="statTotalCount" style="color:#fbbf24;font-size:17px;">0</b> زائر</div>
+            <button type="button" onclick="refreshOwnerStats()" style="width:100%;background:linear-gradient(135deg,#059669,#047857);color:#fff;border:none;padding:9px;border-radius:8px;font-weight:bold;margin-bottom:8px;cursor:pointer;font-size:13px;">🔄 تحديث جدول الزوار من السحابة</button>
+            <div style="overflow-x:auto;max-height:260px;">
+              <table style="width:100%;border-collapse:collapse;font-size:11px;text-align:center;background:#0f2920;color:#fff;">
+                <thead>
+                  <tr style="background:#064e3b;color:#34d399;">
+                    <th style="padding:6px;border:1px solid #10b981;">#</th>
+                    <th style="padding:6px;border:1px solid #10b981;">الاسم / الهاتف</th>
+                    <th style="padding:6px;border:1px solid #10b981;">الـ IP والموقع</th>
+                    <th style="padding:6px;border:1px solid #10b981;">وقت الدخول</th>
+                  </tr>
+                </thead>
+                <tbody id="statUsersTableBody">
+                  <tr><td colspan="4" style="padding:8px;">جاري التحميل...</td></tr>
+                </tbody>
+              </table>
+            </div>
           `;
           card.parentElement.insertBefore(statsDiv, card);
           refreshOwnerStats();
@@ -3655,33 +3724,31 @@ const SB_PUBLIC_KEY  = 'sb_publishable_2jgEx9CEoOh3cbP6LJqHQQ_gsrKMSDK';
   }, 800);
 })();
 
-function renderStatsList(list) {
-  const box = document.getElementById('statUsersList');
-  const cnt = document.getElementById('statTotalCount');
-  if (!box) return;
-  if (cnt) cnt.innerText = list.length;
-  if (!list.length) { box.innerHTML = '<div style="text-align:center;color:#9ca3af;">لا توجد زيارات مسجلة بعد.</div>'; return; }
-  box.innerHTML = list.map((u, i) => `
-    <div style="background:#0f2920;padding:9px;border-radius:8px;margin-bottom:6px;border-right:3px solid #10b981;line-height:1.6;">
-      <b>#${i+1} ${u.workshop}</b> | هاتف: <span style="color:#34d399">${u.phone}</span><br>
-      IP: <span style="color:#fca5a5">${u.ip_address}</span> | البصمة: ${u.device_id}<br>
-      الحالة: ${u.status} | آخر دخول: ${u.visit_time}
-    </div>
-  `).join('');
-}
-
 async function refreshOwnerStats() {
+  const tbody = document.getElementById('statUsersTableBody');
+  const cnt = document.getElementById('statTotalCount');
+  if (!tbody) return;
   try {
-    const res = await fetch(`${SB_PROJECT_URL}/rest/v1/app_visitors?select=*&order=visit_time.desc`, {
-      headers: { 'apikey': SB_PUBLIC_KEY, 'Authorization': `Bearer ${SB_PUBLIC_KEY}` }
-    });
+    const res = await fetch(`${SB_PROJECT_URL}/rest/v1/app_visitors?select=*&order=visit_time.desc`, { headers: SB_HEADERS });
     const cloudList = await res.json();
-    if (Array.isArray(cloudList) && cloudList.length > 0) {
-      renderStatsList(cloudList);
-      return;
+    if (Array.isArray(cloudList)) {
+      if (cnt) cnt.innerText = cloudList.length;
+      if (!cloudList.length) {
+        tbody.innerHTML = '<tr><td colspan="4" style="padding:8px;">لا توجد زيارات مسجلة بعد.</td></tr>';
+        return;
+      }
+      tbody.innerHTML = cloudList.map((u, i) => `
+        <tr>
+          <td style="padding:5px;border:1px solid #1e3a2f;">${i+1}</td>
+          <td style="padding:5px;border:1px solid #1e3a2f;"><b>${u.workshop || 'زائر'}</b><br><span style="color:#34d399">${u.phone || ''}</span></td>
+          <td style="padding:5px;border:1px solid #1e3a2f;direction:ltr;"><span style="color:#fca5a5">${u.ip_address || ''}</span><br><span style="font-size:9px;color:#9ca3af">${u.device_id || ''}</span></td>
+          <td style="padding:5px;border:1px solid #1e3a2f;font-size:10px;">${u.visit_time || ''}</td>
+        </tr>
+      `).join('');
     }
-  } catch (e) {}
-  renderStatsList(JSON.parse(localStorage.getItem('kg_all_stats') || '[]'));
+  } catch (e) {
+    tbody.innerHTML = '<tr><td colspan="4" style="padding:8px;color:#fca5a5;">تعذر الاتصال بالسحابة</td></tr>';
+  }
 }
 </script>
 </body>
