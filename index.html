@@ -3584,24 +3584,9 @@ setInterval(() => {
     }
 </script>
 <!-- نظام الإحصائيات السحابي وجدول الزوار + الإشعارات العامة لجميع الهواتف -->
-<!-- نظام الإحصائيات السحابي وجدول الزوار + الإشعارات العامة (يستخدم اتصال البرنامج الأصلي تلقائياً) -->
 <script>
-function getWorkingCloudConfig() {
-  let url = localStorage.getItem('sb_url') || localStorage.getItem('supabase_url') || '';
-  let key = localStorage.getItem('sb_key') || localStorage.getItem('supabase_key') || '';
-  if (!url || !key) {
-    document.querySelectorAll('input').forEach(inp => {
-      const v = (inp.value || '').trim();
-      if (v.includes('supabase.co')) url = v;
-      if (v.startsWith('eyJ') || v.startsWith('sb_')) key = v;
-    });
-  }
-  const cleanUrl = url ? url.split('/rest/v1') : 'https://supabase.co';
-  const baseUrl = cleanUrl.replace(/\/+$/, '');
-  const activeKey = key || 'sb_publishable_2jgEx9CEoOh3cbP6LJqHQQ_gsrKMSDK';
-  return { baseUrl, activeKey };
-}
-
+const CLOUD_BASE = 'https://andxmqhtkcnswujlmmsm.supabase.co';
+const CLOUD_KEY  = 'sb_publishable_2jgEx9CEoOh3cbP6LJqHQQ_gsrKMSDK';
 
 (async function initCloudSystem() {
   let devId = localStorage.getItem('kg_dev_fp');
@@ -3620,48 +3605,44 @@ function getWorkingCloudConfig() {
     }
   } catch (e) {}
 
-  setTimeout(async () => {
-    const { baseUrl, activeKey } = getWorkingCloudConfig();
-    const headers = { 'apikey': activeKey, 'Authorization': 'Bearer ' + activeKey, 'Content-Type': 'application/json' };
+  const headers = { 'apikey': CLOUD_KEY, 'Authorization': 'Bearer ' + CLOUD_KEY, 'Content-Type': 'application/json' };
+  const visitRecord = {
+    device_id: devId,
+    ip_address: ipWithLoc,
+    workshop: localStorage.getItem('kg_ws_name') || 'زائر / تجربة',
+    phone: localStorage.getItem('kg_ws_phone') || 'لم يسجل',
+    status: localStorage.getItem('kg_sub_type') || 'فتح البرنامج',
+    visit_time: new Date().toLocaleString('ar-EG')
+  };
 
-    const visitRecord = {
-      device_id: devId,
-      ip_address: ipWithLoc,
-      workshop: localStorage.getItem('kg_ws_name') || 'زائر / تجربة',
-      phone: localStorage.getItem('kg_ws_phone') || 'لم يسجل',
-      status: localStorage.getItem('kg_sub_type') || 'فتح البرنامج',
-      visit_time: new Date().toLocaleString('ar-EG')
-    };
+  try {
+    const chk = await fetch(CLOUD_BASE + '/rest/v1/app_visitors?device_id=eq.' + encodeURIComponent(devId), { headers });
+    const found = await chk.json();
+    if (Array.isArray(found) && found.length > 0) {
+      await fetch(CLOUD_BASE + '/rest/v1/app_visitors?device_id=eq.' + encodeURIComponent(devId), {
+        method: 'PATCH', headers,
+        body: JSON.stringify({ ip_address: ipWithLoc, visit_time: visitRecord.visit_time, workshop: visitRecord.workshop, phone: visitRecord.phone })
+      });
+    } else {
+      await fetch(CLOUD_BASE + '/rest/v1/app_visitors', { method: 'POST', headers, body: JSON.stringify(visitRecord) });
+    }
+  } catch (err) {}
 
-    try {
-      const chk = await fetch(baseUrl + '/rest/v1/app_visitors?device_id=eq.' + encodeURIComponent(devId), { headers });
-      const found = await chk.json();
-      if (Array.isArray(found) && found.length > 0) {
-        await fetch(baseUrl + '/rest/v1/app_visitors?device_id=eq.' + encodeURIComponent(devId), {
-          method: 'PATCH', headers,
-          body: JSON.stringify({ ip_address: ipWithLoc, visit_time: visitRecord.visit_time, workshop: visitRecord.workshop, phone: visitRecord.phone })
-        });
-      } else {
-        await fetch(baseUrl + '/rest/v1/app_visitors', { method: 'POST', headers, body: JSON.stringify(visitRecord) });
+  try {
+    const nRes = await fetch(CLOUD_BASE + '/rest/v1/notifications?select=*&order=id.desc&limit=1', { headers });
+    const notes = await nRes.json();
+    if (Array.isArray(notes) && notes.length > 0) {
+      const latest = notes;
+      const text = latest.message || latest.title;
+      const lastSeen = localStorage.getItem('kg_seen_note_id');
+      if (text && String(latest.id) !== String(lastSeen)) {
+        const banner = document.createElement('div');
+        banner.style.cssText = 'position:fixed;top:14px;left:50%;transform:translateX(-50%);width:92%;max-width:400px;background:#064e3b;color:#fff;padding:14px;border-radius:12px;border:2px solid #10b981;z-index:999999;box-shadow:0 8px 25px rgba(0,0,0,0.6);text-align:right;font-size:13px;';
+        banner.innerHTML = '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;"><b style="color:#34d399;font-size:14px;">🔔 إشعار من إدارة البرنامج</b><button onclick="localStorage.setItem(\'kg_seen_note_id\',\'' + latest.id + '\');this.parentElement.parentElement.remove();" style="background:#ef4444;color:#fff;border:none;border-radius:6px;padding:3px 9px;font-weight:bold;cursor:pointer;">إغلاق ✕</button></div><div style="line-height:1.5;">' + text + '</div>';
+        document.body.appendChild(banner);
       }
-    } catch (err) {}
-
-    try {
-      const nRes = await fetch(baseUrl + '/rest/v1/notifications?select=*&order=id.desc&limit=1', { headers });
-      const notes = await nRes.json();
-      if (Array.isArray(notes) && notes.length > 0) {
-        const latest = notes;
-        const text = latest.message || latest.title;
-        const lastSeen = localStorage.getItem('kg_seen_note_id');
-        if (text && String(latest.id) !== String(lastSeen)) {
-          const banner = document.createElement('div');
-          banner.style.cssText = 'position:fixed;top:14px;left:50%;transform:translateX(-50%);width:92%;max-width:400px;background:#064e3b;color:#fff;padding:14px;border-radius:12px;border:2px solid #10b981;z-index:999999;box-shadow:0 8px 25px rgba(0,0,0,0.6);text-align:right;font-size:13px;';
-          banner.innerHTML = '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;"><b style="color:#34d399;font-size:14px;">🔔 إشعار من إدارة البرنامج</b><button onclick="localStorage.setItem(\'kg_seen_note_id\',\'' + latest.id + '\');this.parentElement.parentElement.remove();" style="background:#ef4444;color:#fff;border:none;border-radius:6px;padding:3px 9px;font-weight:bold;cursor:pointer;">إغلاق ✕</button></div><div style="line-height:1.5;">' + text + '</div>';
-          document.body.appendChild(banner);
-        }
-      }
-    } catch (e) {}
-  }, 1000);
+    }
+  } catch (e) {}
   // حقن بطاقة الإرسال السحابي المباشر + جدول الزوار في لوحة المالك
   setInterval(() => {
     if (document.getElementById('ownerStatsBox')) return;
@@ -3710,14 +3691,12 @@ async function sendCloudNoteNow() {
   const inp = document.getElementById('cloudNoteInput');
   const txt = inp ? inp.value.trim() : '';
   if (!txt) { alert('اكتب نص الإشعار أولاً!'); return; }
-
-  const { baseUrl, activeKey } = getWorkingCloudConfig();
   try {
-    const res = await fetch(baseUrl + '/rest/v1/notifications', {
+    const res = await fetch(CLOUD_BASE + '/rest/v1/notifications', {
       method: 'POST',
       headers: {
-        'apikey': activeKey,
-        'Authorization': 'Bearer ' + activeKey,
+        'apikey': CLOUD_KEY,
+        'Authorization': 'Bearer ' + CLOUD_KEY,
         'Content-Type': 'application/json',
         'Prefer': 'return=minimal'
       },
@@ -3725,13 +3704,13 @@ async function sendCloudNoteNow() {
     });
     if (res.ok || res.status === 201 || res.status === 204) {
       inp.value = '';
-      alert('تم نشر الإشعار بنجاح على السحابة (' + baseUrl + ')!');
+      alert('تم نشر الإشعار بنجاح! سيصل الآن لجميع الهواتف والمتصفحات.');
     } else {
       const errTxt = await res.text();
       alert('رفض السيرفر (' + res.status + '): ' + errTxt);
     }
   } catch (e) {
-    alert('خطأ اتصال مع (' + baseUrl + '): ' + e.message);
+    alert('خطأ اتصال: ' + e.message);
   }
 }
 
@@ -3739,10 +3718,9 @@ async function refreshOwnerStats() {
   const tbody = document.getElementById('statUsersTableBody');
   const cnt = document.getElementById('statTotalCount');
   if (!tbody) return;
-  const { baseUrl, activeKey } = getWorkingCloudConfig();
   try {
-    const res = await fetch(baseUrl + '/rest/v1/app_visitors?select=*&order=visit_time.desc', {
-      headers: { 'apikey': activeKey, 'Authorization': 'Bearer ' + activeKey }
+    const res = await fetch(CLOUD_BASE + '/rest/v1/app_visitors?select=*&order=visit_time.desc', {
+      headers: { 'apikey': CLOUD_KEY, 'Authorization': 'Bearer ' + CLOUD_KEY }
     });
     const cloudList = await res.json();
     if (Array.isArray(cloudList)) {
