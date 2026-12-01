@@ -587,6 +587,7 @@
   <button class="mi" onclick="go(8)">♻️ 8. مخزن الفضلات والبواقي (الرواجع)</button>
   <button class="mi" onclick="go(3)">📁 9. المشاريع المحفوظة ومتابعة التنفيذ</button>
   <button class="mi" onclick="go(5)" style="border-right-color:#ef4444;color:#fca5a5">👑 10. لوحة تحكم المالك وتوليد الاشتراكات</button>
+  <button class="mi" onclick="go(12)">12. 📊 محرك تحليل المقايسات والمناقصات</button>
   <button class="mi" onclick="go(6)">ℹ️ 11. حول البرنامج وحقوق الملكية</button>
   <button class="mi" onclick="forceAppUpdate()" style="border-right-color:#f59e0b;color:#fcd34d;font-weight:bold;">🔄 12. تحديث البرنامج لأحدث إصدار</button>
 </div>
@@ -2983,6 +2984,7 @@ setInterval(() => {
   });
 }, 300);
 </script>
+
 <div id="mkTenderLockScreen" style="border: 1px solid var(--gold, #d4af37); background: var(--card, #12151e); border-radius: 14px; padding: 20px; margin: 15px auto; max-width: 1100px; text-align: center; color: var(--text, #f8fafc);" dir="rtl">
     <h3 style="margin:0 0 8px 0; color: var(--gold, #d4af37); font-size: 1.15rem;">🔐 محرك تحليل وتسعير المناقصات (برقم سري خاص)</h3>
     <p style="font-size:0.85rem; color: var(--muted, #94a3b8); margin-bottom:12px;">أدخل الرقم السري الخاص بأداة المناقصات:</p>
@@ -3941,6 +3943,301 @@ async function refreshOwnerStats() {
     tbody.innerHTML = '<tr><td colspan="4" style="padding:8px;color:#fca5a5;">خطأ: ' + e.message + '</td></tr>';
   }
 }
+</script>
+<!-- بداية كود شات الدعم الفني فقط -->
+<style>
+#mSup{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);z-index:99990;display:none}
+.mPill{background:#12151e;border:1px solid #d4af37;color:#f3e5ab;padding:7px 16px;border-radius:50px;font-size:12px;font-weight:bold;cursor:pointer;display:inline-flex;align-items:center;gap:6px;box-shadow:0 4px 15px rgba(0,0,0,.6)}
+#mChatModal{display:none;position:fixed;inset:0;background:rgba(5,5,7,.92);z-index:99999;align-items:center;justify-content:center;padding:12px}
+#mChatModal.open{display:flex}
+.mChatWin{background:#12151e;border:1px solid #d4af37;border-radius:18px;width:100%;max-width:400px;height:80vh;max-height:540px;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 10px 30px rgba(212,175,55,.2)}
+.mChatHead{background:#0c0e14;padding:13px 16px;border-bottom:1px solid rgba(212,175,55,.3);display:flex;justify-content:space-between;align-items:center;color:#d4af37;font-weight:bold;font-size:14px}
+.mChatBody{flex:1;padding:14px;overflow-y:auto;display:flex;flex-direction:column;gap:10px;background:#090b10}
+.mMsgBot{background:#161924;border:1px solid rgba(212,175,55,.25);border-right:3px solid #d4af37;color:#f8fafc;padding:10px 13px;border-radius:14px 14px 4px 14px;align-self:flex-start;max-width:85%;font-size:13px;line-height:1.5}
+.mMsgUsr{background:linear-gradient(135deg,#d4af37,#b59020);color:#050507;font-weight:bold;padding:9px 13px;border-radius:14px 14px 14px 4px;align-self:flex-end;max-width:82%;font-size:13px}
+.mQuickBar{padding:8px 10px;background:#0c0e14;display:flex;gap:6px;overflow-x:auto;border-top:1px solid rgba(255,255,255,.08)}
+.mQChip{background:#161924;border:1px solid rgba(212,175,55,.4);color:#f3e5ab;padding:5px 10px;border-radius:15px;font-size:11px;white-space:nowrap;cursor:pointer}
+.mChatFoot{display:flex;gap:8px;padding:10px;background:#0c0e14;border-top:1px solid rgba(255,255,255,.1);align-items:center}
+.mChatFoot input{flex:1;background:#161924;border:1px solid #d4af37;border-radius:20px;padding:9px 14px;color:#fff;font-size:13px;outline:none}
+.mSendBtn{background:#d4af37;color:#050507;border:0;border-radius:50%;width:38px;height:38px;font-weight:bold;font-size:16px;cursor:pointer}
+.mWaBar{background:#059669;color:#fff;text-align:center;padding:10px;text-decoration:none;font-weight:bold;font-size:12.5px}
+</style>
+
+<div id="mSup"><button type="button" class="mPill" onclick="mOpenChat(1)">💬 <span>الدعم الفني</span></button></div>
+
+<div id="mChatModal" dir="rtl">
+  <div class="mChatWin">
+    <div class="mChatHead">
+      <span>🤖 شات الدعم الذكي - دليل المملكة PRO</span>
+      <span style="cursor:pointer;color:#ef4444;font-size:18px" onclick="mOpenChat(0)">✕</span>
+    </div>
+    <div id="mChatBody" class="mChatBody">
+      <div class="mMsgBot">مرحباً بك في شات <b>دليل المملكة الشامل PRO</b> 👋<br>أنا مساعدك الذكي، اكتب أي استشارة عن مميزات البرنامج، القطاعات، التقطيع، أو الاشتراكات وسأرد عليك فوراً:</div>
+    </div>
+    <div class="mQuickBar">
+      <button type="button" class="mQChip" onclick="mQuick('ما هي مميزات البرنامج؟')">✨ المميزات</button>
+      <button type="button" class="mQChip" onclick="mQuick('كيف أحصل على كود التفعيل؟')">🔑 كود التفعيل</button>
+      <button type="button" class="mQChip" onclick="mQuick('كيف أبدأ التجربة المجانية؟')">⏳ التجربة المجانية</button>
+      <button type="button" class="mQChip" onclick="mQuick('هل يعمل بدون نت؟')">📶 العمل أوفلاين</button>
+    </div>
+    <div class="mChatFoot">
+      <input type="text" id="mChatInp" placeholder="اكتب رسالتك هنا..." onkeypress="if(event.key==='Enter')mSendMsg()">
+      <button type="button" class="mSendBtn" onclick="mSendMsg()">➤</button>
+    </div>
+    <a href="https://wa.me" target="_blank" class="mWaBar">📲 التحدث مباشرة مع الإدارة (واتساب)</a>
+  </div>
+</div>
+
+<script>
+function mOpenChat(s){document.getElementById('mChatModal').classList.toggle('open',!!s)}
+function mQuick(t){document.getElementById('mChatInp').value=t;mSendMsg()}
+function mBotReply(q){
+  let t=q.toLowerCase();
+  if(['خصوصي','كود','سورس','تشفير','سيرفر','اختراق','ملفات','برمجة','قاعدة'].some(w=>t.includes(w)))
+    return "عذراً، المعلومات المتعلقة بخصوصية البرنامج وبنيته البرمجية محمية ولا يمكن الإفصاح عنها. يمكنك سؤالي عن مميزات الاستخدام أو الاشتراك.";
+  if(t.includes('تفعيل')||t.includes('اشتراك')||t.includes('سعر'))
+    return "اكتب اسم الورشة ورقم الواتساب في خانات التسجيل، ثم اضغط على الشريط الأخضر بالأسفل للتواصل مع الإدارة واستلام كود التفعيل فوراً.";
+  if(t.includes('تجرب')||t.includes('مجان'))
+    return "اضغط على الزر الأخضر <b>(بدء تجربة مجانية)</b> في شاشة الدخول لتجربة البرنامج بالكامل لمدة 3 أيام مجاناً.";
+  if(t.includes('نت')||t.includes('اوفلاين'))
+    return "نعم، البرنامج يعمل <b>أونلاين وأوفلاين</b> بالكامل داخل الورشة بدون إنترنت.";
+  if(t.includes('مميز')||t.includes('قطاعات')||t.includes('تقطيع')||t.includes('مقايس'))
+    return "يوفر البرنامج حسابات وتخصيمات قطاعات الألوميتال والـ UPVC، قوائم التقطيع والهوالك، والتسعير الذكي والمقايسات.";
+  return "برنامج <b>دليل المملكة الشامل PRO</b> منظومة هندسية متكاملة لحسابات الألوميتال والـ UPVC والتسعير. لأي طلب خاص يسعدنا تواصلك عبر واتساب بالأسفل.";
+}
+function mSendMsg(){
+  let inp=document.getElementById('mChatInp'),q=inp.value.trim();if(!q)return;
+  let b=document.getElementById('mChatBody');
+  b.innerHTML+=`<div class="mMsgUsr">${q}</div>`;inp.value='';b.scrollTop=b.scrollHeight;
+  setTimeout(()=>{b.innerHTML+=`<div class="mMsgBot">${mBotReply(q)}</div>`;b.scrollTop=b.scrollHeight},250);
+}
+setInterval(()=>{
+  const btn=[...document.querySelectorAll('button')].find(b=>b.offsetParent && b.textContent.includes('تفعيل الاشتراك'));
+  document.getElementById('mSup').style.display = btn ? 'block' : 'none';
+},400);
+</script>
+<!-- نهاية كود شات الدعم الفني فقط -->
+<!-- بداية كود سجل المسجلين أعلى جدول الزوار (بدون باسورد) -->
+<style>
+#mSetModal{display:none;position:fixed;inset:0;background:rgba(5,5,7,.92);backdrop-filter:blur(5px);z-index:99999;align-items:center;justify-content:center;padding:16px}
+#mSetModal.open{display:flex}
+.mSetCard{background:#12151e;border:1px solid #d4af37;border-radius:18px;width:100%;max-width:400px;max-height:85vh;display:flex;flex-direction:column;padding:18px;color:#f8fafc;direction:rtl;box-shadow:0 10px 30px rgba(212,175,55,.2)}
+.mSetSecTitle{color:#d4af37;font-size:13px;font-weight:bold;margin:8px 0;border-bottom:1px solid rgba(212,175,55,.2);padding-bottom:5px;display:flex;justify-content:space-between}
+.mLogList{overflow-y:auto;flex:1;display:flex;flex-direction:column;gap:8px;padding-left:4px;min-height:150px}
+.mLogItem{background:#090b10;border:1px solid rgba(212,175,55,.22);padding:10px 12px;border-radius:10px;font-size:12.5px;line-height:1.6}
+.mLogItem b{color:#d4af37}
+.mVisitorsTopBtn{width:100%;background:linear-gradient(145deg,#1a1d29,#0c0e14);border:1px solid #d4af37;color:#f3e5ab;padding:10px 14px;border-radius:12px;font-size:13px;font-weight:bold;cursor:pointer;margin-bottom:10px;display:flex;align-items:center;justify-content:center;gap:8px;box-shadow:0 4px 12px rgba(212,175,55,.15)}
+</style>
+
+<!-- نافذة عرض سجل المسجلين -->
+<div id="mSetModal">
+  <div class="mSetCard">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;color:#d4af37;font-weight:bold;font-size:15px">
+      <span>👑 سجل المسجلين (الاسم / الرقم / الكود)</span>
+      <span style="cursor:pointer;color:#ef4444;font-size:18px" onclick="mOpenSettings(0)">✕</span>
+    </div>
+
+    <div class="mSetSecTitle">
+      <span>📋 بيانات العملاء المسجلة:</span>
+      <span id="mLogCount" style="color:#10b981">0</span>
+    </div>
+    <div id="mLogList" class="mLogList"></div>
+
+    <div style="display:flex;gap:8px;margin-top:12px">
+      <button type="button" onclick="mCopyAllLogs()" style="flex:1;background:#d4af37;color:#050507;border:0;padding:10px;border-radius:10px;font-weight:bold;font-size:12.5px;cursor:pointer">📋 نسخ السجل بالكامل</button>
+      <button type="button" onclick="mOpenSettings(1)" style="background:#161924;color:#f3e5ab;border:1px solid #d4af37;padding:10px 14px;border-radius:10px;font-weight:bold;font-size:12px;cursor:pointer">🔄 تحديث</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const SB_URL = "https://supabase.co";
+
+function mGetSbKey() {
+  const html = document.documentElement.innerHTML;
+  const match = html.match(/eyJ[a-zA-Z0-9_-]+\.[a-zA-Z0-9_-]+\.[a-zA-Z0-9_-]+/) || html.match(/sb_publishable_[a-zA-Z0-9_-]+/);
+  return match ? match[0] : "";
+}
+
+// 1. التقاط وحفظ (الاسم + الرقم + الكود) تلقائياً عند أي تسجيل
+document.addEventListener('click', async (e) => {
+  const btn = e.target.closest('button');
+  if (!btn) return;
+  const txt = btn.textContent || '';
+  if (txt.includes('تفعيل الاشتراك') || txt.includes('بدء تجربة')) {
+    const inputs = [...document.querySelectorAll('input')].filter(i => i.offsetParent !== null && i.type !== 'hidden');
+    const nameVal = inputs[0] ? inputs[0].value.trim() : '';
+    const phoneVal = inputs[1] ? inputs[1].value.trim() : '';
+    const codeVal = inputs[2] ? inputs[2].value.trim() : (txt.includes('تجربة') ? 'تجربة مجانية (3 أيام)' : '');
+
+    if (nameVal || phoneVal || codeVal) {
+      const entry = {
+        name: nameVal || 'غير مسجل',
+        phone: phoneVal || 'غير مسجل',
+        code: codeVal || 'بدون كود',
+        date: new Date().toLocaleString('ar-EG')
+      };
+
+      const logs = JSON.parse(localStorage.getItem('mamlaka_clients_log') || '[]');
+      logs.unshift(entry);
+      localStorage.setItem('mamlaka_clients_log', JSON.stringify(logs));
+
+      const key = mGetSbKey();
+      if (key) {
+        try {
+          await fetch(`${SB_URL}/rest/v1/app_visitors`, {
+            method: 'POST',
+            headers: {
+              'apikey': key,
+              'Authorization': 'Bearer ' + key,
+              'Content-Type': 'application/json',
+              'Prefer': 'return=minimal'
+            },
+            body: JSON.stringify({
+              workshop_name: entry.name,
+              phone: entry.phone,
+              activation_code: entry.code
+            })
+          });
+        } catch (err) {}
+      }
+    }
+  }
+}, true);
+
+// 2. جلب وعرض سجل المسجلين
+async function mOpenSettings(show) {
+  document.getElementById('mSetModal').classList.toggle('open', !!show);
+  if (!show) return;
+
+  const list = document.getElementById('mLogList');
+  list.innerHTML = '<div style="text-align:center;color:#d4af37;padding:20px">⏳ جاري جلب أحدث البيانات...</div>';
+
+  let allLogs = JSON.parse(localStorage.getItem('mamlaka_clients_log') || '[]');
+  const key = mGetSbKey();
+
+  if (key) {
+    try {
+      const res = await fetch(`${SB_URL}/rest/v1/app_visitors?select=*&order=id.desc&limit=100`, {
+        headers: { 'apikey': key, 'Authorization': 'Bearer ' + key }
+      });
+      if (res.ok) {
+        const cloudData = await res.json();
+        if (Array.isArray(cloudData) && cloudData.length > 0) {
+          allLogs = cloudData.map(r => ({
+            name: r.workshop_name || r.name || 'غير مسجل',
+            phone: r.phone || r.whatsapp || 'غير مسجل',
+            code: r.activation_code || r.code || 'تجريبي',
+            date: r.created_at ? new Date(r.created_at).toLocaleString('ar-EG') : ''
+          }));
+        }
+      }
+    } catch (err) {}
+  }
+
+  window._mCurrentLogs = allLogs;
+  document.getElementById('mLogCount').textContent = allLogs.length;
+
+  if (allLogs.length === 0) {
+    list.innerHTML = '<div style="text-align:center;color:#94a3b8;padding:20px">لا توجد بيانات مسجلة حتى الآن</div>';
+  } else {
+    list.innerHTML = allLogs.map((item, idx) => `
+      <div class="mLogItem">
+        <div><b>#${allLogs.length - idx} الاسم:</b> ${item.name}</div>
+        <div><b>الرقم:</b> <a href="https://wa.me{item.phone.replace(/[^0-9]/g,'')}" target="_blank" style="color:#38bdf8;text-decoration:none">${item.phone}</a></div>
+        <div><b>الكود:</b> <span style="color:#10b981;font-weight:bold">${item.code}</span></div>
+        <div style="font-size:11px;color:#94a3b8">${item.date}</div>
+      </div>
+    `).join('');
+  }
+}
+
+function mCopyAllLogs() {
+  const logs = window._mCurrentLogs || [];
+  if (!logs.length) return;
+  const text = logs.map(i => `الاسم: ${i.name} | الرقم: ${i.phone} | الكود: ${i.code} | التاريخ: ${i.date}`).join('\n');
+  navigator.clipboard?.writeText(text);
+  alert('تم نسخ سجل جميع العملاء بنجاح!');
+}
+
+// 3. وضع الزر تلقائياً أعلى جدول الزوار داخل لوحة التحكم (بدون باسورد)
+setInterval(() => {
+  if (document.querySelector('.mVisitorsTopBtn')) return;
+
+  // البحث عن جدول الزوار أو عنوانه داخل لوحة التحكم
+  const visitorsTarget = [...document.querySelectorAll('table, h2, h3, h4, div, span')].find(el => 
+    el.offsetParent !== null && 
+    !el.closest('#mSetModal') &&
+    (el.tagName === 'TABLE' || (/الزوار|زوار التطبيق|سجل الزيارات|visitors/i.test(el.textContent) && el.children.length === 0))
+  );
+
+  if (visitorsTarget) {
+    const targetNode = visitorsTarget.tagName === 'TABLE' ? visitorsTarget : (visitorsTarget.closest('div') || visitorsTarget);
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'mVisitorsTopBtn';
+    btn.innerHTML = '👑 عرض سجل المسجلين (الاسم / الرقم / الكود)';
+    btn.onclick = () => mOpenSettings(1);
+    targetNode.insertAdjacentElement('beforebegin', btn);
+  }
+}, 400);
+</script>
+<!-- نهاية كود سجل المسجلين أعلى جدول الزوار -->
+<!-- كود دمج صفحة محرك تحليل المقايسات والمناقصات كخاصية أصلية -->
+<script>
+setInterval(() => {
+  const lockBox = document.getElementById('mkTenderLockScreen');
+  const cardBox = document.getElementById('mamlakaTenderCardWrapper');
+  const p11 = document.getElementById('p11');
+  if (!p11) return;
+
+  let p12 = document.getElementById('p12');
+  if (!p12) {
+    p12 = document.createElement('div');
+    p12.id = 'p12';
+    p12.className = 'pg';
+    p12.style.display = 'none';
+    p11.insertAdjacentElement('afterend', p12);
+  }
+  if (lockBox && lockBox.parentElement !== p12) p12.appendChild(lockBox);
+  if (cardBox && cardBox.parentElement !== p12) p12.appendChild(cardBox);
+}, 300);
+
+document.addEventListener('click', (e) => {
+  const btn = e.target.closest('button, .mi, [id^="nb"]');
+  if (!btn) return;
+
+  const onclickAttr = btn.getAttribute('onclick') || '';
+  const p12 = document.getElementById('p12');
+  if (!p12) return;
+
+  if (onclickAttr.includes('go(12)') || btn.textContent.includes('محرك تحليل المقايسات والمناقصات')) {
+    e.preventDefault();
+    e.stopImmediatePropagation();
+
+    for (let i = 1; i <= 11; i++) {
+      const pg = document.getElementById('p' + i);
+      if (pg) pg.style.display = 'none';
+    }
+    p12.style.display = 'block';
+
+    const pt = document.getElementById('pt');
+    if (pt) pt.innerText = 'محرك تحليل المقايسات والمناقصات';
+    const mn = document.getElementById('mn');
+    if (mn) mn.style.display = 'none';
+    const kpi = document.getElementById('kpiStrip');
+    if (kpi) kpi.style.display = 'none';
+    window.scrollTo(0, 0);
+  }
+  else if (onclickAttr.includes('go(') || btn.classList.contains('mi') || (btn.id && btn.id.startsWith('nb'))) {
+    if (p12.style.display === 'block') {
+      p12.style.display = 'none';
+      if (btn.id && btn.id.startsWith('nb') && typeof window.go === 'function') {
+        window.go(2);
+      }
+    }
+  }
+}, true);
 </script>
 </body>
 </html>
