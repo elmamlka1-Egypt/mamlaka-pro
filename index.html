@@ -3632,7 +3632,7 @@ const CLOUD_KEY  = 'sb_publishable_2jgEx9CEoOh3cbP6LJqHQQ_gsrKMSDK';
     const nRes = await fetch(CLOUD_BASE + '/rest/v1/notifications?select=*&order=id.desc&limit=1', { headers });
     const notes = await nRes.json();
     if (Array.isArray(notes) && notes.length > 0) {
-      const latest = notes;
+      const latest = notes[0];
       const text = latest.message || latest.title;
       const lastSeen = localStorage.getItem('kg_seen_note_id');
       if (text && String(latest.id) !== String(lastSeen)) {
