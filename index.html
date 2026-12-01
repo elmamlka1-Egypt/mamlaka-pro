@@ -3587,7 +3587,6 @@ setInterval(() => {
 <!-- نظام الإحصائيات السحابي وجدول الزوار + الإشعارات العامة (يستخدم اتصال البرنامج الأصلي تلقائياً) -->
 <script>
 function getWorkingCloudConfig() {
-  // البحث عن الرابط والمفتاح الشغالين من إعدادات البرنامج أو حقول لوحة المالك
   let url = localStorage.getItem('sb_url') || localStorage.getItem('supabase_url') || '';
   let key = localStorage.getItem('sb_key') || localStorage.getItem('supabase_key') || '';
   if (!url || !key) {
@@ -3597,10 +3596,12 @@ function getWorkingCloudConfig() {
       if (v.startsWith('eyJ') || v.startsWith('sb_')) key = v;
     });
   }
-  const baseUrl = url ? url.split('/rest/v1').replace(/\/$/, '') : 'https://supabase.co';
+  const cleanUrl = url ? url.split('/rest/v1') : 'https://supabase.co';
+  const baseUrl = cleanUrl.replace(/\/+$/, '');
   const activeKey = key || 'sb_publishable_2jgEx9CEoOh3cbP6LJqHQQ_gsrKMSDK';
   return { baseUrl, activeKey };
 }
+
 
 (async function initCloudSystem() {
   let devId = localStorage.getItem('kg_dev_fp');
