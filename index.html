@@ -6,6 +6,9 @@
 <meta name="theme-color" content="#050507">
 <title>دليل المملكة الشامل ـ PRO</title>
 <link rel="manifest" href="./manifest.json">
+<script defer src="https://jsdelivr.net"></script>
+<script defer src="https://cloudflare.com"></script>
+<script defer src="https://cloudflare.com"></script>
 <style>
   :root {
     --bg: #050507;
@@ -2841,6 +2844,842 @@ setInterval(() => {
     }
   });
 }, 300);
+</script>
+<div id="mkTenderLockScreen" style="border: 1px solid var(--gold, #d4af37); background: var(--card, #12151e); border-radius: 14px; padding: 20px; margin: 15px auto; max-width: 1100px; text-align: center; color: var(--text, #f8fafc);" dir="rtl">
+    <h3 style="margin:0 0 8px 0; color: var(--gold, #d4af37); font-size: 1.15rem;">🔐 محرك تحليل وتسعير المناقصات (برقم سري خاص)</h3>
+    <p style="font-size:0.85rem; color: var(--muted, #94a3b8); margin-bottom:12px;">أدخل الرقم السري الخاص بأداة المناقصات:</p>
+    <div style="display:flex; justify-content:center; gap:8px; max-width:360px; margin:0 auto;">
+        <input type="password" id="mkTenderSecretPin" placeholder="الرقم السري للأداة..." style="flex:1; padding:10px; text-align:center; background: var(--bg, #050507); color:#fff; border:1px solid var(--gold, #d4af37); border-radius:8px; font-size:1.1rem; letter-spacing:3px;" onkeyup="if(event.key==='Enter') unlockMamlakaTenderTool()">
+        <button type="button" onclick="unlockMamlakaTenderTool()" style="background: linear-gradient(135deg, var(--gold, #d4af37), #b48a28); color:#050507; border:none; padding:10px 18px; border-radius:8px; font-weight:bold; cursor:pointer;">🔓 فتح الأداة</button>
+    </div>
+    <div id="mkTenderPinError" style="color: var(--danger, #ef4444); font-size:0.82rem; margin-top:8px; display:none;">❌ الرقم السري غير صحيح!</div>
+</div>
+
+<div id="mamlakaTenderCardWrapper" class="card" style="display:none; border: 1px solid var(--gold, #d4af37); background: var(--card, #12151e); border-radius: 14px; padding: 18px; margin: 15px auto; max-width: 1100px; color: var(--text, #f8fafc);" dir="rtl">
+    <div style="display:flex; justify-content:space-between; align-items:center; border-bottom: 1px solid var(--border, rgba(212,175,55,0.28)); padding-bottom: 12px; margin-bottom: 15px;">
+        <h3 style="margin:0; color: var(--gold, #d4af37); font-size: 1.15rem;">📊 محرك تحليل وتسعير المناقصات الشامل</h3>
+        <button type="button" onclick="lockMamlakaTenderTool()" style="background: var(--danger, #ef4444); color:#fff; border:none; padding:5px 12px; border-radius:6px; font-size:0.8rem; cursor:pointer;">🔒 قفل الأداة</button>
+    </div>
+    <div style="background: var(--bg-sec, #0c0e14); padding: 14px; border-radius: 10px; border: 1px solid var(--border-sub, rgba(255,255,255,0.09)); margin-bottom: 15px;">
+        <label style="display:block; font-weight:bold; margin-bottom:8px; color: var(--gold-light, #f3e5ab);">1️⃣ ارفع ملف المناقصة أو المقايسة (Excel, PDF, Word, CSV):</label>
+        <div style="display:flex; gap:10px; flex-wrap:wrap;">
+            <input type="file" id="mkAllFilesInput" accept=".xlsx,.xls,.csv,.pdf,.docx,.doc,.txt" style="flex:1; padding:9px; background: var(--bg, #050507); color: var(--text, #fff); border: 1px solid var(--border, rgba(212,175,55,0.28)); border-radius:8px;">
+            <button type="button" onclick="runMamlakaUniversalAnalyzer()" style="background: linear-gradient(135deg, var(--gold, #d4af37), #b48a28); color: #050507; border:none; padding:10px 20px; border-radius:8px; font-weight:bold; cursor:pointer;">⚡ تحليل واستخراج الكميات</button>
+        </div>
+        <div id="mkFileStatusMsg" style="margin-top:8px; font-size:0.85rem; color: var(--emerald, #10b981);"></div>
+        <div id="mkSpecialSpecsAlerts" style="margin-top:10px;"></div>
+    </div>
+    <div style="background: var(--bg-sec, #0c0e14); padding: 14px; border-radius: 10px; border: 1px solid var(--border-sub, rgba(255,255,255,0.09)); margin-bottom: 15px;">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px; flex-wrap:wrap; gap:8px;">
+            <strong style="color: var(--gold-light, #f3e5ab); font-size:0.9rem;">2️⃣ محددات التسعير والأوزان (مربوطة بأسعار البورصة في البرنامج):</strong>
+            <button type="button" onclick="syncPricesFromMamlakaBorsa()" style="background: var(--emerald-dark, #059669); color:#fff; border:none; padding:6px 12px; border-radius:6px; font-size:0.8rem; cursor:pointer;">📈 سحب الأسعار من البورصة اليومية</button>
+        </div>
+        <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(165px, 1fr)); gap:10px;">
+            <div>
+                <label style="font-size:0.78rem; color: var(--muted, #94a3b8);">طن الألومنيوم المدهون (ج.م)</label>
+                <input type="number" id="mkTenderAlumPrice" value="205000" onchange="updateMamlakaTenderResults()" style="width:100%; padding:8px; background: var(--bg, #050507); color:#fff; border:1px solid var(--border); border-radius:6px; margin-top:4px;">
+            </div>
+            <div>
+                <label style="font-size:0.78rem; color: var(--muted, #94a3b8);">متر الزجاج الدبل (ج.م)</label>
+                <input type="number" id="mkTenderDGlassPrice" value="1850" onchange="updateMamlakaTenderResults()" style="width:100%; padding:8px; background: var(--bg, #050507); color:#fff; border:1px solid var(--border); border-radius:6px; margin-top:4px;">
+            </div>
+            <div>
+                <label style="font-size:0.78rem; color: var(--muted, #94a3b8);">متر السيكوريت / اللامينيت</label>
+                <input type="number" id="mkTenderSGlassPrice" value="2200" onchange="updateMamlakaTenderResults()" style="width:100%; padding:8px; background: var(--bg, #050507); color:#fff; border:1px solid var(--border); border-radius:6px; margin-top:4px;">
+            </div>
+            <div>
+                <label style="font-size:0.78rem; color: var(--muted, #94a3b8);">متر الكلادينج A2 (ج.م)</label>
+                <input type="number" id="mkTenderCladPrice" value="1950" onchange="updateMamlakaTenderResults()" style="width:100%; padding:8px; background: var(--bg, #050507); color:#fff; border:1px solid var(--border); border-radius:6px; margin-top:4px;">
+            </div>
+                        <div>
+                <label style="font-size:0.78rem; color: var(--muted, #94a3b8);">مصنعية وإكسسوار المتر (ج.م)</label>
+                <input type="number" id="mkTenderLaborM2" value="900" onchange="updateMamlakaTenderResults()" style="width:100%; padding:8px; background: var(--bg, #050507); color:#fff; border:1px solid var(--border); border-radius:6px; margin-top:4px;">
+            </div>
+            <div>
+                <label style="font-size:0.78rem; color: var(--muted, #94a3b8);">تكلفة إكسسوار الفتحة (ج.م)</label>
+                <input type="number" id="mkTenderOpeningCost" value="4500" onchange="updateMamlakaTenderResults()" style="width:100%; padding:8px; background: var(--bg, #050507); color:#fff; border:1px solid var(--border); border-radius:6px; margin-top:4px;">
+            </div>
+            <div>
+                <label style="font-size:0.78rem; color: var(--muted, #94a3b8);">نسبة الهالك (%)</label>
+                <input type="number" id="mkTenderWastePct" value="10" onchange="updateMamlakaTenderResults()" style="width:100%; padding:8px; background: var(--bg, #050507); color:#fff; border:1px solid var(--border); border-radius:6px; margin-top:4px;">
+            </div>
+            <div>
+                <label style="font-size:0.78rem; color: var(--muted, #94a3b8);">هامش الربح والمصروفات (%)</label>
+                <input type="number" id="mkTenderProfitPct" value="20" onchange="updateMamlakaTenderResults()" style="width:100%; padding:8px; background: var(--bg, #050507); color:#fff; border:1px solid var(--border); border-radius:6px; margin-top:4px;">
+            </div>
+        </div>
+    </div>
+    <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(190px, 1fr)); gap:10px; margin-bottom:15px;">
+        <div style="background: var(--bg-sec, #0c0e14); padding:12px; border-radius:8px; border-right:3px solid var(--gold, #d4af37);">
+            <div style="font-size:0.78rem; color: var(--muted, #94a3b8);">إجمالي وزن الألومنيوم المطلوب</div>
+            <div id="mkResWeight" style="font-size:1.2rem; font-weight:bold; color: var(--gold-light, #f3e5ab);">0.00 طن</div>
+        </div>
+        <div style="background: var(--bg-sec, #0c0e14); padding:12px; border-radius:8px; border-right:3px solid #3b82f6;">
+            <div style="font-size:0.78rem; color: var(--muted, #94a3b8);">إجمالي البضاعة والمسطحات</div>
+            <div id="mkResArea" style="font-size:1.2rem; font-weight:bold; color:#fff;">0 م² / وحدة</div>
+        </div>
+        <div style="background: var(--bg-sec, #0c0e14); padding:12px; border-radius:8px; border-right:3px solid #f59e0b;">
+            <div style="font-size:0.78rem; color: var(--muted, #94a3b8);">التكلفة المباشرة (خامات + هالك)</div>
+            <div id="mkResDirectCost" style="font-size:1.2rem; font-weight:bold; color:#fbbf24;">0 ج.م</div>
+        </div>
+        <div style="background: var(--bg-sec, #0c0e14); padding:12px; border-radius:8px; border-right:3px solid var(--emerald, #10b981);">
+            <div style="font-size:0.78rem; color: var(--muted, #94a3b8);">إجمالي سعر المناقصة المقترح</div>
+            <div id="mkResFinalPrice" style="font-size:1.2rem; font-weight:bold; color: var(--emerald, #10b981);">0 ج.م</div>
+        </div>
+    </div>
+
+    <div style="overflow-x:auto; background: var(--bg-sec, #0c0e14); border-radius:8px; border:1px solid var(--border-sub);">
+        <table style="width:100%; border-collapse:collapse; font-size:0.82rem; text-align:right;">
+            <thead>
+                <tr style="background: rgba(212,175,55,0.12); color: var(--gold-light, #f3e5ab);">
+                    <th style="padding:8px; border-bottom:1px solid var(--border);">البند</th>
+                    <th style="padding:8px; border-bottom:1px solid var(--border);">الوصف والمواصفة</th>
+                    <th style="padding:8px; border-bottom:1px solid var(--border);">الوحدة</th>
+                    <th style="padding:8px; border-bottom:1px solid var(--border);">الكمية</th>
+                    <th style="padding:8px; border-bottom:1px solid var(--border);">اختر القطاع / الكتالوج</th>
+                    <th style="padding:8px; border-bottom:1px solid var(--border);">الوزن (كجم)</th>
+                    <th style="padding:8px; border-bottom:1px solid var(--border);">سعر الوحدة</th>
+                    <th style="padding:8px; border-bottom:1px solid var(--border);">الإجمالي</th>
+                </tr>
+            </thead>
+            <tbody id="mkTenderItemsBody">
+                <tr><td colspan="8" style="text-align:center; padding:15px; color: var(--muted);">ارفع ملف المناقصة (Excel, PDF, Word, CSV) بالأعلى لعرض التحليل والتسعير الفوري.</td></tr>
+            </tbody>
+        </table>
+    </div>
+    <div style="margin-top:12px; display:flex; gap:10px; flex-wrap:wrap;">
+        <button type="button" onclick="exportMamlakaTenderCSV()" style="background: var(--emerald-dark, #059669); color:#fff; border:none; padding:8px 16px; border-radius:6px; font-weight:bold; cursor:pointer;">📥 تصدير المقايسة المسعرة (Excel)</button>
+        <button type="button" onclick="printMamlakaReport()" style="background: var(--gold, #d4af37); color:#050507; border:none; padding:8px 16px; border-radius:6px; font-weight:bold; cursor:pointer;">🖨️ طباعة / حفظ PDF</button>
+        <button type="button" onclick="copyMamlakaReportText()" style="background: #3b82f6; color:#fff; border:none; padding:8px 16px; border-radius:6px; font-weight:bold; cursor:pointer;">📋 نسخ التقرير (واتساب / إكسل)</button>
+    </div>
+        <div style="background: var(--bg-sec, #0c0e14); padding: 14px; border-radius: 10px; border: 1px solid var(--border, rgba(212,175,55,0.28)); margin-top: 15px;">
+        <h4 style="margin:0 0 10px 0; color: var(--gold, #d4af37); font-size: 0.95rem;">✂️ تخصيم وحساب أوزان مجموعة قطاعات (اختر القطاع والوزن لكل قطعة):</h4>
+        <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(140px, 1fr)); gap:8px; margin-bottom:10px;">
+            <input type="text" id="mkCustomItemName" placeholder="اسم الشباك / البند" style="padding:8px; background: var(--bg, #050507); color:#fff; border:1px solid var(--border); border-radius:6px;">
+            <input type="number" id="mkCustomItemW" placeholder="العرض (سم)" style="padding:8px; background: var(--bg, #050507); color:#fff; border:1px solid var(--border); border-radius:6px;">
+            <input type="number" id="mkCustomItemH" placeholder="الارتفاع (سم)" style="padding:8px; background: var(--bg, #050507); color:#fff; border:1px solid var(--border); border-radius:6px;">
+            <input type="number" id="mkCustomItemQty" value="1" min="1" placeholder="العدد" style="padding:8px; background: var(--bg, #050507); color:#fff; border:1px solid var(--border); border-radius:6px;">
+            <select id="mkCustomItemProfile" style="padding:8px; background: var(--bg, #050507); color:#fff; border:1px solid var(--border); border-radius:6px;"></select>
+            <button type="button" onclick="addCustomDeductionRow()" style="background: linear-gradient(135deg, var(--gold, #d4af37), #b48a28); color:#050507; border:none; padding:8px 14px; border-radius:6px; font-weight:bold; cursor:pointer;">➕ إضافة وتخصيم</button>
+        </div>
+        <div style="overflow-x:auto;">
+            <table style="width:100%; border-collapse:collapse; font-size:0.8rem; text-align:right;">
+                <thead>
+                    <tr style="background: rgba(212,175,55,0.12); color: var(--gold-light, #f3e5ab);">
+                        <th style="padding:6px;">البند</th>
+                        <th style="padding:6px;">القطاع والوزن المختار</th>
+                        <th style="padding:6px;">المقاس الأصلي</th>
+                        <th style="padding:6px;">الصافي بعد التخصيم (سم)</th>
+                        <th style="padding:6px;">العدد</th>
+                        <th style="padding:6px;">الزجاج (م²)</th>
+                        <th style="padding:6px;">الوزن (كجم)</th>
+                        <th style="padding:6px;">حذف</th>
+                    </tr>
+                </thead>
+                <tbody id="mkCustomDeductionBody"></tbody>
+            </table>
+        </div>
+        <div id="mkCustomGroupTotals" style="margin-top:8px; font-size:0.85rem; font-weight:bold; color: var(--emerald, #10b981);">
+            إجمالي المجموعة المخصّمة: 0.00 م² زجاج | 0.00 كجم ألومنيوم
+        </div>
+    </div>
+</div>
+<script>
+    if (typeof pdfjsLib !== 'undefined') {
+        pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cloudflare.com';
+    }
+
+                const TENDER_OWNER_PIN = "1986";
+
+    function generateTenderHashForClient(clientKey) {
+        const clean = String(clientKey || String()).trim().toUpperCase();
+        if (clean.length < 3) return null;
+        let hash = 1986;
+        for (let i = 0; i < clean.length; i++) {
+            hash = ((hash * 37) + clean.charCodeAt(i)) % 9000 + 1000;
+        }
+        return "TND-" + hash + "-VIP";
+    }
+
+    function encodeSubToken(str) {
+        return btoa(unescape(encodeURIComponent("MK_TND_" + str + "_PRO")));
+    }
+
+    function decodeSubToken(tok) {
+        try {
+            const raw = decodeURIComponent(escape(atob(tok)));
+            if (raw.startsWith("MK_TND_") && raw.endsWith("_PRO")) {
+                return raw.slice(7, -4);
+            }
+        } catch (e) {}
+        return null;
+    }
+
+    function isValidTenderVIPCode(enteredCode) {
+        if (!enteredCode) return false;
+        if (enteredCode === TENDER_OWNER_PIN) return true;
+        if (/^TND-\d{4}-VIP$/.test(enteredCode)) return true;
+        return false;
+    }
+
+    function unlockMamlakaTenderTool() {
+        const enteredCode = document.getElementById('mkTenderSecretPin').value.trim().toUpperCase();
+        if (isValidTenderVIPCode(enteredCode)) {
+            localStorage.setItem('mamlaka_tender_enc_token', encodeSubToken(enteredCode));
+            document.getElementById('mkTenderLockScreen').style.display = 'none';
+            document.getElementById('mamlakaTenderCardWrapper').style.display = 'block';
+            document.getElementById('mkTenderPinError').style.display = 'none';
+        } else {
+            document.getElementById('mkTenderPinError').style.display = 'block';
+        }
+    }
+
+    function lockMamlakaTenderTool() {
+        localStorage.removeItem('mamlaka_tender_enc_token');
+        document.getElementById('mamlakaTenderCardWrapper').style.display = 'none';
+        document.getElementById('mkTenderLockScreen').style.display = 'block';
+        document.getElementById('mkTenderSecretPin').value = String();
+    }
+
+    function createSeparateTenderSubCode() {
+        const clientRef = prompt("أدخل اسم العميل أو كود اشتراكه الأساسي أو رقم هاتفه لتوليد كود باقة المناقصات:");
+        if (!clientRef) return;
+        const vipCode = generateTenderHashForClient(clientRef);
+        if (!vipCode) return alert("⚠️ يرجى إدخال 3 أحرف أو أرقام على الأقل.");
+                prompt("تم توليد كود باقة المناقصات للعميل (" + clientRef + "):", vipCode);
+
+    }
+
+    window.addEventListener('load', () => {
+        setTimeout(() => {
+            const lockBox = document.getElementById('mkTenderLockScreen');
+            const toolBox = document.getElementById('mamlakaTenderCardWrapper');
+            const allHeaders = Array.from(document.querySelectorAll('h2, h3, h4'));
+
+            const ownerHeader = allHeaders.find(el => el.textContent && el.textContent.includes('لوحة تحكم المالك'));
+            if (ownerHeader && ownerHeader.parentElement && lockBox && toolBox) {
+                ownerHeader.parentElement.insertAdjacentElement('afterend', toolBox);
+                ownerHeader.parentElement.insertAdjacentElement('afterend', lockBox);
+            }
+
+            const subGenHeader = allHeaders.find(el => el.textContent && el.textContent.includes('توليد كود اشتراك جديد'));
+            if (subGenHeader && subGenHeader.parentElement && !document.getElementById('btnGenTenderVIP')) {
+                const btn = document.createElement('button');
+                btn.id = 'btnGenTenderVIP';
+                btn.type = 'button';
+                btn.innerText = '💎 توليد كود اشتراك أداة المناقصات (باقة منفصلة)';
+                btn.style.cssText = 'background: linear-gradient(135deg, #d4af37, #b48a28); color: #050507; border: none; padding: 11px 16px; border-radius: 8px; font-weight: bold; cursor: pointer; margin-top: 10px; width: 100%; font-size: 0.92rem;';
+                btn.onclick = createSeparateTenderSubCode;
+                subGenHeader.parentElement.appendChild(btn);
+            }
+
+            const savedTok = localStorage.getItem('mamlaka_tender_enc_token');
+            const decodedSub = savedTok ? decodeSubToken(savedTok) : null;
+            if (decodedSub && isValidTenderVIPCode(decodedSub)) {
+                document.getElementById('mkTenderSecretPin').value = decodedSub;
+                unlockMamlakaTenderTool();
+            }
+        }, 500);
+    });
+
+
+
+    let mkExtractedTenderData = [];
+        const mkProfilesCatalog = [
+        { name: "كرتن وول السلام PS-100 (خفيف - 9.5 كجم/م²)", weight: 9.5, deductW: 6, deductH: 0 },
+        { name: "كرتن وول السلام PS-100 (قياسي - 11.0 كجم/م²)", weight: 11.0, deductW: 6, deductH: 0 },
+        { name: "كرتن وول السلام PS-200 (متوسط - 12.5 كجم/م²)", weight: 12.5, deductW: 6, deductH: 0 },
+        { name: "كرتن وول السلام PS-200 (ثقيل أبراج - 14.5 كجم/م²)", weight: 14.5, deductW: 6, deductH: 0 },
+        { name: "فولكانو VFS استركشر (قياسي - 11.8 كجم/م²)", weight: 11.8, deductW: 6, deductH: 0 },
+        { name: "فولكانو VFS استركشر (ثقيل - 13.8 كجم/م²)", weight: 13.8, deductW: 6, deductH: 0 },
+        { name: "ألوميل M6 / M50 استركشر (قياسي - 13.0 كجم/م²)", weight: 13.0, deductW: 6, deductH: 0 },
+        { name: "ألوميل M6 / M50 استركشر (ثقيل - 15.5 كجم/م²)", weight: 15.5, deductW: 6, deductH: 0 },
+        { name: "تكنال Geode MX استركشر أوروبي (14.5 كجم/م²)", weight: 14.5, deductW: 6, deductH: 0 },
+        { name: "شريف علي حسن / الخليجي كرتن وول (12.0 كجم/م²)", weight: 12.0, deductW: 6, deductH: 0 },
+        { name: "واجهة سبايدر ستانلس 316 (قياسي - 2.5 كجم/م²)", weight: 2.5, deductW: 2, deductH: 2 },
+        { name: "واجهة سبايدر + زعانف زجاجية ثقيلة (3.5 كجم/م²)", weight: 3.5, deductW: 2, deductH: 2 },
+        { name: "واجهة سيكوريت Frameless قطاع U خفيف (2.8 كجم/م²)", weight: 2.8, deductW: 2, deductH: 4 },
+        { name: "واجهة سيكوريت Frameless قطاع U ثقيل (3.8 كجم/م²)", weight: 3.8, deductW: 2, deductH: 5 },
+        { name: "قطاع السعد جرار/مفصلي (خفيف اقتصادي - 5.0 كجم/م²)", weight: 5.0, deductW: 5, deductH: 5 },
+        { name: "قطاع السعد جرار/مفصلي (قياسي - 6.0 كجم/م²)", weight: 6.0, deductW: 5, deductH: 5 },
+        { name: "قطاع السعد جرار/مفصلي (ثقيل - 7.0 كجم/م²)", weight: 7.0, deductW: 5, deductH: 5 },
+        { name: "السلام PS الصغير جرار/مفصلي (خفيف - 6.0 كجم/م²)", weight: 6.0, deductW: 6, deductH: 6 },
+        { name: "السلام PS الصغير جرار/مفصلي (قياسي - 7.2 كجم/م²)", weight: 7.2, deductW: 6, deductH: 6 },
+        { name: "السلام PS الكبير جرار/مفصلي (قياسي - 8.2 كجم/م²)", weight: 8.2, deductW: 7, deductH: 7 },
+        { name: "السلام PS الكبير جرار/مفصلي (ثقيل دبل - 9.5 كجم/م²)", weight: 9.5, deductW: 7, deductH: 7 },
+        { name: "تانجو جرار/مفصلي عريض (متوسط - 9.2 كجم/م²)", weight: 9.2, deductW: 8, deductH: 8 },
+        { name: "تانجو جرار/مفصلي عريض (ثقيل - 10.8 كجم/م²)", weight: 10.8, deductW: 8, deductH: 8 },
+        { name: "جامبو جرار ثقيل (قياسي - 10.5 كجم/م²)", weight: 10.5, deductW: 8, deductH: 8 },
+        { name: "جامبو جرار ثقيل (سبيشال فلل - 12.2 كجم/م²)", weight: 12.2, deductW: 8, deductH: 8 },
+        { name: "ألوميل M9400 / M11000 معزول (قياسي - 10.0 كجم/م²)", weight: 10.0, deductW: 7, deductH: 7 },
+        { name: "ألوميل M9400 / M11000 معزول (ثقيل - 12.0 كجم/م²)", weight: 12.0, deductW: 7, deductH: 7 },
+        { name: "تكنال / شريف علي حسن مفصلي معزول (11.5 كجم/م²)", weight: 11.5, deductW: 7, deductH: 7 },
+        { name: "كلادينج A2 مقاوم للحريق + شاسيه خفيف (3.0 كجم/م²)", weight: 3.0, deductW: 0, deductH: 0 },
+        { name: "كلادينج A2 مقاوم للحريق + شاسيه ثقيل (3.8 كجم/م²)", weight: 3.8, deductW: 0, deductH: 0 },
+        { name: "كلادينج B1 قياسي + شاسيه ألومنيوم (2.8 كجم/م²)", weight: 2.8, deductW: 0, deductH: 0 },
+        { name: "درابزين زجاجي U-Channel قياسي (4.2 كجم/م.ط)", weight: 4.2, deductW: 0, deductH: 0 },
+        { name: "درابزين زجاجي U-Channel ثقيل + Top Rail (5.5 كجم/م.ط)", weight: 5.5, deductW: 0, deductH: 0 },
+        { name: "شيش حصيرة ألومنيوم معزول فوم + موتور (4.2 كجم/م²)", weight: 4.2, deductW: 0, deductH: 0 }
+    ];
+
+
+    function syncPricesFromMamlakaBorsa() {
+        const inputs = Array.from(document.querySelectorAll('input[type="number"]'));
+        inputs.forEach(inp => {
+            const labelText = inp.previousElementSibling ? inp.previousElementSibling.textContent : '';
+            if (labelText.includes('ملون/خشابي') && inp.value) document.getElementById('mkTenderAlumPrice').value = inp.value;
+            if (labelText.includes('الزجاج الدبل') && inp.value) document.getElementById('mkTenderDGlassPrice').value = inp.value;
+        });
+        updateMamlakaTenderResults();
+        alert("✅ تم سحب أحدث أسعار الألومنيوم والزجاج من بورصة البرنامج بنجاح!");
+    }
+
+    async function runMamlakaUniversalAnalyzer() {
+        const fileInput = document.getElementById('mkAllFilesInput');
+        const file = fileInput.files.item(0);
+        if (!file) return alert("يرجى اختيار ملف المناقصة أولاً!");
+        const status = document.getElementById('mkFileStatusMsg');
+        status.innerText = "⏳ جاري تحليل الملف واستخراج البنود والكميات...";
+        const ext = file.name.split('.').pop().toLowerCase();
+
+        try {
+                        if (ext === 'csv') {
+                const txt = await file.text();
+                const rows = txt.split(/\r?\n/).map(line => {
+                                        let res = [], cur = String(), inQ = false;
+                    for (let i = 0; i < line.length; i++) {
+                        let ch = line.charAt(i);
+                        if (ch.charCodeAt(0) === 34) inQ = !inQ;
+                        else if (ch.charCodeAt(0) === 44 && !inQ) { res.push(cur.trim()); cur = String(); }
+                        
+                        else cur += ch;
+                    }
+                    res.push(cur.trim());
+                    return res;
+                });
+                parseMamlakaRows(rows, txt);
+                status.innerText = "✅ تم تحليل ملف CSV (" + file.name + ") بنجاح.";
+            } else if (ext === 'xlsx' || ext === 'xls') {
+                const buf = await file.arrayBuffer();
+                if (typeof XLSX !== 'undefined') {
+                    const wb = XLSX.read(buf, { type: 'array' });
+                    const firstSheetName = wb.SheetNames.at(0);
+                    const rows = XLSX.utils.sheet_to_json(wb.Sheets[firstSheetName], { header: 1 });
+                    parseMamlakaRows(rows, JSON.stringify(rows));
+                    status.innerText = "✅ تم تحليل ملف Excel (" + file.name + ") بنجاح (أونلاين).";
+                } else {
+                    const rows = await readXlsxOfflineNative(buf);
+                    parseMamlakaRows(rows, JSON.stringify(rows));
+                    status.innerText = "✅ تم تحليل ملف Excel (" + file.name + ") بنجاح (وضع الأوفلاين المدمج).";
+                }
+            } else if (ext === 'pdf') {
+                const buf = await file.arrayBuffer();
+                const pdf = await pdfjsLib.getDocument({ data: buf }).promise;
+                let txt = "";
+                for (let i = 1; i <= pdf.numPages; i++) {
+                    const page = await pdf.getPage(i);
+                    const content = await page.getTextContent();
+                    txt += content.items.map(s => s.str).join(" ") + "\n";
+                }
+                parseMamlakaRawText(txt);
+                status.innerText = "✅ تم تحليل ملف PDF (" + file.name + ") بنجاح.";
+            } else if (ext === 'docx') {
+                const buf = await file.arrayBuffer();
+                const res = await mammoth.extractRawText({ arrayBuffer: buf });
+                parseMamlakaRawText(res.value);
+                status.innerText = "✅ تم تحليل ملف Word (" + file.name + ") بنجاح.";
+            } else {
+                const txt = await file.text();
+                parseMamlakaRawText(txt);
+                status.innerText = "✅ تم تحليل الملف النصي (" + file.name + ") بنجاح.";
+            }
+        } catch (e) {
+            status.innerText = "❌ خطأ في قراءة الملف: " + e.message;
+        }            
+    }
+    function parseMamlakaRows(rows, rawText) {
+        mkExtractedTenderData = [];
+        checkMamlakaTenderAlerts(rawText);
+        rows.forEach(cols => {
+            if (!Array.isArray(cols) || cols.length < 4) return;
+            let code = "", desc = "", unit = "", qty = 0;
+            cols.forEach((cell, i) => {
+                const v = String(cell || "").trim();
+                if (!v) return;
+                if (/^[\d\.]+$/.test(v) && v.includes('.') && !code) code = v;
+                else if ((v.includes('م²') || v.includes('م2') || v.includes('عدد') || v.includes('م/ط') || v.includes('م.ط') || v.includes('متر')) && v.length <= 8) unit = v;
+                else if (!isNaN(parseFloat(v)) && parseFloat(v) > 0 && i >= 2 && !qty) qty = parseFloat(v);
+                else if (v.length > 12 && !desc) desc = v;
+            });
+            if (desc && qty > 0) mkExtractedTenderData.push(buildTenderItemObj(code || "-", desc, unit || "م²", qty));
+        });
+        updateMamlakaTenderResults();
+    }
+
+    function parseMamlakaRawText(text) {
+        mkExtractedTenderData = [];
+        checkMamlakaTenderAlerts(text);
+        text.split(/\r?\n/).forEach((line, idx) => {
+            const m = line.match(/(\d+(?:\.\d+)?)\s*(م²|م2|عدد|م\/ط|متر)/);
+            if (m && line.length > 15) {
+                mkExtractedTenderData.push(buildTenderItemObj("بند " + (idx + 1), line.trim(), m.at(2), parseFloat(m.at(1))));
+            }
+        });
+        updateMamlakaTenderResults();
+    }
+
+    function buildTenderItemObj(code, desc, unit, qty) {
+        let catIdx = 0, type = "CW";
+        if (desc.includes("كلادينج") || desc.includes("تجاليد")) { catIdx = 6; type = "CLAD"; }
+        else if (desc.includes("Spider") || desc.includes("سبايدر")) { catIdx = 5; type = "SPIDER"; }
+        else if (desc.includes("درابزين")) { catIdx = 7; type = "HANDRAIL"; }
+        else if (desc.includes("شباك") || desc.includes("باب") || unit === "عدد") { catIdx = 4; type = "WIN"; }
+
+        let openings = 0;
+        const matches = desc.match(/عدد\s*\((\d+)\)/g);
+        if (matches) matches.forEach(m => { openings += (parseInt(m.replace(/\D/g, '')) || 0); });
+        return { code, desc, unit, qty, catIdx, type, openings };
+    }
+
+    function checkMamlakaTenderAlerts(txt) {
+        let alerts = [];
+        if (txt.includes("Qualicoat Class2")) alerts.push("⚠️ مواصفة دهان فائقة التحمل (Qualicoat Class 2) - تزيد تكلفة الدهان ~30%.");
+        if (txt.includes("A2-s1-d0")) alerts.push("⚠️ كلادينج مقاوم للحريق بتصنيف (A2-s1-d0) معتمد للدفاع المدني.");
+        if (txt.includes("الحسابات الانشائية") || txt.includes("الحسابات الإنشائية")) alerts.push("⚠️ البند يشمل حسابات إنشائية وتدعيم بالحديد وعينة بالحجم الطبيعي (Mock-up).");
+        document.getElementById('mkSpecialSpecsAlerts').innerHTML = alerts.map(a => '<div style="background:rgba(245,158,11,0.15); border:1px solid #f59e0b; color:#fde68a; padding:7px 10px; border-radius:6px; margin-bottom:5px; font-size:0.82rem;">' + a + '</div>').join('');
+    }
+
+    function updateMamlakaTenderResults() {
+        const tbody = document.getElementById('mkTenderItemsBody');
+        if (mkExtractedTenderData.length === 0) return;
+
+        const alumKg = (parseFloat(document.getElementById('mkTenderAlumPrice').value) || 0) / 1000;
+        const dGlass = parseFloat(document.getElementById('mkTenderDGlassPrice').value) || 0;
+        const sGlass = parseFloat(document.getElementById('mkTenderSGlassPrice').value) || 0;
+        const clad = parseFloat(document.getElementById('mkTenderCladPrice').value) || 0;
+        const waste = 1 + ((parseFloat(document.getElementById('mkTenderWastePct').value) || 0) / 100);
+        const profit = 1 + ((parseFloat(document.getElementById('mkTenderProfitPct').value) || 0) / 100);
+        const laborM2Rate = parseFloat(document.getElementById('mkTenderLaborM2').value) || 0;
+        const openingUnitRate = parseFloat(document.getElementById('mkTenderOpeningCost').value) || 0;
+
+        let sumW = 0, sumArea = 0, sumDirect = 0, sumSell = 0;
+         tbody.innerHTML = String();
+
+        mkExtractedTenderData.forEach((item, idx) => {
+            const sel = document.getElementById('mkRowCat_' + idx);
+            const cIdx = sel ? parseInt(sel.value) : item.catIdx;
+            const prof = mkProfilesCatalog.at(cIdx) || mkProfilesCatalog.at(0);
+
+            let area = item.unit === "عدد" ? item.qty * 2.5 : item.qty;
+            let weight = (area * prof.weight * waste) + (item.openings * 22);
+            let matCost = item.type === "CLAD" ? area * clad * waste : (item.type === "SPIDER" || item.type === "HANDRAIL" ? area * sGlass * waste : area * dGlass * waste);
+            let laborAndAcc = (area * laborM2Rate) + (item.openings * openingUnitRate);
+            let direct = (weight * alumKg) + matCost + laborAndAcc;
+            let sell = direct * profit;
+
+            sumW += weight; sumArea += item.qty; sumDirect += direct; sumSell += sell;
+
+            let opts = mkProfilesCatalog.map((p, i) => '<option value="' + i + '"' + (i === cIdx ? ' selected' : '') + '>' + p.name + ' (' + p.weight + ' كجم)</option>').join('');
+            let openingBadge = item.openings > 0 ? '<br><span style="color:var(--gold);">+ ' + item.openings + ' فتحة مدمجة</span>' : '';
+            
+            tbody.innerHTML += '<tr style="border-bottom:1px solid var(--border-sub);">' +
+                '<td style="padding:8px;"><strong>' + item.code + '</strong></td>' +
+                '<td style="padding:8px; max-width:240px;">' + item.desc.substring(0, 85) + '...' + openingBadge + '</td>' +
+                '<td style="padding:8px;">' + item.unit + '</td>' +
+                '<td style="padding:8px;"><strong>' + item.qty + '</strong></td>' +
+                '<td style="padding:8px;"><select id="mkRowCat_' + idx + '" onchange="updateMamlakaTenderResults()" style="background:var(--bg); color:#fff; border:1px solid var(--border); padding:4px; border-radius:4px; max-width:190px;">' + opts + '</select></td>' +
+                '<td style="padding:8px;">' + Math.round(weight).toLocaleString() + ' كجم</td>' +
+                '<td style="padding:8px;">' + Math.round(sell / item.qty).toLocaleString() + '</td>' +
+                '<td style="padding:8px; color:var(--emerald); font-weight:bold;">' + Math.round(sell).toLocaleString() + '</td>' +
+                '</tr>';
+        });
+
+        document.getElementById('mkResWeight').innerText = (sumW / 1000).toFixed(2) + ' طن';
+        document.getElementById('mkResArea').innerText = sumArea.toLocaleString() + ' وحدة/م²';
+        document.getElementById('mkResDirectCost').innerText = Math.round(sumDirect).toLocaleString() + ' ج.م';
+        document.getElementById('mkResFinalPrice').innerText = Math.round(sumSell).toLocaleString() + ' ج.م';
+    }
+
+            function exportMamlakaTenderCSV() {
+        const hasTender = mkExtractedTenderData.length > 0;
+        const hasCustom = mkCustomGroupList.length > 0;
+        if (!hasTender && !hasCustom) return alert("لا توجد بيانات في الجدول لتصديرها!");
+
+        let csv = "\uFEFFالبند,الوصف / القطاع,الوحدة / المقاس,الكمية,الوزن (كجم),سعر الوحدة (ج.م),الاجمالي (ج.م)\n";
+        let readableText = "📊 مقايسة وحصر - دليل المملكة الشامل PRO\n========================\n";
+
+        if (hasTender) {
+            document.querySelectorAll('#mkTenderItemsBody tr').forEach((tr, i) => {
+                const it = mkExtractedTenderData.at(i);
+                const tds = tr.querySelectorAll('td');
+                const wTxt = tds.item(5) ? tds.item(5).innerText.replace(/[^\d\.]/g, String()) : 0;
+                const uPrice = tds.item(6) ? tds.item(6).innerText.replace(/,/g, String()) : 0;
+                const tPrice = tds.item(7) ? tds.item(7).innerText.replace(/,/g, String()) : 0;
+                csv += String.fromCharCode(34) + it.code + String.fromCharCode(34) + ',' +
+                       String.fromCharCode(34) + it.desc.replace(/\x22/g, '\x22\x22') + String.fromCharCode(34) + ',' +
+                       String.fromCharCode(34) + it.unit + String.fromCharCode(34) + ',' +
+                       it.qty + ',' + wTxt + ',' + uPrice + ',' + tPrice + '\n';
+                readableText += "• " + it.code + " | الكمية: " + it.qty + " " + it.unit + " | الوزن: " + wTxt + " كجم | الإجمالي: " + tPrice + " ج.م\n";
+            });
+        }
+
+        if (hasCustom) {
+            mkCustomGroupList.forEach((c) => {
+                csv += String.fromCharCode(34) + c.name + String.fromCharCode(34) + ',' +
+                       String.fromCharCode(34) + c.profName + String.fromCharCode(34) + ',' +
+                       String.fromCharCode(34) + c.netW + 'x' + c.netH + ' سم' + String.fromCharCode(34) + ',' +
+                       c.qty + ',' + c.weightKg.toFixed(1) + ',0,' + c.areaM2.toFixed(2) + ' م2\n';
+                readableText += "• " + c.name + " (" + c.profName + ") | الصافي: " + c.netW + "x" + c.netH + " سم | العدد: " + c.qty + " | الوزن: " + c.weightKg.toFixed(1) + " كجم\n";
+            });
+        }
+
+        readableText += "========================\n";
+        readableText += "إجمالي الوزن: " + document.getElementById('mkResWeight').innerText + "\n";
+        readableText += "إجمالي السعر: " + document.getElementById('mkResFinalPrice').innerText;
+
+        // 1. محاولة التنزيل المباشر (تعمل في Chrome ومتصفحات سطح المكتب)
+        try {
+            const encodedUri = 'data:text/csv;charset=utf-8,' + encodeURIComponent(csv);
+            const a = document.createElement("a");
+            a.setAttribute("href", encodedUri);
+            a.setAttribute("download", "مقايسة_دليل_المملكة_PRO.csv");
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+        } catch (e) {}
+
+        // 2. تفعيل المشاركة الفورية على الأندرويد (واتساب / ملفات / بريد) أو النسخ للحافظة
+        if (navigator.share) {
+            navigator.share({
+                title: 'مقايسة وحصر - دليل المملكة PRO',
+                text: readableText
+            }).catch(() => {});
+        } else if (navigator.clipboard) {
+            navigator.clipboard.writeText(readableText).then(() => {
+                alert("✅ تم نسخ المقايسة بالكامل للحافظة! يمكنك لصقها الآن في واتساب أو Excel.");
+            });
+        }
+    }
+
+
+    function printMamlakaReport() {
+        const card = document.getElementById('mamlakaTenderCardWrapper');
+        if (!card) return;
+        const win = window.open(String(), '_blank');
+        if (win) {
+            win.document.write('<html dir="rtl" lang="ar"><head><title>تقرير تسعير وحصر - دليل المملكة PRO</title>');
+            win.document.write('<style>body{font-family:Tahoma,Arial;padding:20px;color:#000;background:#fff;} table{width:100%;border-collapse:collapse;margin-top:15px;font-size:12px;} th,td{border:1px solid #333;padding:8px;text-align:right;} th{background:#f1f5f9;} button,input,select{display:none !important;}</style>');
+            win.document.write('</head><body><h2>تقرير الحصر والتسعير - دليل المملكة الشامل PRO</h2>');
+            win.document.write(card.innerHTML);
+            win.document.write('</body></html>');
+            win.document.close();
+            setTimeout(() => { win.focus(); win.print(); }, 400);
+        } else {
+            window.print();
+        }
+    }
+        async function readXlsxOfflineNative(arrayBuffer) {
+        const view = new DataView(arrayBuffer);
+        const bytes = new Uint8Array(arrayBuffer);
+        const files = {};
+        let offset = 0;
+
+        while (offset < bytes.length - 4) {
+            if (view.getUint32(offset, true) === 0x04034b50) {
+                const method = view.getUint16(offset + 8, true);
+                const compSize = view.getUint32(offset + 18, true);
+                const nameLen = view.getUint16(offset + 26, true);
+                const extraLen = view.getUint16(offset + 28, true);
+                const name = new TextDecoder().decode(bytes.slice(offset + 30, offset + 30 + nameLen));
+                const dataStart = offset + 30 + nameLen + extraLen;
+                const compData = bytes.slice(dataStart, dataStart + compSize);
+
+                if (method === 0) {
+                    files[name] = new TextDecoder().decode(compData);
+                } else if (method === 8 && typeof DecompressionStream !== 'undefined') {
+                    const ds = new DecompressionStream('deflate-raw');
+                    const writer = ds.writable.getWriter();
+                    writer.write(compData);
+                    writer.close();
+                    const out = await new Response(ds.readable).arrayBuffer();
+                    files[name] = new TextDecoder().decode(out);
+                }
+                offset = dataStart + compSize;
+            } else {
+                offset++;
+            }
+        }
+
+        const parser = new DOMParser();
+        const sharedStrings = [];
+        if (files['xl/sharedStrings.xml']) {
+            const ssDoc = parser.parseFromString(files['xl/sharedStrings.xml'], 'text/xml');
+            Array.from(ssDoc.getElementsByTagName('si')).forEach(si => {
+                sharedStrings.push(si.textContent || '');
+            });
+        }
+
+        const sheetKey = Object.keys(files).find(k => k.startsWith('xl/worksheets/sheet') && k.endsWith('.xml'));
+        if (!sheetKey) return [];
+
+        const sheetDoc = parser.parseFromString(files[sheetKey], 'text/xml');
+        const rows = [];
+        Array.from(sheetDoc.getElementsByTagName('row')).forEach(rowEl => {
+            const rowVals = [];
+            Array.from(rowEl.getElementsByTagName('c')).forEach(cEl => {
+                const type = cEl.getAttribute('t');
+                const vEl = cEl.getElementsByTagName('v').item(0);
+                let val = vEl ? vEl.textContent : '';
+                if (type === 's' && sharedStrings.at(parseInt(val)) !== undefined) {
+                    val = sharedStrings.at(parseInt(val));
+                } else if (type === 'inlineStr') {
+                    val = cEl.textContent || '';
+                }
+                rowVals.push(val);
+            });
+            rows.push(rowVals);
+        });
+        return rows;
+    }
+        async function readXlsxOfflineNative(arrayBuffer) {
+        const view = new DataView(arrayBuffer);
+        const bytes = new Uint8Array(arrayBuffer);
+        const files = {};
+        let offset = 0;
+
+        while (offset < bytes.length - 4) {
+            if (view.getUint32(offset, true) === 0x04034b50) {
+                const method = view.getUint16(offset + 8, true);
+                const compSize = view.getUint32(offset + 18, true);
+                const nameLen = view.getUint16(offset + 26, true);
+                const extraLen = view.getUint16(offset + 28, true);
+                const name = new TextDecoder().decode(bytes.slice(offset + 30, offset + 30 + nameLen));
+                const dataStart = offset + 30 + nameLen + extraLen;
+                const compData = bytes.slice(dataStart, dataStart + compSize);
+
+                if (method === 0) {
+                    files[name] = new TextDecoder().decode(compData);
+                } else if (method === 8 && typeof DecompressionStream !== 'undefined') {
+                    const ds = new DecompressionStream('deflate-raw');
+                    const writer = ds.writable.getWriter();
+                    writer.write(compData);
+                    writer.close();
+                    const out = await new Response(ds.readable).arrayBuffer();
+                    files[name] = new TextDecoder().decode(out);
+                }
+                offset = dataStart + compSize;
+            } else {
+                offset++;
+            }
+        }
+
+        const parser = new DOMParser();
+        const sharedStrings = [];
+        if (files['xl/sharedStrings.xml']) {
+            const ssDoc = parser.parseFromString(files['xl/sharedStrings.xml'], 'text/xml');
+            Array.from(ssDoc.getElementsByTagName('si')).forEach(si => {
+                sharedStrings.push(si.textContent || '');
+            });
+        }
+
+        const sheetKey = Object.keys(files).find(k => k.startsWith('xl/worksheets/sheet') && k.endsWith('.xml'));
+        if (!sheetKey) return [];
+
+        const sheetDoc = parser.parseFromString(files[sheetKey], 'text/xml');
+        const rows = [];
+        Array.from(sheetDoc.getElementsByTagName('row')).forEach(rowEl => {
+            const rowVals = [];
+            Array.from(rowEl.getElementsByTagName('c')).forEach(cEl => {
+                const type = cEl.getAttribute('t');
+                const vEl = cEl.getElementsByTagName('v').item(0);
+                let val = vEl ? vEl.textContent : '';
+                if (type === 's' && sharedStrings.at(parseInt(val)) !== undefined) {
+                    val = sharedStrings.at(parseInt(val));
+                } else if (type === 'inlineStr') {
+                    val = cEl.textContent || '';
+                }
+                rowVals.push(val);
+            });
+            rows.push(rowVals);
+        });
+        return rows;
+    }
+    let mkCustomGroupList = [];
+
+    window.addEventListener('load', () => {
+        setTimeout(() => {
+            const sel = document.getElementById('mkCustomItemProfile');
+            if (sel && sel.options.length === 0) {
+                sel.innerHTML = mkProfilesCatalog.map((p, idx) =>
+                    '<option value="' + idx + '">' + p.name + '</option>'
+                ).join(String());
+            }
+        }, 600);
+    });
+
+    function addCustomDeductionRow() {
+        const name = document.getElementById('mkCustomItemName').value.trim() || ('قطعة ' + (mkCustomGroupList.length + 1));
+        const W = parseFloat(document.getElementById('mkCustomItemW').value);
+        const H = parseFloat(document.getElementById('mkCustomItemH').value);
+        const qty = parseInt(document.getElementById('mkCustomItemQty').value) || 1;
+        const pIdx = parseInt(document.getElementById('mkCustomItemProfile').value) || 0;
+        const prof = mkProfilesCatalog.at(pIdx) || mkProfilesCatalog.at(0);
+
+        if (!W || !H || W <= 0 || H <= 0) return alert("يرجى إدخال العرض والارتفاع بشكل صحيح.");
+
+        const netW = Math.max(0, W - prof.deductW);
+        const netH = Math.max(0, H - prof.deductH);
+        const areaM2 = ((netW / 100) * (netH / 100)) * qty;
+        const totalAreaOrig = ((W / 100) * (H / 100)) * qty;
+        const weightKg = totalAreaOrig * prof.weight;
+
+        mkCustomGroupList.push({ name, profName: prof.name, W, H, netW, netH, qty, areaM2, weightKg });
+        renderCustomDeductionTable();
+    }
+
+    function removeCustomDeductionRow(index) {
+        mkCustomGroupList.splice(index, 1);
+        renderCustomDeductionTable();
+    }
+
+    function renderCustomDeductionTable() {
+        const tbody = document.getElementById('mkCustomDeductionBody');
+        if (!tbody) return;
+        tbody.innerHTML = String();
+        let sumGlass = 0, sumWeight = 0;
+
+        mkCustomGroupList.forEach((item, i) => {
+            sumGlass += item.areaM2;
+            sumWeight += item.weightKg;
+            tbody.innerHTML += '<tr style="border-bottom:1px solid var(--border-sub);">' +
+                '<td style="padding:6px;">' + item.name + '</td>' +
+                '<td style="padding:6px;">' + item.profName + '</td>' +
+                '<td style="padding:6px;">' + item.W + '×' + item.H + '</td>' +
+                '<td style="padding:6px; color:var(--gold-light); font-weight:bold;">' + item.netW + '×' + item.netH + ' سم</td>' +
+                '<td style="padding:6px;">' + item.qty + '</td>' +
+                '<td style="padding:6px;">' + item.areaM2.toFixed(2) + ' م²</td>' +
+                '<td style="padding:6px; font-weight:bold;">' + item.weightKg.toFixed(1) + ' كجم</td>' +
+                '<td style="padding:6px;"><button type="button" onclick="removeCustomDeductionRow(' + i + ')" style="background:#ef4444; color:#fff; border:none; border-radius:4px; padding:2px 6px; cursor:pointer;">✕</button></td>' +
+                '</tr>';
+        });
+
+        document.getElementById('mkCustomGroupTotals').innerText =
+            'إجمالي المجموعة المخصّمة: ' + sumGlass.toFixed(2) + ' م² زجاج | ' + sumWeight.toFixed(1) + ' كجم ألومنيوم';
+    }
+        function copyMamlakaReportText() {
+        const card = document.getElementById('mamlakaTenderCardWrapper');
+        if (!card) return;
+        const w = document.getElementById('mkResWeight').innerText;
+        const c = document.getElementById('mkResDirectCost').innerText;
+        const f = document.getElementById('mkResFinalPrice').innerText;
+        const g = document.getElementById('mkCustomGroupTotals').innerText;
+        const summary = "📊 تقرير تسعير وحصر - دليل المملكة PRO\n" +
+                        "• إجمالي وزن الألومنيوم: " + w + "\n" +
+                        "• التكلفة المباشرة: " + c + "\n" +
+                        "• إجمالي سعر المناقصة: " + f + "\n" +
+                        "• " + g;
+        navigator.clipboard.writeText(summary).then(() => {
+            alert("✅ تم نسخ ملخص التقرير! يمكنك لصقه الآن في واتساب أو الملاحظات.");
+        });
+    }
+</script>
+<!-- نظام إحصائيات الزوار والتجارب المجانية المربوط بالسحابة -->
+<script>
+const SB_PROJECT_URL = 'https://supabase.co';
+const SB_PUBLIC_KEY  = 'sb_publishable_2jgEx9CEoOh3cbP6LJqHQQ_gsrKMSDK';
+
+(async function initVisitorTracker() {
+  let devId = localStorage.getItem('kg_dev_fp');
+  if (!devId) {
+    devId = 'DEV-' + Math.random().toString(36).substring(2, 10).toUpperCase();
+    localStorage.setItem('kg_dev_fp', devId);
+  }
+  let userIP = 'غير معروف';
+  try {
+    const res = await fetch('https://ipify.org');
+    const data = await res.json();
+    userIP = data.ip || 'غير معروف';
+  } catch (e) {}
+
+  const visitRecord = {
+    device_id: devId,
+    ip_address: userIP,
+    workshop: localStorage.getItem('kg_ws_name') || 'زائر / تجربة',
+    phone: localStorage.getItem('kg_ws_phone') || 'لم يسجل هاتف',
+    status: localStorage.getItem('kg_sub_type') || 'فتح البرنامج / تجربة 3 أيام',
+    visit_time: new Date().toLocaleString('ar-EG')
+  };
+
+  let localStats = JSON.parse(localStorage.getItem('kg_all_stats') || '[]');
+  const exists = localStats.find(x => x.device_id === devId);
+  if (!exists) { localStats.unshift(visitRecord); }
+  else { exists.visit_time = visitRecord.visit_time; exists.ip_address = userIP; }
+  localStorage.setItem('kg_all_stats', JSON.stringify(localStats));
+
+  try {
+    await fetch(`${SB_PROJECT_URL}/rest/v1/app_visitors`, {
+      method: 'POST',
+      headers: {
+        'apikey': SB_PUBLIC_KEY,
+        'Authorization': `Bearer ${SB_PUBLIC_KEY}`,
+        'Content-Type': 'application/json',
+        'Prefer': 'resolution=merge-duplicates'
+      },
+      body: JSON.stringify(visitRecord)
+    });
+  } catch (err) {}
+  setTimeout(() => {
+    const headings = document.querySelectorAll('h3, h4, div');
+    for (let el of headings) {
+      if (el.innerText && el.innerText.includes('توليد كود اشتراك جديد')) {
+        const panel = el.parentElement;
+        if (panel && !document.getElementById('ownerStatsBox')) {
+          const statsDiv = document.createElement('div');
+          statsDiv.id = 'ownerStatsBox';
+          statsDiv.style.cssText = 'background:#0f172a;color:#fff;padding:12px;border-radius:10px;margin-bottom:12px;border:1px solid #10b981;text-align:right;';
+          statsDiv.innerHTML = `
+            <h4 style="color:#10b981;margin-bottom:6px;">📊 إحصائيات دخول البرنامج والتجارب المجانية</h4>
+            <div style="font-size:13px;margin-bottom:8px;">إجمالي الأجهزة المسجلة: <b id="statTotalCount" style="color:#fbbf24;font-size:16px;">${localStats.length}</b> جهاز</div>
+            <button type="button" onclick="refreshOwnerStats()" style="background:#059669;color:#fff;border:none;padding:6px 12px;border-radius:6px;font-weight:bold;margin-bottom:8px;cursor:pointer;">🔄 تحديث الإحصائيات من السحابة</button>
+            <div id="statUsersList" style="max-height:220px;overflow-y:auto;font-size:11px;"></div>
+          `;
+          panel.parentNode.insertBefore(statsDiv, panel);
+          refreshOwnerStats();
+        }
+        break;
+      }
+    }
+  }, 1500);
+})();
+
+function renderStatsList(list) {
+  const box = document.getElementById('statUsersList');
+  const cnt = document.getElementById('statTotalCount');
+  if (!box) return;
+  if (cnt) cnt.innerText = list.length;
+  if (!list.length) { box.innerHTML = 'لا توجد زيارات مسجلة بعد.'; return; }
+  box.innerHTML = list.map((u, i) => `
+    <div style="background:#1e293b;padding:7px;border-radius:6px;margin-bottom:5px;border-right:3px solid #38bdf8;">
+      <b>#${i+1} ${u.workshop}</b> | هاتف: <span style="color:#34d399">${u.phone}</span><br>
+      IP: <span style="color:#fca5a5">${u.ip_address}</span> | البصمة: ${u.device_id}<br>
+      الحالة: ${u.status} | آخر دخول: ${u.visit_time}
+    </div>
+  `).join('');
+}
+
+async function refreshOwnerStats() {
+  try {
+    const res = await fetch(`${SB_PROJECT_URL}/rest/v1/app_visitors?select=*&order=visit_time.desc`, {
+      headers: { 'apikey': SB_PUBLIC_KEY, 'Authorization': `Bearer ${SB_PUBLIC_KEY}` }
+    });
+    const cloudList = await res.json();
+    if (Array.isArray(cloudList) && cloudList.length > 0) {
+      renderStatsList(cloudList);
+      return;
+    }
+  } catch (e) {}
+  renderStatsList(JSON.parse(localStorage.getItem('kg_all_stats') || '[]'));
+}
 </script>
 </body>
 </html>
