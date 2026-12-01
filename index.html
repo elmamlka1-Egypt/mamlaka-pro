@@ -3628,26 +3628,41 @@ const SB_PUBLIC_KEY  = 'sb_publishable_2jgEx9CEoOh3cbP6LJqHQQ_gsrKMSDK';
       body: JSON.stringify(visitRecord)
     });
   } catch (err) {}
-  setTimeout(() => {
-    const headings = document.querySelectorAll('h3, h4, div');
-    for (let el of headings) {
-      if (el.innerText && el.innerText.includes('توليد كود اشتراك جديد')) {
-        const panel = el.parentElement;
-        if (panel && !document.getElementById('ownerStatsBox')) {
-          const statsDiv = document.createElement('div');
-          statsDiv.id = 'ownerStatsBox';
-          statsDiv.style.cssText = 'background:#0f172a;color:#fff;padding:12px;border-radius:10px;margin-bottom:12px;border:1px solid #10b981;text-align:right;';
-          statsDiv.innerHTML = `
-            <h4 style="color:#10b981;margin-bottom:6px;">📊 إحصائيات دخول البرنامج والتجارب المجانية</h4>
-            <div style="font-size:13px;margin-bottom:8px;">إجمالي الأجهزة المسجلة: <b id="statTotalCount" style="color:#fbbf24;font-size:16px;">${localStats.length}</b> جهاز</div>
-            <button type="button" onclick="refreshOwnerStats()" style="background:#059669;color:#fff;border:none;padding:6px 12px;border-radius:6px;font-weight:bold;margin-bottom:8px;cursor:pointer;">🔄 تحديث الإحصائيات من السحابة</button>
-            <div id="statUsersList" style="max-height:220px;overflow-y:auto;font-size:11px;"></div>
-          `;
-          panel.parentNode.insertBefore(statsDiv, panel);
-          refreshOwnerStats();
-        }
+    setTimeout(() => {
+    // البحث بدقة عن لوحة تحكم المالك المخفية أو المفتوحة فقط
+    const adminContainers = document.querySelectorAll('#adminPanel, #ownerPanel, #panel10, #p10, [id*="admin"], [id*="owner"]');
+    let targetBox = null;
+
+    for (let box of adminContainers) {
+      if (box.innerText && box.innerText.includes('توليد كود اشتراك جديد')) {
+        targetBox = box;
         break;
       }
+    }
+
+    // في حال عدم تطابق الـ ID، نبحث عن العنصر الذي بداخل لوحة المالك وليس في الواجهة
+    if (!targetBox) {
+      const allBtns = document.querySelectorAll('button');
+      for (let btn of allBtns) {
+        if (btn.innerText && btn.innerText.includes('توليد') && btn.closest('div[style*="display: none"], .hidden, .page, section')) {
+          targetBox = btn.closest('div[style*="display: none"], .hidden, .page, section');
+          break;
+        }
+      }
+    }
+
+    if (targetBox && !document.getElementById('ownerStatsBox')) {
+      const statsDiv = document.createElement('div');
+      statsDiv.id = 'ownerStatsBox';
+      statsDiv.style.cssText = 'background:#0f172a;color:#fff;padding:12px;border-radius:10px;margin:10px 0;border:1px solid #10b981;text-align:right;';
+      statsDiv.innerHTML = `
+        <h4 style="color:#10b981;margin-bottom:6px;">📊 إحصائيات دخول البرنامج والتجارب المجانية</h4>
+        <div style="font-size:13px;margin-bottom:8px;">إجمالي الأجهزة المسجلة: <b id="statTotalCount" style="color:#fbbf24;font-size:16px;">${localStats.length}</b> جهاز</div>
+        <button type="button" onclick="refreshOwnerStats()" style="background:#059669;color:#fff;border:none;padding:6px 12px;border-radius:6px;font-weight:bold;margin-bottom:8px;cursor:pointer;">🔄 تحديث الإحصائيات من السحابة</button>
+        <div id="statUsersList" style="max-height:220px;overflow-y:auto;font-size:11px;"></div>
+      `;
+      targetBox.insertBefore(statsDiv, targetBox.firstChild);
+      refreshOwnerStats();
     }
   }, 1500);
 })();
