@@ -3584,18 +3584,17 @@ setInterval(() => {
     }
 </script>
 <!-- نظام الإحصائيات السحابي وجدول الزوار + الإشعارات العامة لجميع الهواتف -->
-<!-- نظام الإحصائيات السحابي + الإشعارات العامة لجميع الهواتف والمتصفح الخفي -->
+<!-- نظام الإحصائيات السحابي وجدول الزوار + الإشعارات العامة لجميع الهواتف والمتصفح الخفي -->
 <script>
 const SB_PROJECT_URL = 'https://supabase.co';
 const SB_PUBLIC_KEY  = 'sb_publishable_2jgEx9CEoOh3cbP6LJqHQQ_gsrKMSDK';
 const SB_HEADERS = {
   'apikey': SB_PUBLIC_KEY,
-  'Authorization': 'Bearer ' + SB_PUBLIC_KEY,
   'Content-Type': 'application/json'
 };
 
 (async function initCloudSystem() {
-  // 1. بصمة الجهاز + جلب الـ IP والموقع الجغرافي
+  // 1. بصمة ثابتة للجهاز + جلب الـ IP والموقع الجغرافي
   let devId = localStorage.getItem('kg_dev_fp');
   if (!devId) {
     devId = 'DEV-' + Math.random().toString(36).substring(2, 9).toUpperCase();
@@ -3635,12 +3634,7 @@ const SB_HEADERS = {
       await fetch(SB_PROJECT_URL + '/rest/v1/app_visitors?device_id=eq.' + encodeURIComponent(devId), {
         method: 'PATCH',
         headers: SB_HEADERS,
-        body: JSON.stringify({
-          ip_address: ipWithLoc,
-          visit_time: visitRecord.visit_time,
-          workshop: visitRecord.workshop,
-          phone: visitRecord.phone
-        })
+        body: JSON.stringify({ ip_address: ipWithLoc, visit_time: visitRecord.visit_time, workshop: visitRecord.workshop, phone: visitRecord.phone })
       });
     } else {
       await fetch(SB_PROJECT_URL + '/rest/v1/app_visitors', {
@@ -3656,7 +3650,7 @@ const SB_HEADERS = {
     const nRes = await fetch(SB_PROJECT_URL + '/rest/v1/notifications?select=*&order=id.desc&limit=1', { headers: SB_HEADERS });
     const notes = await nRes.json();
     if (Array.isArray(notes) && notes.length > 0) {
-      const latest = notes[0];
+      const latest = notes;
       const text = latest.message || latest.title;
       const lastSeen = localStorage.getItem('kg_seen_note_id');
       if (text && String(latest.id) !== String(lastSeen)) {
@@ -3716,13 +3710,11 @@ async function sendCloudNoteNow() {
   const txt = inp ? inp.value.trim() : '';
   if (!txt) { alert('اكتب نص الإشعار أولاً!'); return; }
 
-  let activeKey = localStorage.getItem('sb_key') || localStorage.getItem('supabase_key') || SB_PUBLIC_KEY;
   try {
     const res = await fetch(SB_PROJECT_URL + '/rest/v1/notifications', {
       method: 'POST',
       headers: {
-        'apikey': activeKey,
-        'Authorization': 'Bearer ' + activeKey,
+        'apikey': SB_PUBLIC_KEY,
         'Content-Type': 'application/json',
         'Prefer': 'return=minimal'
       },
@@ -3736,7 +3728,7 @@ async function sendCloudNoteNow() {
       alert('سبب الرفض (' + res.status + '): ' + errTxt);
     }
   } catch (e) {
-    alert('السبب الفعلي للخطأ: ' + e.message + '\nتأكد من فتح البرنامج من رابط GitHub وليس كملف محلي.');
+    alert('خطأ اتصال: ' + e.message);
   }
 }
 
@@ -3744,10 +3736,9 @@ async function refreshOwnerStats() {
   const tbody = document.getElementById('statUsersTableBody');
   const cnt = document.getElementById('statTotalCount');
   if (!tbody) return;
-  let activeKey = localStorage.getItem('sb_key') || localStorage.getItem('supabase_key') || SB_PUBLIC_KEY;
   try {
     const res = await fetch(SB_PROJECT_URL + '/rest/v1/app_visitors?select=*&order=visit_time.desc', {
-      headers: { 'apikey': activeKey, 'Authorization': 'Bearer ' + activeKey }
+      headers: { 'apikey': SB_PUBLIC_KEY }
     });
     const cloudList = await res.json();
     if (Array.isArray(cloudList)) {
