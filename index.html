@@ -4181,12 +4181,12 @@ setInterval(function() {
   var tables = document.querySelectorAll('table');
   var targetTable = null;
   for (var i = 0; i < tables.length; i++) {
-    var tbl = tables[i];
-    if (tbl.offsetParent !== null && !tbl.closest('#p13') && !tbl.closest('#mSetModal')) {
-      targetTable = tbl;
-      break;
-    }
+  var tbl = tables[i];
+  if (tbl.offsetParent !== null && !tbl.closest('#p13') && !tbl.closest('#mSetModal') && !tbl.closest('#k13-apk-viewer') && !tbl.closest('#k13-folders-modal')) {
+    targetTable = tbl;
+    break;
   }
+}
 
   if (targetTable) {
     var btn = document.createElement('button');
@@ -4986,7 +4986,6 @@ function k13ExportPDF(secId) {
   var p13 = document.getElementById('p13');
   if (!p13) return;
 
-  // 1. طلب اسم البند لإنشاء مجلد داخلي في سجل التطبيق وحفظ التقرير بداخله
   var bandName = prompt('اكتب اسم البند (سيتم حفظه في مجلد باسم البند داخل التطبيق):', 'مطبخ_رئيسي');
   if (!bandName) return;
   bandName = bandName.trim();
@@ -5010,7 +5009,6 @@ function k13ExportPDF(secId) {
     if (el) content = el.innerHTML;
   }
 
-  // 2. حفظ التقرير داخل مجلد البند في ذاكرة التطبيق الدائمة (يعمل أوفلاين 100%)
   var savedFolders = JSON.parse(localStorage.getItem('mamlaka_band_folders') || '{}');
   if (!savedFolders[bandName]) savedFolders[bandName] = [];
   savedFolders[bandName].push({
@@ -5020,7 +5018,6 @@ function k13ExportPDF(secId) {
   });
   localStorage.setItem('mamlaka_band_folders', JSON.stringify(savedFolders));
 
-  // 3. عرض التقرير الجاهز للطباعة والحفظ مع أزرار تحكم تعمل داخل الـ APK
   var oldModal = document.getElementById('k13-apk-viewer');
   if (oldModal) oldModal.remove();
 
@@ -5037,9 +5034,9 @@ function k13ExportPDF(secId) {
     '#k13-apk-viewer .k13-cab{border:2px solid #000;padding:5px;text-align:center;color:#000;background:#f8fafc;}' +
     '@media print { .no-print { display:none!important; } }' +
     '</style>' +
-    '<div class="no-print" style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px;position:sticky;top:0;background:#0f172a;padding:10px;border-radius:10px;">' +
+    '<div class="no-print" style="display:flex;gap:8px;margin-bottom:12px;position:sticky;top:0;background:#0f172a;padding:10px;border-radius:10px;">' +
     '<button onclick="window.print()" style="flex:1;background:#d4af37;color:#000;border:0;padding:10px;border-radius:6px;font-weight:bold;">🖨️ طباعة / حفظ PDF</button>' +
-    '<button onclick="k13SendReportWA(\'' + bandName + '\')" style="flex:1;background:#25D366;color:#fff;border:0;padding:10px;border-radius:6px;font-weight:bold;">📲 إرسال واتساب</button>' +
+    '<button onclick="k13CopyReportText(\'' + bandName + '\')" style="flex:1;background:#10b981;color:#fff;border:0;padding:10px;border-radius:6px;font-weight:bold;">📋 نسخ التقرير</button>' +
     '<button onclick="document.getElementById(\'k13-apk-viewer\').remove()" style="background:#ef4444;color:#fff;border:0;padding:10px 14px;border-radius:6px;font-weight:bold;">✖ إغلاق</button>' +
     '</div>' +
     '<div style="background:#ecfdf5;border:1px solid #10b981;color:#065f46;padding:8px;border-radius:6px;margin-bottom:10px;font-size:12px;text-align:center;" class="no-print">' +
@@ -5052,12 +5049,19 @@ function k13ExportPDF(secId) {
   document.body.appendChild(viewer);
 }
 
-function k13SendReportWA(bandName) {
+function k13CopyReportText(bandName) {
   var viewer = document.getElementById('k13-apk-viewer');
-  var txt = viewer ? viewer.innerText.replace(/🖨️.*إغلاق/g, '').trim() : '';
-  var msg = '*تقرير بند: ' + bandName + '*\n\n' + txt.substring(0, 1500);
-  window.open('https://wa.me' + encodeURIComponent(msg), '_blank');
+  var txt = viewer ? viewer.innerText.replace(/🖨️[\s\S]*?إغلاق/g, '').trim() : '';
+  var msg = 'تقرير بند: ' + bandName + '\n\n' + txt;
+  var ta = document.createElement('textarea');
+  ta.value = msg;
+  document.body.appendChild(ta);
+  ta.select();
+  document.execCommand('copy');
+  document.body.removeChild(ta);
+  alert('✅ تم نسخ التقرير بالكامل للحافظة!');
 }
+
 // 1. فتح وعرض مجلدات البنود المحفوظة داخل التطبيق
 function k13OpenFolders() {
   var folders = JSON.parse(localStorage.getItem('mamlaka_band_folders') || '{}');
@@ -5115,7 +5119,6 @@ function k13ViewSavedReport(bandName, idx) {
   viewer.innerHTML = '<style>#k13-apk-viewer table{width:100%;border-collapse:collapse;margin:10px 0;}#k13-apk-viewer th,#k13-apk-viewer td{border:1px solid #000;padding:6px;text-align:center;}.k13-btn,.k13-frow{display:none!important;}.k13-erow{display:flex;gap:5px;border-bottom:2px solid #000;padding:10px 0;}.k13-cab{border:2px solid #000;padding:5px;text-align:center;}@media print{.no-print{display:none!important;}}</style>' +
     '<div class="no-print" style="display:flex;gap:6px;margin-bottom:12px;position:sticky;top:0;background:#0f172a;padding:10px;border-radius:8px;">' +
     '<button onclick="window.print()" style="flex:1;background:#d4af37;color:#000;border:0;padding:10px;border-radius:6px;font-weight:bold;">🖨️ طباعة / PDF</button>' +
-    '<button onclick="k13SendReportWA(\'' + bandName + '\')" style="flex:1;background:#25D366;color:#fff;border:0;padding:10px;border-radius:6px;font-weight:bold;">📲 واتساب</button>' +
     '<button onclick="document.getElementById(\'k13-apk-viewer\').remove()" style="background:#ef4444;color:#fff;border:0;padding:10px 14px;border-radius:6px;font-weight:bold;">✖ إغلاق</button>' +
     '</div><h2 style="text-align:center;">بند: ' + bandName + ' - ' + rep.title + '</h2>' + rep.html;
   document.body.appendChild(viewer);
