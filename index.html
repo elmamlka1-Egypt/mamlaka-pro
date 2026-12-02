@@ -516,22 +516,6 @@ window.addEventListener('error', function(e) {
 }, true);
 </script>
 <script>
-// 1. إلغاء أي مهلة انتظار طويلة للاتصال بالسحابة وجعل الفتح فورياً
-(function() {
-  const origFetch = window.fetch;
-  window.fetch = function(url, opts) {
-    if (typeof url === 'string' && url.includes('supabase')) {
-      const controller = new AbortController();
-      const id = setTimeout(() => controller.abort(), 2500); // حد أقصى ثانيتين ونصف للسحابة
-      return origFetch(url, { ...opts, signal: controller.signal })
-        .finally(() => clearTimeout(id));
-    }
-    return origFetch(url, opts);
-  };
-})();
-</script>
-<script>
-// 1. تسريع فتح البرنامج وتقليل مهلة انتظار السحابة
 (function() {
   var origFetch = window.fetch;
   window.fetch = function(url, opts) {
@@ -545,35 +529,49 @@ window.addEventListener('error', function(e) {
   };
 })();
 
-// 2. منع تشغيل التجربة المجانية في المتصفح الخفي
 (async function() {
   var isIncog = false;
   if (navigator.storage && navigator.storage.estimate) {
     try {
       var est = await navigator.storage.estimate();
-      if (est.quota && est.quota < 120 * 1024 * 1024) isIncog = true;
+      if (est.quota && est.quota < 2000 * 1024 * 1024) isIncog = true;
     } catch (e) {}
   }
-  if (!isIncog) {
-    try {
-      var db = indexedDB.open('mamlaka_incog_chk');
-      db.onerror = function() { isIncog = true; };
-    } catch (e) { isIncog = true; }
+  if (!isIncog && window.webkitRequestFileSystem) {
+    await new Promise(function(resolve) {
+      window.webkitRequestFileSystem(0, 1,
+        function() { resolve(); },
+        function() { isIncog = true; resolve(); }
+      );
+    });
+  }
+  function disableTrialBtn() {
+    var btns = document.querySelectorAll('button, a, [onclick]');
+    for (var i = 0; i < btns.length; i++) {
+      var b = btns[i];
+      var t = (b.textContent || '').trim();
+      if (t.indexOf('بدء تجربة مجانية') !== -1 || t.indexOf('تجربة مجانية') !== -1) {
+        b.disabled = true;
+        b.removeAttribute('onclick');
+        b.style.background = '#334155';
+        b.style.color = '#94a3b8';
+        b.style.opacity = '0.7';
+        b.style.pointerEvents = 'none';
+        b.innerHTML = '🚫 التجربة المجانية مغلقة في المتصفح الخفي';
+      }
+    }
   }
   if (isIncog) {
-    setInterval(function() {
-      var btns = document.querySelectorAll('button, a, div');
-      for (var i = 0; i < btns.length; i++) {
-        var b = btns[i];
-        var t = (b.textContent || '').trim();
-        if (t.indexOf('تجربة مجانية') !== -1 || t.indexOf('التجربة المجانية') !== -1 || t.indexOf('دخول تجريبي') !== -1) {
-          b.disabled = true;
-          b.style.opacity = '0.45';
-          b.style.pointerEvents = 'none';
-          b.innerHTML = '🚫 التجربة المجانية غير متاحة في المتصفح الخفي';
-        }
+    disableTrialBtn();
+    setInterval(disableTrialBtn, 400);
+    document.addEventListener('click', function(e) {
+      var target = e.target.closest('button, a, [onclick]');
+      if (target && (target.textContent || '').indexOf('تجربة') !== -1) {
+        e.stopImmediatePropagation();
+        e.preventDefault();
+        alert('🚫 التجربة المجانية متاحة في المتصفح العادي فقط.');
       }
-    }, 500);
+    }, true);
   }
 })();
 </script>
