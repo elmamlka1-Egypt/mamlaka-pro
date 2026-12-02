@@ -559,68 +559,6 @@ window.getUniversalDeviceFingerprint = function() {
          '-' + (h2 >>> 0).toString(16).toUpperCase().padStart(8, '0');
 };
 
-document.addEventListener('click', async function(e) {
-  var btn = e.target.closest('button, a, [onclick]');
-  if (!btn || btn.dataset.fpVerified === '1') return;
-
-  var txt = (btn.textContent || '').trim();
-  if (txt.indexOf('بدء تجربة مجانية') === -1 && txt.indexOf('تجربة مجانية') === -1) return;
-
-  e.stopImmediatePropagation();
-  e.preventDefault();
-
-  var fp = window.getUniversalDeviceFingerprint();
-  var origHtml = btn.innerHTML;
-  btn.innerHTML = '⏳ جاري فحص بصمة الجهاز...';
-  btn.style.pointerEvents = 'none';
-
-  var apiUrl = "https://supabase.co";
-  var apiKey = "sb_publishable_2jgEx9CEoOh3cbP6LJqHQQ_gsrKMSDK";
-
-  try {
-    // 1. فحص عمود code الموجود فعلياً في جدول workshops
-    var checkRes = await fetch(apiUrl + '?code=eq.' + encodeURIComponent(fp) + '&select=code', {
-      headers: {
-        'apikey': apiKey,
-        'Authorization': 'Bearer ' + apiKey
-      }
-    });
-
-    var rows = await checkRes.json();
-    if (Array.isArray(rows) && rows.length > 0) {
-      btn.innerHTML = '🚫 تم استهلاك التجربة المجانية لهذا الجهاز';
-      btn.style.background = '#ef4444';
-      btn.style.color = '#fff';
-      alert('🚫 عذراً، هذا الجهاز (' + fp + ') استنفد التجربة المجانية من قبل.\nلا يمكن تكرار التجربة في المتصفح الخفي.');
-      return;
-    }
-
-    // 2. تسجيل البصمة في السحابة فوراً لأول مرة
-    var wName = (document.querySelector('input[placeholder*="الورشة"]')?.value || 'تجربة مجانية').trim();
-    var wPhone = (document.querySelector('input[placeholder*="الهاتف"]')?.value || '0000').trim();
-
-    await fetch(apiUrl, {
-      method: 'POST',
-      headers: {
-        'apikey': apiKey,
-        'Authorization': 'Bearer ' + apiKey,
-        'Content-Type': 'application/json',
-        'Prefer': 'return=minimal'
-      },
-      body: JSON.stringify({
-        name: wName,
-        phone: wPhone,
-        code: fp
-      })
-    });
-  } catch (err) {}
-
-  btn.innerHTML = origHtml;
-  btn.style.pointerEvents = 'auto';
-  btn.dataset.fpVerified = '1';
-  btn.click();
-}, true);
-
 </script>
 </head>
 <body>
@@ -641,7 +579,7 @@ document.addEventListener('click', async function(e) {
     <input type="password" id="regCode" placeholder="************">
     <div id="authErr" style="color:#f87171;font-size:11.5px;font-weight:bold;margin-bottom:8px"></div>
     <button class="btn-royal" onclick="activateApp()">🔓 تفعيل الاشتراك والدخول للبرنامج</button>
-    <button class="btn-emerald" onclick="startTrial()">⏳ بدء تجربة مجانية (3 أيام)</button>
+    <button class="btn-emerald" onclick="startTrial()">⚡ تجربة عملية (لمدة 12 ساعة)</button>
     <div class="copy-mini">تطوير: RAMY FAROUK MAHMOUD &copy; 2026<br>للاشتراكات والدعم الفني: 01019301013</div>
   </div>
 </div>
@@ -1488,17 +1426,65 @@ function activateApp() {
   showToast("مرحباً بك في دليل المملكة الشامل ـ PRO ✓");
 }
 
-function startTrial() {
-  var n = ge("regName").value.trim() || "ورشة ضيف", p = ge("regPhone").value.trim() || "01000000000";
-  var used = localStorage.getItem("kg_trial_used"), c = used ? used : ("TRIAL-" + (Date.now() + 3 * 86400000));
-  var res = validateSubscription(c, p);
-  if (!res.ok) { ge("authErr").innerText = res.msg; return; }
-  try { localStorage.setItem("kg_trial_used", c); } catch (e) {}
-  var u = { n: n, p: p, c: c, addr: "" };
-  try { localStorage.setItem("kg_auth", JSON.stringify(u)); } catch (e) {}
-  loadAuth(u, res.label);
-  showToast("تم تفعيل التجربة المجانية 3 أيام ✓");
+async function startTrial() {
+  var n = ge("regName").value.trim() || "زائر تجريبي";
+  var p = ge("regPhone").value.trim() || "0000";
+  var fp = (typeof window.getUniversalDeviceFingerprint === "function")
+    ? window.getUniversalDeviceFingerprint()
+    : ("DEV-" + navigator.userAgent.length);
+
+  var apiUrl = "https://supabase.co";
+  var apiKey = "sb_publishable_2jgEx9CEoOh3cbP6LJqHQQ_gsrKMSDK";
+
+  // 1. فحص المتصفح الخفي وأي متصفح آخر عبر بصمة الجهاز في السحابة
+  try {
+    ge("authErr").innerText = "⏳ جاري التحقق من الجهاز...";
+    var checkRes = await fetch(apiUrl + "?code=eq." + encodeURIComponent(fp) + "&select=code", {
+      headers: { "apikey": apiKey, "Authorization": "Bearer " + apiKey }
+    });
+    if (checkRes.ok) {
+      var rows = await checkRes.json();
+      if (Array.isArray(rows) && rows.length > 0) {
+        ge("authErr").innerText = "🚫 هذا الجهاز استنفد التجربة العملية (12 ساعة) من قبل. يرجى إدخال كود التفعيل.";
+        return;
+      }
+      // تسجيل بصمة الجهاز في السحابة فوراً لمنع التكرار في المتصفح الخفي
+      await fetch(apiUrl, {
+        method: "POST",
+        headers: {
+          "apikey": apiKey,
+          "Authorization": "Bearer " + apiKey,
+          "Content-Type": "application/json",
+          "Prefer": "return=minimal"
+        },
+        body: JSON.stringify({ name: n, phone: p, code: fp })
+      });
+    }
+  } catch (e) {}
+
+  // 2. ضبط مدة التجربة لـ 12 ساعة فقط (12 * 60 * 60 * 1000 مللي ثانية)
+  var expireAt = Date.now() + (12 * 60 * 60 * 1000);
+  var u = { n: n, p: p, c: "TRIAL-12H", addr: "", exp: expireAt };
+  try {
+    localStorage.setItem("kg_trial_used", fp);
+    localStorage.setItem("kg_trial_exp", String(expireAt));
+    localStorage.setItem("kg_auth", JSON.stringify(u));
+  } catch (e) {}
+
+  ge("authErr").innerText = "";
+  loadAuth(u, "⏳ تجربة عملية (12 ساعة)");
+  showToast("✓ تم تفعيل التجربة العملية لمدة 12 ساعة");
 }
+
+// مراقب انتهاء الـ 12 ساعة: يقفل البرنامج تلقائياً فور انتهاء المدة
+setInterval(function() {
+  var exp = Number(localStorage.getItem("kg_trial_exp") || 0);
+  if (exp > 0 && Date.now() > exp) {
+    localStorage.removeItem("kg_auth");
+    ge("authGate").classList.remove("unlocked");
+    ge("authErr").innerText = "⏰ انتهت مدة التجربة العملية (12 ساعة). يرجى إدخال كود التفعيل.";
+  }
+}, 5000);
 
 function loadAuth(u, subLabel) {
   ge("authGate").classList.add("unlocked");
