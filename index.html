@@ -503,7 +503,6 @@
     table.lux-tbl th { background: #e2e8f0 !important; font-weight: 900 !important; }
   }
 </style>
-<script src="https://cloudflare.com"></script>
 <script>
 if ('serviceWorker' in navigator) {
   window.addEventListener('load', function() {
@@ -516,6 +515,69 @@ window.addEventListener('error', function(e) {
   }
 }, true);
 </script>
+<script>
+// 1. إلغاء أي مهلة انتظار طويلة للاتصال بالسحابة وجعل الفتح فورياً
+(function() {
+  const origFetch = window.fetch;
+  window.fetch = function(url, opts) {
+    if (typeof url === 'string' && url.includes('supabase')) {
+      const controller = new AbortController();
+      const id = setTimeout(() => controller.abort(), 2500); // حد أقصى ثانيتين ونصف للسحابة
+      return origFetch(url, { ...opts, signal: controller.signal })
+        .finally(() => clearTimeout(id));
+    }
+    return origFetch(url, opts);
+  };
+})();
+</script>
+<script>
+// 1. تسريع فتح البرنامج وتقليل مهلة انتظار السحابة
+(function() {
+  var origFetch = window.fetch;
+  window.fetch = function(url, opts) {
+    if (typeof url === 'string' && url.indexOf('supabase') !== -1) {
+      var ctrl = new AbortController();
+      var tid = setTimeout(function() { ctrl.abort(); }, 2500);
+      var newOpts = Object.assign({}, opts || {}, { signal: ctrl.signal });
+      return origFetch(url, newOpts).finally(function() { clearTimeout(tid); });
+    }
+    return origFetch(url, opts);
+  };
+})();
+
+// 2. منع تشغيل التجربة المجانية في المتصفح الخفي
+(async function() {
+  var isIncog = false;
+  if (navigator.storage && navigator.storage.estimate) {
+    try {
+      var est = await navigator.storage.estimate();
+      if (est.quota && est.quota < 120 * 1024 * 1024) isIncog = true;
+    } catch (e) {}
+  }
+  if (!isIncog) {
+    try {
+      var db = indexedDB.open('mamlaka_incog_chk');
+      db.onerror = function() { isIncog = true; };
+    } catch (e) { isIncog = true; }
+  }
+  if (isIncog) {
+    setInterval(function() {
+      var btns = document.querySelectorAll('button, a, div');
+      for (var i = 0; i < btns.length; i++) {
+        var b = btns[i];
+        var t = (b.textContent || '').trim();
+        if (t.indexOf('تجربة مجانية') !== -1 || t.indexOf('التجربة المجانية') !== -1 || t.indexOf('دخول تجريبي') !== -1) {
+          b.disabled = true;
+          b.style.opacity = '0.45';
+          b.style.pointerEvents = 'none';
+          b.innerHTML = '🚫 التجربة المجانية غير متاحة في المتصفح الخفي';
+        }
+      }
+    }, 500);
+  }
+})();
+</script>
+
 </head>
 <body>
 <div id="toastMsg" style="display:none;position:fixed;top:16px;left:50%;transform:translateX(-50%);background:linear-gradient(135deg,#d4af37,#aa821c);color:#050507;padding:10px 20px;border-radius:14px;z-index:10000;font-weight:800;font-size:13px;box-shadow:0 10px 30px rgba(0,0,0,0.8)"></div>
