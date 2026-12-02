@@ -516,66 +516,116 @@ window.addEventListener('error', function(e) {
 }, true);
 </script>
 <script>
-(function() {
-  var origFetch = window.fetch;
-  window.fetch = function(url, opts) {
-    if (typeof url === 'string' && url.indexOf('supabase') !== -1) {
-      var ctrl = new AbortController();
-      var tid = setTimeout(function() { ctrl.abort(); }, 2500);
-      var newOpts = Object.assign({}, opts || {}, { signal: ctrl.signal });
-      return origFetch(url, newOpts).finally(function() { clearTimeout(tid); });
+// 1. بصمة العتاد والرسوميات الموحدة (تطابق الجهاز في المتصفح العادي والخفي وكل المتصفحات)
+window.getUniversalDeviceFingerprint = function() {
+  var signals = [
+    screen.width + 'x' + screen.height + 'x' + screen.colorDepth,
+    window.devicePixelRatio || 1,
+    navigator.hardwareConcurrency || 0,
+    navigator.deviceMemory || 0,
+    navigator.platform || '',
+    navigator.maxTouchPoints || 0,
+    Intl.DateTimeFormat().resolvedOptions().timeZone || ''
+  ];
+  try {
+    var canvas = document.createElement('canvas');
+    var gl = canvas.getContext('webgl') || canvas.getContext('experimental-webgl');
+    if (gl) {
+      var debugInfo = gl.getExtension('WEBGL_debug_renderer_info');
+      if (debugInfo) {
+        signals.push(gl.getParameter(debugInfo.UNMASKED_VENDOR_WEBGL));
+        signals.push(gl.getParameter(debugInfo.UNMASKED_RENDERER_WEBGL));
+      }
     }
-    return origFetch(url, opts);
-  };
-})();
+  } catch (e) {}
+  try {
+    var c2 = document.createElement('canvas');
+    c2.width = 220; c2.height = 40;
+    var ctx = c2.getContext('2d');
+    ctx.textBaseline = 'top'; ctx.font = '14px Arial';
+    ctx.fillStyle = '#d4af37'; ctx.fillRect(10, 5, 80, 20);
+    ctx.fillStyle = '#0f172a'; ctx.fillText('MamlakaPro_2026_FP', 14, 10);
+    signals.push(c2.toDataURL());
+  } catch (e) {}
 
-(async function() {
-  var isIncog = false;
-  if (navigator.storage && navigator.storage.estimate) {
-    try {
-      var est = await navigator.storage.estimate();
-      if (est.quota && est.quota < 2000 * 1024 * 1024) isIncog = true;
-    } catch (e) {}
+  var raw = signals.join('###');
+  var h1 = 0x811c9dc5, h2 = 0x01000193;
+  for (var i = 0; i < raw.length; i++) {
+    var ch = raw.charCodeAt(i);
+    h1 ^= ch; h1 = Math.imul(h1, 0x01000193);
+    h2 ^= ch; h2 = Math.imul(h2, 0x85ebca6b);
   }
-  if (!isIncog && window.webkitRequestFileSystem) {
-    await new Promise(function(resolve) {
-      window.webkitRequestFileSystem(0, 1,
-        function() { resolve(); },
-        function() { isIncog = true; resolve(); }
-      );
+  return 'MK-' + (h1 >>> 0).toString(16).toUpperCase().padStart(8, '0') +
+         '-' + (h2 >>> 0).toString(16).toUpperCase().padStart(8, '0');
+};
+
+// 2. ربط زر التجربة المجانية بجدول workshops في Supabase ومنع التكرار في المتصفح الخفي
+document.addEventListener('click', async function(e) {
+  var btn = e.target.closest('button, a, [onclick]');
+  if (!btn || btn.dataset.fpVerified === '1') return;
+
+  var txt = (btn.textContent || '').trim();
+  if (txt.indexOf('بدء تجربة مجانية') === -1 && txt.indexOf('تجربة مجانية') === -1) return;
+
+  e.stopImmediatePropagation();
+  e.preventDefault();
+
+  var fp = window.getUniversalDeviceFingerprint();
+  var origHtml = btn.innerHTML;
+  btn.innerHTML = '⏳ جاري التحقق من بصمة الجهاز...';
+  btn.style.pointerEvents = 'none';
+
+  var apiUrl = "https://andxmqhtkcnswujlmmsm.supabase.co/rest/v1/workshops";
+  var apiKey = "sb_publishable_2jgEx9CEoOh3cbP6LJqHQQ_gsrKMSDK";
+
+  try {
+    // فحص هل بصمة الجهاز مسجلة في جدول workshops من قبل (سواء في عمود device_id أو code)
+    var checkRes = await fetch(apiUrl + '?or=(device_id.eq.' + fp + ',code.eq.' + fp + ')&select=*', {
+      headers: {
+        'apikey': apiKey,
+        'Authorization': 'Bearer ' + apiKey
+      }
     });
-  }
-  function disableTrialBtn() {
-    var btns = document.querySelectorAll('button, a, [onclick]');
-    for (var i = 0; i < btns.length; i++) {
-      var b = btns[i];
-      var t = (b.textContent || '').trim();
-      if (t.indexOf('بدء تجربة مجانية') !== -1 || t.indexOf('تجربة مجانية') !== -1) {
-        b.disabled = true;
-        b.removeAttribute('onclick');
-        b.style.background = '#334155';
-        b.style.color = '#94a3b8';
-        b.style.opacity = '0.7';
-        b.style.pointerEvents = 'none';
-        b.innerHTML = '🚫 التجربة المجانية مغلقة في المتصفح الخفي';
-      }
-    }
-  }
-  if (isIncog) {
-    disableTrialBtn();
-    setInterval(disableTrialBtn, 400);
-    document.addEventListener('click', function(e) {
-      var target = e.target.closest('button, a, [onclick]');
-      if (target && (target.textContent || '').indexOf('تجربة') !== -1) {
-        e.stopImmediatePropagation();
-        e.preventDefault();
-        alert('🚫 التجربة المجانية متاحة في المتصفح العادي فقط.');
-      }
-    }, true);
-  }
-})();
-</script>
 
+    if (checkRes.ok) {
+      var rows = await checkRes.json();
+      if (Array.isArray(rows) && rows.length > 0) {
+        btn.innerHTML = '🚫 تم استهلاك التجربة المجانية لهذا الجهاز';
+        btn.style.background = '#ef4444';
+        btn.style.color = '#fff';
+        alert('🚫 عذراً، هذا الجهاز حصل على التجربة المجانية (3 أيام) من قبل.\nلا يمكن تكرار التجربة في المتصفح الخفي أو أي متصفح آخر.\nللتفعيل الدائم تواصل مع م. Ramy Farouk: 01019301013');
+        return;
+      }
+
+      // إذا كانت أول مرة: تسجيل بصمة الجهاز في السحابة فوراً لمنع تكرارها مستقبلاً
+      var wName = (document.querySelector('input[placeholder*="الورشة"]')?.value || 'تجربة مجانية').trim();
+      var wPhone = (document.querySelector('input[placeholder*="الهاتف"]')?.value || '').trim();
+
+      await fetch(apiUrl, {
+        method: 'POST',
+        headers: {
+          'apikey': apiKey,
+          'Authorization': 'Bearer ' + apiKey,
+          'Content-Type': 'application/json',
+          'Prefer': 'return=minimal'
+        },
+        body: JSON.stringify({
+          name: wName,
+          phone: wPhone,
+          code: fp,
+          device_id: fp
+        })
+      });
+    }
+  } catch (err) {}
+
+  // السماح بالدخول للتجربة المجانية لأول مرة فقط
+  btn.innerHTML = origHtml;
+  btn.style.pointerEvents = 'auto';
+  btn.dataset.fpVerified = '1';
+  btn.click();
+}, true);
+</script>
 </head>
 <body>
 <div id="toastMsg" style="display:none;position:fixed;top:16px;left:50%;transform:translateX(-50%);background:linear-gradient(135deg,#d4af37,#aa821c);color:#050507;padding:10px 20px;border-radius:14px;z-index:10000;font-weight:800;font-size:13px;box-shadow:0 10px 30px rgba(0,0,0,0.8)"></div>
