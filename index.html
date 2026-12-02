@@ -503,6 +503,19 @@
     table.lux-tbl th { background: #e2e8f0 !important; font-weight: 900 !important; }
   }
 </style>
+<script src="https://cloudflare.com"></script>
+<script>
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', function() {
+    navigator.serviceWorker.register('./sw.js').catch(function(){});
+  });
+}
+window.addEventListener('error', function(e) {
+  if (e.target && (e.target.tagName === 'SCRIPT' || e.target.tagName === 'LINK')) {
+    e.preventDefault();
+  }
+}, true);
+</script>
 </head>
 <body>
 <div id="toastMsg" style="display:none;position:fixed;top:16px;left:50%;transform:translateX(-50%);background:linear-gradient(135deg,#d4af37,#aa821c);color:#050507;padding:10px 20px;border-radius:14px;z-index:10000;font-weight:800;font-size:13px;box-shadow:0 10px 30px rgba(0,0,0,0.8)"></div>
@@ -588,6 +601,7 @@
   <button class="mi" onclick="go(3)">📁 9. المشاريع المحفوظة ومتابعة التنفيذ</button>
   <button class="mi" onclick="go(5)" style="border-right-color:#ef4444;color:#fca5a5">👑 10. لوحة تحكم المالك وتوليد الاشتراكات</button>
   <button class="mi" onclick="go(12)">12. 📊 محرك تحليل المقايسات والمناقصات</button>
+  <button class="mi" onclick="go(13)">🍳 13. تصميم المطابخ الشامل</button>
   <button class="mi" onclick="go(6)">ℹ️ 11. حول البرنامج وحقوق الملكية</button>
   <button class="mi" onclick="forceAppUpdate()" style="border-right-color:#f59e0b;color:#fcd34d;font-weight:bold;">🔄 12. تحديث البرنامج لأحدث إصدار</button>
 </div>
@@ -1959,10 +1973,10 @@ function navTo(pageNum, tabNum) {
 }
 
 function go(n) {
-  var t = "بيانات الورشة,دليل المملكة الشامل ـ PRO,المشاريع المحفوظة,الكتالوج الفني,لوحة المالك,حول البرنامج,حاسبة الزوايا,مخزن الفضلات,بورصة الأسعار اليومية,حاسبة الدورانات,استوديو العرض 3D".split(",");
+  var t = "بيانات الورشة,دليل المملكة الشامل ـ PRO,المشاريع المحفوظة,الكتالوج الفني,لوحة المالك,حول البرنامج,حاسبة الزوايا,مخزن الفضلات,بورصة الأسعار اليومية,حاسبة الدورانات,استوديو العرض 3D,محرك تحليل المناقصات,تصميم المطابخ الشامل".split(",");
   ge("pt").innerText = (n == 2 && ge("uName").value) ? ge("uName").value : t.at(n - 1);
   if (ge("kpiStrip")) ge("kpiStrip").style.display = (n == 2) ? "grid" : "none";
-  for (var i = 1; i <= 11; i++) {
+  for (var i = 1; i <= 13; i++) {  
     if (ge("p" + i)) ge("p" + i).style.display = (i == n) ? "block" : "none";
   }
   ge("mn").style.display = "none";
@@ -4028,8 +4042,7 @@ setInterval(()=>{
 .mLogItem b{color:#d4af37}
 .mVisitorsTopBtn{width:100%;background:linear-gradient(145deg,#1a1d29,#0c0e14);border:1px solid #d4af37;color:#f3e5ab;padding:10px 14px;border-radius:12px;font-size:13px;font-weight:bold;cursor:pointer;margin-bottom:10px;display:flex;align-items:center;justify-content:center;gap:8px;box-shadow:0 4px 12px rgba(212,175,55,.15)}
 </style>
-
-<!-- نافذة عرض سجل المسجلين -->
+ <!-- نافذة عرض سجل المسجلين -->
 <div id="mSetModal">
   <div class="mSetCard">
     <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;color:#d4af37;font-weight:bold;font-size:15px">
@@ -4105,7 +4118,7 @@ document.addEventListener('click', async (e) => {
   }
 }, true);
 
-// 2. جلب وعرض سجل المسجلين
+// 2. جلب و
 async function mOpenSettings(show) {
   document.getElementById('mSetModal').classList.toggle('open', !!show);
   if (!show) return;
@@ -4160,31 +4173,31 @@ function mCopyAllLogs() {
   alert('تم نسخ سجل جميع العملاء بنجاح!');
 }
 
-// 3. وضع الزر تلقائياً أعلى جدول الزوار داخل لوحة التحكم (بدون باسورد)
-setInterval(() => {
+// زر سجل المسجلين أعلى جدول الزوار في لوحة تحكم المالك فقط
+setInterval(function() {
   if (document.querySelector('.mVisitorsTopBtn')) return;
 
-  // البحث عن جدول الزوار أو عنوانه داخل لوحة التحكم
-  const visitorsTarget = [...document.querySelectorAll('table, h2, h3, h4, div, span')].find(el => 
-    el.offsetParent !== null && 
-    !el.closest('#mSetModal') &&
-    (el.tagName === 'TABLE' || (/الزوار|زوار التطبيق|سجل الزيارات|visitors/i.test(el.textContent) && el.children.length === 0))
-  );
+  // البحث عن أي جدول ظاهر بشرط ألا يكون داخل المطابخ (#p13) أو نافذة السجل (#mSetModal)
+  var tables = document.querySelectorAll('table');
+  var targetTable = null;
+  for (var i = 0; i < tables.length; i++) {
+    var tbl = tables[i];
+    if (tbl.offsetParent !== null && !tbl.closest('#p13') && !tbl.closest('#mSetModal')) {
+      targetTable = tbl;
+      break;
+    }
+  }
 
-  if (visitorsTarget) {
-    const targetNode = visitorsTarget.tagName === 'TABLE' ? visitorsTarget : (visitorsTarget.closest('div') || visitorsTarget);
-    const btn = document.createElement('button');
+  if (targetTable) {
+    var btn = document.createElement('button');
     btn.type = 'button';
     btn.className = 'mVisitorsTopBtn';
     btn.innerHTML = '👑 عرض سجل المسجلين (الاسم / الرقم / الكود)';
-    btn.onclick = () => mOpenSettings(1);
-    targetNode.insertAdjacentElement('beforebegin', btn);
+    btn.onclick = function() { mOpenSettings(1); };
+    targetTable.insertAdjacentElement('beforebegin', btn);
   }
-}, 400);
-</script>
-<!-- نهاية كود سجل المسجلين أعلى جدول الزوار -->
-<!-- كود دمج صفحة محرك تحليل المقايسات والمناقصات كخاصية أصلية -->
-<script>
+}, 500);
+
 setInterval(() => {
   const lockBox = document.getElementById('mkTenderLockScreen');
   const cardBox = document.getElementById('mamlakaTenderCardWrapper');
@@ -4238,6 +4251,936 @@ document.addEventListener('click', (e) => {
     }
   }
 }, true);
+</script>
+<style>
+  .k13-tabs { display:grid; grid-template-columns:repeat(auto-fit,minmax(120px,1fr)); gap:6px; margin-bottom:12px; }
+  .k13-tab { background:rgba(255,255,255,0.08); color:inherit; border:1px solid rgba(212,175,55,0.4); padding:9px; border-radius:8px; cursor:pointer; font-weight:bold; font-size:0.85rem; }
+  .k13-tab.active { background:#d4af37; color:#000; border-color:#d4af37; }
+  .k13-sec { display:none; background:rgba(0,0,0,0.2); border:1px solid rgba(212,175,55,0.3); border-radius:10px; padding:12px; }
+  .k13-sec.active { display:block; }
+  .k13-sysbar { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px; background:rgba(212,175,55,0.15); border:1px solid #d4af37; padding:10px; border-radius:8px; margin-bottom:12px; }
+  .k13-sysbar select { padding:7px 12px; border-radius:6px; background:#111; color:#d4af37; border:1px solid #d4af37; font-weight:bold; font-size:0.9rem; }
+  .k13-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(150px,1fr)); gap:8px; margin-bottom:12px; }
+  .k13-ucard { background:rgba(255,255,255,0.05); border:1px solid rgba(255,255,255,0.15); border-radius:8px; padding:10px; text-align:center; }
+  .k13-ucard h4 { margin:0 0 4px; font-size:0.88rem; color:#d4af37; }
+  .k13-ucard span { display:block; font-size:0.75rem; opacity:0.8; margin-bottom:6px; }
+  .k13-btn { background:#d4af37; color:#000; border:none; padding:7px 10px; border-radius:6px; font-weight:bold; cursor:pointer; width:100%; font-size:0.8rem; }
+  .k13-frow { display:grid; grid-template-columns:repeat(auto-fit,minmax(105px,1fr)); gap:6px; margin-bottom:12px; background:rgba(0,0,0,0.25); padding:10px; border-radius:8px; }
+  .k13-frow label { display:block; font-size:0.7rem; opacity:0.85; margin-bottom:2px; }
+  .k13-frow input, .k13-frow select { width:100%; padding:6px; background:rgba(255,255,255,0.1); border:1px solid rgba(255,255,255,0.2); color:inherit; border-radius:5px; }
+  .k13-tbl { width:100%; border-collapse:collapse; margin-top:8px; font-size:0.78rem; }
+  .k13-tbl th, .k13-tbl td { border:1px solid rgba(255,255,255,0.2); padding:6px; text-align:center; }
+  .k13-tbl th { background:rgba(212,175,55,0.2); color:#d4af37; }
+  .k13-cbox { background:rgba(0,0,0,0.4); border:1px dashed #d4af37; border-radius:8px; padding:12px; overflow-x:auto; min-height:220px; display:flex; flex-direction:column; justify-content:flex-end; gap:18px; }
+  .k13-erow { display:flex; align-items:flex-end; gap:4px; min-height:85px; border-bottom:3px solid #888; padding-bottom:2px; }
+  .k13-cab { display:flex; flex-direction:column; justify-content:center; align-items:center; font-size:0.65rem; border-radius:4px; padding:2px; text-align:center; overflow:hidden; }
+  .k13-cab.wood { background:rgba(212,175,55,0.18); border:2px solid #d4af37; }
+  .k13-cab.alum { background:rgba(148,163,184,0.22); border:2px solid #94a3b8; }
+  .k13-doors { display:flex; width:90%; height:58%; gap:2px; margin-top:2px; }
+  .k13-leaf { flex:1; border:1px solid rgba(255,255,255,0.6); background:rgba(255,255,255,0.12); }
+  .k13-scards { display:grid; grid-template-columns:repeat(auto-fit,minmax(125px,1fr)); gap:8px; margin-top:12px; }
+  .k13-scard { background:rgba(0,0,0,0.3); border:1px solid #d4af37; padding:10px; border-radius:8px; text-align:center; }
+  .k13-scard .val { font-size:1.05rem; font-weight:bold; color:#d4af37; margin-top:4px; }
+</style>
+<div id="p13" class="pg">
+  <h3 style="text-align:center; color:#d4af37; margin-top:0;">🍳 13. تصميم المطابخ الشامل والدريسنج روم</h3>
+  <div class="k13-sysbar">
+    <span style="font-weight:bold; color:#d4af37;">⚙️ نظام التصنيع:</span>
+    <select id="k13-sys" onchange="k13ChangeSys()">
+      <option value="wood">🪵 مطبخ خشب (كونتر + HPL)</option>
+      <option value="alum">🔩 مطبخ ألومنيوم (ألومنيوم + كلادينج)</option>
+      <option value="mix">✨ نظام مدمج (علب ألومنيوم + ضلف HPL)</option>
+    </select>
+    <button onclick="k13Reset()" style="background:#ef4444;color:#fff;border:none;padding:6px 10px;border-radius:6px;font-size:0.75rem;">🗑️ مسح</button>
+  </div>
+  <div class="k13-tabs">
+    <button class="k13-tab active" onclick="k13Tab('k13-t1',this)">1️⃣ الوحدات</button>
+    <button class="k13-tab" onclick="k13Tab('k13-t2',this)">2️⃣ الرسم (2D)</button>
+    <button class="k13-tab" onclick="k13Tab('k13-t3',this)">3️⃣ كات ليست</button>
+    <button class="k13-tab" onclick="k13Tab('k13-t4',this)">4️⃣ التسعير</button>
+    <button class="k13-tab" onclick="k13Tab('k13-t5',this)">5️⃣ تقسيم الألواح</button>
+  </div>
+  <div id="k13-t1" class="k13-sec active">
+    <div class="k13-grid">
+      <div class="k13-ucard"><h4>وحدة سفلية ضلفتين</h4><span>80×85×60 سم</span><button class="k13-btn" onclick="k13Add('وحدة سفلية','سفلي',80,85,60,2,0,1)">➕ إضافة</button></div>
+      <div class="k13-ucard"><h4>وحدة حوض</h4><span>90×85×60 سم</span><button class="k13-btn" onclick="k13Add('وحدة حوض','سفلي',90,85,60,2,0,0)">➕ إضافة</button></div>
+      <div class="k13-ucard"><h4>وحدة 3 أدراج</h4><span>60×85×60 سم</span><button class="k13-btn" onclick="k13Add('وحدة 3 أدراج','سفلي',60,85,60,0,3,0)">➕ إضافة</button></div>
+      <div class="k13-ucard"><h4>وحدة علوية ضلفتين</h4><span>80×70×35 سم</span><button class="k13-btn" onclick="k13Add('وحدة علوية','علوي',80,70,35,2,0,1)">➕ إضافة</button></div>
+      <div class="k13-ucard"><h4>وحدة مطبقية</h4><span>80×70×35 سم</span><button class="k13-btn" onclick="k13Add('وحدة مطبقية','علوي',80,70,35,2,0,0)">➕ إضافة</button></div>
+      <div class="k13-ucard"><h4>دولاب بانتري خزين</h4><span>60×220×60 سم</span><button class="k13-btn" onclick="k13Add('دولاب بانتري','بانتري',60,220,60,2,0,4)">➕ إضافة</button></div>
+      <div class="k13-ucard"><h4>وحدة دريسنج روم</h4><span>100×240×60 سم</span><button class="k13-btn" onclick="k13Add('وحدة دريسنج','دريسنج',100,240,60,2,2,2)">➕ إضافة</button></div>
+      <div class="k13-ucard"><h4>وحدة بوتاجاز وفرن</h4><span>60×85×60 سم</span><button class="k13-btn" onclick="k13Add('وحدة بوتاجاز','سفلي',60,85,60,0,1,0)">➕ إضافة</button></div>
+    </div>
+    <div class="k13-frow">
+      <div><label>الاسم</label><input id="k13-cn" value="وحدة مخصصة"></div>
+      <div><label>النوع</label><select id="k13-ct"><option value="سفلي">سفلي</option><option value="علوي">علوي</option><option value="بانتري">بانتري</option><option value="دريسنج">دريسنج</option></select></div>
+      <div><label>العرض</label><input type="number" id="k13-cw" value="80"></div>
+      <div><label>الارتفاع</label><input type="number" id="k13-ch" value="85"></div>
+      <div><label>العمق</label><input type="number" id="k13-cd" value="60"></div>
+      <div><label>الضلف</label><input type="number" id="k13-cdo" value="2"></div>
+      <div><label>الأدراج</label><input type="number" id="k13-cdr" value="0"></div>
+      <div><label>الرفوف</label><input type="number" id="k13-csh" value="1"></div>
+      <div style="display:flex;align-items:flex-end;"><button class="k13-btn" style="background:#10b981;color:#fff;" onclick="k13Custom()">➕ إضافة</button></div>
+    </div>
+    <div style="font-weight:bold;color:#d4af37;">📋 وحدات المشروع (<span id="k13-cnt">0</span>)</div>
+    <table class="k13-tbl"><thead><tr><th>#</th><th>الوحدة</th><th>النوع</th><th>المقاس</th><th>التفاصيل</th><th>حذف</th></tr></thead><tbody id="k13-utb"></tbody></table>
+  </div>
+  <div id="k13-t2" class="k13-sec">
+    <div style="margin-bottom:8px;color:#d4af37;font-weight:bold;font-size:0.85rem;">السفلي: <span id="k13-lw">0</span> سم | العلوي: <span id="k13-uw">0</span> سم | المساحة: <span id="k13-sqm">0</span> م² | النظام: <span id="k13-syslbl">خشب</span></div>
+    <div class="k13-cbox"><div><small>⬆️ العلوي:</small><div class="k13-erow" id="k13-uel"></div></div><div><small>⬇️ السفلي والطويل:</small><div class="k13-erow" id="k13-lel"></div></div></div>
+  </div>
+  <div id="k13-t3" class="k13-sec">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+      <span style="font-weight:bold;color:#d4af37;">✂️ جدول التقطيع (<span id="k13-cutsys">خشب</span>)</span>
+      <div style="display:flex;gap:6px;align-items:center;"><small>سُمك(مم):</small><input type="number" id="k13-thk" value="18" style="width:55px;padding:4px;" onchange="k13Calc()"><button class="k13-btn" style="width:auto;" onclick="window.print()">🖨️ طباعة</button></div>
+    </div>
+    <table class="k13-tbl"><thead><tr><th>الوحدة</th><th>القطعة</th><th>الخامة</th><th>الطول</th><th>العرض</th><th>العدد</th><th>التفاصيل</th></tr></thead><tbody id="k13-ctb"></tbody></table>
+  </div>
+  <div id="k13-t4" class="k13-sec">
+    <div class="k13-frow">
+      <div><label id="k13-lbl-pb">لوح العلب</label><input type="number" id="k13-pb" value="1450" onchange="k13Calc()"></div>
+      <div><label id="k13-lbl-pd">لوح الضلف</label><input type="number" id="k13-pd" value="2300" onchange="k13Calc()"></div>
+      <div><label>لوح الفايبر</label><input type="number" id="k13-pbk" value="450" onchange="k13Calc()"></div>
+      <div><label id="k13-lbl-pe">شريط / تجميع</label><input type="number" id="k13-pe" value="12" onchange="k13Calc()"></div>
+      <div><label>المفصلة السوفت</label><input type="number" id="k13-ph" value="45" onchange="k13Calc()"></div>
+      <div><label>مجرى الدرج</label><input type="number" id="k13-ps" value="160" onchange="k13Calc()"></div>
+      <div><label>مقبض ورجول</label><input type="number" id="k13-pa" value="35" onchange="k13Calc()"></div>
+      <div><label>متر الرخام</label><input type="number" id="k13-pm" value="1800" onchange="k13Calc()"></div>
+    </div>
+    <table class="k13-tbl"><thead><tr><th>البند</th><th>الكمية</th><th>الوحدة</th><th>سعر الوحدة</th><th>الإجمالي</th></tr></thead><tbody id="k13-btb"></tbody></table>
+    <div class="k13-scards">
+      <div class="k13-scard"><small>الخامات</small><div class="val" id="k13-mcost">0 ج.م</div></div>
+      <div class="k13-scard"><small>المصنعية (35%)</small><div class="val" id="k13-lcost">0 ج.م</div></div>
+      <div class="k13-scard" style="background:rgba(212,175,55,0.2);"><small>الإجمالي النهائي</small><div class="val" id="k13-tcost">0 ج.م</div></div>
+    </div>
+    <button class="k13-btn" style="background:#25D366;color:#fff;margin-top:12px;padding:10px;" onclick="k13WhatsApp()">📲 إرسال المقايسة واتساب</button>
+  </div>
+  <!-- التبويب 5: تقسيم الألواح وحساب العدد والرسم الهندسي -->
+<div id="k13-t5" class="k13-sec">
+  <div style="font-weight:bold;color:#d4af37;margin-bottom:8px;">📐 إعدادات مقاس اللوح الأساسي (سم):</div>
+  <div class="k13-frow">
+    <div><label>طول اللوح (سم)</label><input type="number" id="k13-sw" value="244"></div>
+    <div><label>عرض اللوح (سم)</label><input type="number" id="k13-sh" value="122"></div>
+    <div><label>سمك المنشار (سم)</label><input type="number" id="k13-kerf" value="0.4" step="0.1"></div>
+    <div style="display:flex;align-items:flex-end;">
+      <button class="k13-btn" style="background:#3b82f6;color:#fff;" onclick="k13ImportCutList()">📥 جلب من الكات ليست</button>
+    </div>
+  </div>
+
+  <div style="font-weight:bold;color:#d4af37;margin-bottom:6px;">➕ إضافة مقاس قطعة للتقسيم يدوياً:</div>
+  <div class="k13-frow">
+    <div><label>اسم القطعة</label><input id="k13-pn" value="ضلفة / جنب"></div>
+    <div><label>الطول (سم)</label><input type="number" id="k13-pl" value="80"></div>
+    <div><label>العرض (سم)</label><input type="number" id="k13-pw" value="60"></div>
+    <div><label>العدد</label><input type="number" id="k13-pq" value="4"></div>
+    <div style="display:flex;align-items:flex-end;">
+      <button class="k13-btn" style="background:#10b981;color:#fff;" onclick="k13AddPiece()">➕ إضافة قطعة</button>
+    </div>
+  </div>
+
+  <!-- جدول القطع المطلوب تقسيمها -->
+  <table class="k13-tbl">
+    <thead><tr><th>القطعة</th><th>الطول</th><th>العرض</th><th>العدد</th><th>حذف</th></tr></thead>
+    <tbody id="k13-ptb"></tbody>
+  </table>
+
+  <div style="display:flex;gap:8px;margin-top:10px;">
+    <button class="k13-btn" onclick="k13RunNesting()">⚡ احسب و ارسم تقسيم الألواح</button>
+    <button class="k13-btn" style="background:#ef4444;color:#fff;width:auto;" onclick="k13ClearPieces()">🗑️ مسح</button>
+  </div>
+
+  <!-- ملخص عدد الألواح المطلوبة -->
+  <div class="k13-scards" id="k13-nest-summary" style="display:none;">
+    <div class="k13-scard"><small>عدد الألواح المطلوبة</small><div class="val" id="k13-sheets-cnt">0 لوح</div></div>
+    <div class="k13-scard"><small>نسبة الاستغلال</small><div class="val" id="k13-sheets-eff">0%</div></div>
+    <div class="k13-scard"><small>نسبة الهالك</small><div class="val" id="k13-sheets-wst">0%</div></div>
+  </div>
+
+  <!-- منطقة رسم الألواح والمربعات -->
+  <div id="k13-sheets-visual" style="margin-top:14px;display:flex;flex-direction:column;gap:14px;"></div>
+</div>
+
+<!-- شريط الطباعة وحفظ PDF الشامل على الهاتف -->
+<div style="margin-top:14px;padding:10px;background:rgba(212,175,55,0.12);border:1px solid #d4af37;border-radius:10px;">
+  <div style="font-weight:bold;color:#d4af37;margin-bottom:8px;text-align:center;">📄 حفظ وتصدير التقرير كملف PDF على الهاتف:</div>
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:6px;">
+    <button class="k13-btn" onclick="k13ExportPDF('all')">📑 حفظ التقرير الكامل PDF</button>
+    <button class="k13-btn" style="background:#1e293b;color:#f8fafc;border:1px solid #d4af37;" onclick="k13ExportPDF('k13-t2')">🖼️ حفظ الرسم 2D فقط</button>
+    <button class="k13-btn" style="background:#1e293b;color:#f8fafc;border:1px solid #d4af37;" onclick="k13ExportPDF('k13-t3')">✂️ حفظ جدول التقطيع</button>
+    <button class="k13-btn" style="background:#1e293b;color:#f8fafc;border:1px solid #d4af37;" onclick="k13ExportPDF('k13-t5')">📐 حفظ مخطط الألواح</button>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:8px;">
+  <button class="k13-btn" style="background:#0284c7;color:#fff;" onclick="k13OpenFolders()">📂 مجلدات البنود المحفوظة</button>
+  <button class="k13-btn" style="background:#7c3aed;color:#fff;" onclick="k13BackupModal()">💾 نسخ احتياطي واستعادة</button>
+</div>
+  </div>
+</div>
+</div>
+<script>
+let k13Units = JSON.parse(localStorage.getItem('mamlaka_k13_units') || '[]');
+
+function k13Tab(id, btn) {
+  document.querySelectorAll('#p13 .k13-sec').forEach(el => el.classList.remove('active'));
+  document.querySelectorAll('#p13 .k13-tab').forEach(el => el.classList.remove('active'));
+  const el = document.getElementById(id);
+  if (el) el.classList.add('active');
+  if (btn) btn.classList.add('active');
+  k13Calc();
+}
+
+function k13ChangeSys() {
+  const sys = document.getElementById('k13-sys')?.value || 'wood';
+  localStorage.setItem('mamlaka_k13_sys', sys);
+  const pb = document.getElementById('k13-pb');
+  const pd = document.getElementById('k13-pd');
+  const thk = document.getElementById('k13-thk');
+  const lblPb = document.getElementById('k13-lbl-pb');
+  const lblPd = document.getElementById('k13-lbl-pd');
+  const lblPe = document.getElementById('k13-lbl-pe');
+  if (sys === 'alum') {
+    if (lblPb) lblPb.innerText = 'كيلو الألومنيوم';
+    if (lblPd) lblPd.innerText = 'لوح كلادينج';
+    if (lblPe) lblPe.innerText = 'زوايا وتجميع';
+    if (pb) pb.value = 260;
+    if (pd) pd.value = 1150;
+    if (thk) thk.value = 25;
+  } else if (sys === 'mix') {
+    if (lblPb) lblPb.innerText = 'كيلو الألومنيوم';
+    if (lblPd) lblPd.innerText = 'لوح ضلف HPL';
+    if (lblPe) lblPe.innerText = 'شريط وتجميع';
+    if (pb) pb.value = 260;
+    if (pd) pd.value = 2300;
+    if (thk) thk.value = 25;
+  } else {
+    if (lblPb) lblPb.innerText = 'لوح الكونتر';
+    if (lblPd) lblPd.innerText = 'لوح ضلف HPL';
+    if (lblPe) lblPe.innerText = 'متر شريط PVC';
+    if (pb) pb.value = 1450;
+    if (pd) pd.value = 2300;
+    if (thk) thk.value = 18;
+  }
+  k13Calc();
+}
+
+function k13Add(name, type, w, h, d, doors, drawers, shelves) {
+  k13Units.push({
+    name: name, type: type, w: +w, h: +h, d: +d,
+    doors: +doors, drawers: +drawers, shelves: +shelves
+  });
+  localStorage.setItem('mamlaka_k13_units', JSON.stringify(k13Units));
+  k13Calc();
+}
+
+function k13Custom() {
+  k13Add(
+    document.getElementById('k13-cn').value || 'وحدة مخصصة',
+    document.getElementById('k13-ct').value,
+    document.getElementById('k13-cw').value,
+    document.getElementById('k13-ch').value,
+    document.getElementById('k13-cd').value,
+    document.getElementById('k13-cdo').value,
+    document.getElementById('k13-cdr').value,
+    document.getElementById('k13-csh').value
+  );
+}
+
+function k13Del(idx) {
+  k13Units.splice(idx, 1);
+  localStorage.setItem('mamlaka_k13_units', JSON.stringify(k13Units));
+  k13Calc();
+}
+
+function k13Reset() {
+  if (confirm('مسح جميع الوحدات؟')) {
+    k13Units = [];
+    localStorage.setItem('mamlaka_k13_units', '[]');
+    k13Calc();
+  }
+}
+</script>
+<script>
+function k13Calc() {
+  const utb = document.getElementById('k13-utb');
+  const ctb = document.getElementById('k13-ctb');
+  const uel = document.getElementById('k13-uel');
+  const lel = document.getElementById('k13-lel');
+  if (!utb || !ctb) return;
+
+  const sys = document.getElementById('k13-sys')?.value || 'wood';
+  const sysName = sys === 'alum' ? 'ألومنيوم + كلادينج' : (sys === 'mix' ? 'مدمج' : 'خشب + HPL');
+  if (document.getElementById('k13-syslbl')) document.getElementById('k13-syslbl').innerText = sysName;
+  if (document.getElementById('k13-cutsys')) document.getElementById('k13-cutsys').innerText = sysName;
+
+  utb.innerHTML = ''; ctb.innerHTML = '';
+  if (uel) uel.innerHTML = '';
+  if (lel) lel.innerHTML = '';
+  if (document.getElementById('k13-cnt')) document.getElementById('k13-cnt').innerText = k13Units.length;
+
+  const thk = (+(document.getElementById('k13-thk')?.value || 18)) / 10;
+  let lw = 0, uw = 0, sqm = 0, bArea = 0, dArea = 0, bkArea = 0, edgeM = 0, tDo = 0, tDr = 0, marb = 0;
+  const boxMat = sys === 'wood' ? 'كونتر 18مم' : 'قطاع ألومنيوم';
+  const doorMat = sys === 'alum' ? 'كلادينج' : 'HPL';
+  const backMat = sys === 'wood' ? 'فايبر ظهر' : 'فايبر / كلادينج';
+
+  k13Units.forEach((u, i) => {
+    const tr = document.createElement('tr');
+    tr.innerHTML = '<td>' + (i + 1) + '</td><td>' + u.name + '</td><td>' + u.type + '</td>' +
+      '<td>' + u.w + '×' + u.h + '×' + u.d + '</td>' +
+      '<td>' + u.doors + ' ضلفة | ' + u.drawers + ' درج</td>' +
+      '<td><button onclick="k13Del(' + i + ')" style="background:#ef4444;color:#fff;border:none;border-radius:4px;padding:3px 7px;">✖</button></td>';
+    utb.appendChild(tr);
+
+    const cab = document.createElement('div');
+    cab.className = 'k13-cab ' + (sys === 'wood' ? 'wood' : 'alum');
+    cab.style.width = Math.max(45, u.w * 0.7) + 'px';
+    cab.style.height = Math.max(55, u.h * 0.65) + 'px';
+    cab.innerHTML = '<b>' + u.name + '</b><small>' + u.w + '×' + u.h + '</small>';
+    if (u.type === 'علوي') { uw += u.w; if (uel) uel.appendChild(cab); }
+    else { lw += u.w; if (lel) lel.appendChild(cab); if (u.type === 'سفلي') marb += (u.w / 100); }
+
+    sqm += ((u.w * u.h) / 10000); tDo += u.doors; tDr += u.drawers;
+    const inW = +(u.w - (2 * thk)).toFixed(1), inD = +(u.d - 2).toFixed(1);
+    const parts = [
+      { p: 'جانب علبة', m: boxMat, l: u.h, w: u.d, q: 2, e: 'طويل' },
+      { p: 'قاعدة وسقف', m: boxMat, l: inW, w: u.d, q: 2, e: 'طويل' },
+      { p: 'ظهر', m: backMat, l: +(u.h - 1).toFixed(1), w: +(u.w - 1).toFixed(1), q: 1, e: '-' }
+    ];
+    if (u.shelves > 0) parts.push({ p: 'رف', m: boxMat, l: inW, w: inD, q: u.shelves, e: 'طويل' });
+    if (u.doors > 0) parts.push({ p: 'ضلفة', m: doorMat, l: +(u.h - 0.4).toFixed(1), w: +((u.w / u.doors) - 0.3).toFixed(1), q: u.doors, e: '4 جهات' });
+    if (u.drawers > 0) parts.push({ p: 'وش درج', m: doorMat, l: +((u.h / u.drawers) - 0.4).toFixed(1), w: +(u.w - 0.4).toFixed(1), q: u.drawers, e: '4 جهات' });
+
+    parts.forEach(pt => {
+      const ctr = document.createElement('tr');
+      ctr.innerHTML = '<td>' + u.name + '</td><td>' + pt.p + '</td><td>' + pt.m + '</td><td>' + pt.l + '</td><td>' + pt.w + '</td><td>' + pt.q + '</td><td>' + pt.e + '</td>';
+      ctb.appendChild(ctr);
+      const areaM2 = (pt.l * pt.w * pt.q) / 10000;
+      if (pt.m === boxMat) { bArea += areaM2; edgeM += ((pt.l * pt.q) / 100); }
+      else if (pt.m === doorMat) { dArea += areaM2; edgeM += (((pt.l + pt.w) * 2 * pt.q) / 100); }
+      else { bkArea += areaM2; }
+    });
+  });
+
+  if (document.getElementById('k13-lw')) document.getElementById('k13-lw').innerText = lw;
+  if (document.getElementById('k13-uw')) document.getElementById('k13-uw').innerText = uw;
+  if (document.getElementById('k13-sqm')) document.getElementById('k13-sqm').innerText = sqm.toFixed(2);
+
+  const fBrd = +(document.getElementById('k13-pb')?.value || 1450);
+  const dBrd = +(document.getElementById('k13-pd')?.value || 2300);
+  const bBrd = +(document.getElementById('k13-pbk')?.value || 450);
+  const waste = 1.08, sheetArea = 2.97, isAlum = (sys === 'alum' || sys === 'mix');
+  const rows = [
+    { n: isAlum ? 'ألومنيوم العلب' : 'ألواح الكونتر', q: isAlum ? Math.ceil(bArea * 4.5) : Math.ceil((bArea * waste) / sheetArea), u: isAlum ? 'كجم' : 'لوح', p: fBrd },
+    { n: sys === 'alum' ? 'كلادينج الضلف' : 'ألواح HPL', q: Math.ceil((dArea * waste) / sheetArea), u: 'لوح', p: dBrd },
+    { n: 'ألواح الفايبر', q: Math.ceil((bkArea * waste) / sheetArea), u: 'لوح', p: bBrd },
+    { n: isAlum ? 'تجميع وزوايا' : 'شريط PVC', q: Math.ceil(edgeM * waste), u: 'متر', p: +(document.getElementById('k13-pe')?.value || 12) },
+    { n: 'مفصلات سوفت', q: tDo * 2, u: 'قطعة', p: +(document.getElementById('k13-ph')?.value || 45) },
+    { n: 'مجاري أدراج', q: tDr, u: 'طقم', p: +(document.getElementById('k13-ps')?.value || 160) },
+    { n: 'مقابض ورجول', q: tDo + tDr + k13Units.length, u: 'طقم', p: +(document.getElementById('k13-pa')?.value || 35) },
+    { n: 'رخام / كوارتز', q: +marb.toFixed(2), u: 'متر', p: +(document.getElementById('k13-pm')?.value || 1800) }
+  ];
+
+  const btb = document.getElementById('k13-btb');
+  if (btb) {
+    btb.innerHTML = ''; let cost = 0;
+    rows.forEach(r => {
+      const sub = r.q * r.p; cost += sub;
+      const btr = document.createElement('tr');
+      btr.innerHTML = '<td>' + r.n + '</td><td>' + r.q + '</td><td>' + r.u + '</td><td>' + r.p + '</td><td>' + Math.round(sub) + ' ج.م</td>';
+      btb.appendChild(btr);
+    });
+    const labor = cost * 0.35;
+    if (document.getElementById('k13-mcost')) document.getElementById('k13-mcost').innerText = Math.round(cost) + ' ج.م';
+    if (document.getElementById('k13-lcost')) document.getElementById('k13-lcost').innerText = Math.round(labor) + ' ج.م';
+    if (document.getElementById('k13-tcost')) document.getElementById('k13-tcost').innerText = Math.round(cost + labor) + ' ج.م';
+  }
+}
+
+function k13WhatsApp() {
+  const sys = document.getElementById('k13-sys')?.selectedOptions[0]?.text || '';
+  const total = document.getElementById('k13-tcost')?.innerText || '0 ج.م';
+  const sqm = document.getElementById('k13-sqm')?.innerText || '0';
+  const text = '*مقايسة مطبخ - دليل المملكة الشامل*\nالنظام: ' + sys + '\nالمساحة: ' + sqm + ' م²\nالوحدات: ' + k13Units.length + '\nالإجمالي: *' + total + '*';
+  window.open('https://wa.me' + encodeURIComponent(text), '_blank');
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+  const savedSys = localStorage.getItem('mamlaka_k13_sys');
+  if (savedSys && document.getElementById('k13-sys')) {
+    document.getElementById('k13-sys').value = savedSys;
+    k13ChangeSys();
+  } else {
+    k13Calc();
+  }
+});
+</script>
+<script>
+let k13Pieces = [];
+
+function k13AddPiece() {
+  const n = document.getElementById('k13-pn')?.value || 'قطعة';
+  const l = +(document.getElementById('k13-pl')?.value || 0);
+  const w = +(document.getElementById('k13-pw')?.value || 0);
+  const q = +(document.getElementById('k13-pq')?.value || 1);
+  if (l <= 0 || w <= 0 || q <= 0) return;
+  k13Pieces.push({ n: n, l: l, w: w, q: q });
+  k13RenderPieces();
+}
+
+function k13ImportCutList() {
+  if (typeof k13Units === 'undefined' || k13Units.length === 0) {
+    alert('يرجى إضافة وحدات أولاً في التبويب الأول');
+    return;
+  }
+  k13Pieces = [];
+  const thk = (+(document.getElementById('k13-thk')?.value || 18)) / 10;
+  k13Units.forEach(function(u) {
+    const inW = +(u.w - (2 * thk)).toFixed(1);
+    const inD = +(u.d - 2).toFixed(1);
+    k13Pieces.push({ n: u.name + ' (جانب)', l: u.h, w: u.d, q: 2 });
+    k13Pieces.push({ n: u.name + ' (قاعدة/سقف)', l: inW, w: u.d, q: 2 });
+    if (u.shelves > 0) {
+      k13Pieces.push({ n: u.name + ' (رف)', l: inW, w: inD, q: u.shelves });
+    }
+    if (u.doors > 0) {
+      const dw = +((u.w / u.doors) - 0.3).toFixed(1);
+      const dh = +(u.h - 0.4).toFixed(1);
+      k13Pieces.push({ n: u.name + ' (ضلفة)', l: dh, w: dw, q: u.doors });
+    }
+  });
+  k13RenderPieces();
+  k13RunNesting();
+}
+
+function k13ClearPieces() {
+  k13Pieces = [];
+  k13RenderPieces();
+  const vis = document.getElementById('k13-sheets-visual');
+  if (vis) vis.innerHTML = '';
+  const sum = document.getElementById('k13-nest-summary');
+  if (sum) sum.style.display = 'none';
+}
+
+function k13RenderPieces() {
+  const tb = document.getElementById('k13-ptb');
+  if (!tb) return;
+  tb.innerHTML = '';
+  k13Pieces.forEach(function(p, idx) {
+    const tr = document.createElement('tr');
+    tr.innerHTML = '<td>' + p.n + '</td><td>' + p.l + '</td><td>' + p.w + '</td><td>' + p.q + '</td>' +
+      '<td><button onclick="k13Pieces.splice(' + idx + ',1);k13RenderPieces()" style="background:#ef4444;color:#fff;border:none;border-radius:4px;padding:3px 7px;">✖</button></td>';
+    tb.appendChild(tr);
+  });
+}
+
+function k13RunNesting() {
+  const sw = +(document.getElementById('k13-sw')?.value || 244);
+  const sh = +(document.getElementById('k13-sh')?.value || 122);
+  const kerf = +(document.getElementById('k13-kerf')?.value || 0.4);
+  if (k13Pieces.length === 0) {
+    alert('أضف مقاس قطعة واحدة على الأقل أولاً');
+    return;
+  }
+
+  let items = [];
+  k13Pieces.forEach(function(p) {
+    for (let i = 0; i < p.q; i++) {
+      items.push({ n: p.n, l: p.l, w: p.w });
+    }
+  });
+  items.sort(function(a, b) { return (b.l * b.w) - (a.l * a.w); });
+
+  let sheets = [];
+  items.forEach(function(item) {
+    let placed = false;
+    for (let s = 0; s < sheets.length; s++) {
+      let sheet = sheets[s];
+      for (let r = 0; r < sheet.rows.length; r++) {
+        let row = sheet.rows[r];
+        if (item.l <= row.remW && item.w <= row.h) {
+          row.rects.push({ x: sw - row.remW, y: row.y, w: item.l, h: item.w, n: item.n, orig: item.l + '×' + item.w });
+          row.remW -= (item.l + kerf);
+          placed = true; break;
+        } else if (item.w <= row.remW && item.l <= row.h) {
+          row.rects.push({ x: sw - row.remW, y: row.y, w: item.w, h: item.l, n: item.n, orig: item.l + '×' + item.w });
+          row.remW -= (item.w + kerf);
+          placed = true; break;
+        }
+      }
+      if (!placed) {
+        let useW = item.l, useH = item.w;
+        if (useW > sw || useH > sh) { useW = item.w; useH = item.l; }
+        if (useW <= sw && useH <= sheet.remH) {
+          let newY = sh - sheet.remH;
+          sheet.rows.push({
+            y: newY, h: useH, remW: sw - (useW + kerf),
+            rects: [{ x: 0, y: newY, w: useW, h: useH, n: item.n, orig: item.l + '×' + item.w }]
+          });
+          sheet.remH -= (useH + kerf);
+          placed = true;
+        }
+      }
+      if (placed) break;
+    }
+    if (!placed) {
+      let useW = item.l, useH = item.w;
+      if (useW > sw || useH > sh) { useW = item.w; useH = item.l; }
+      if (useW <= sw && useH <= sh) {
+        sheets.push({
+          remH: sh - (useH + kerf),
+          rows: [{
+            y: 0, h: useH, remW: sw - (useW + kerf),
+            rects: [{ x: 0, y: 0, w: useW, h: useH, n: item.n, orig: item.l + '×' + item.w }]
+          }]
+        });
+      }
+    }
+  });
+
+  const vis = document.getElementById('k13-sheets-visual');
+  const sum = document.getElementById('k13-nest-summary');
+  if (!vis) return;
+  vis.innerHTML = '';
+
+  let usedArea = 0;
+  items.forEach(function(it) { usedArea += (it.l * it.w); });
+  const totalSheetArea = sheets.length * sw * sh;
+  const eff = totalSheetArea > 0 ? Math.min(100, Math.round((usedArea / totalSheetArea) * 100)) : 0;
+
+  if (sum) sum.style.display = 'grid';
+  if (document.getElementById('k13-sheets-cnt')) document.getElementById('k13-sheets-cnt').innerText = sheets.length + ' لوح';
+  if (document.getElementById('k13-sheets-eff')) document.getElementById('k13-sheets-eff').innerText = eff + '%';
+  if (document.getElementById('k13-sheets-wst')) document.getElementById('k13-sheets-wst').innerText = (100 - eff) + '%';
+
+  sheets.forEach(function(shObj, idx) {
+    const wrap = document.createElement('div');
+    wrap.style.border = '1px solid #d4af37';
+    wrap.style.borderRadius = '10px';
+    wrap.style.padding = '10px';
+    wrap.style.background = 'rgba(0,0,0,0.4)';
+    wrap.innerHTML = '<div style="color:#d4af37;font-weight:bold;margin-bottom:6px;font-size:0.85rem;">📋 لوح رقم (' + (idx + 1) + ') - المقاس: ' + sw + ' × ' + sh + ' سم</div>';
+
+    const board = document.createElement('div');
+    board.style.position = 'relative';
+    board.style.width = '100%';
+    board.style.paddingTop = ((sh / sw) * 100) + '%';
+    board.style.background = '#1e293b';
+    board.style.border = '2px solid #94a3b8';
+    board.style.overflow = 'hidden';
+
+    shObj.rows.forEach(function(r) {
+      r.rects.forEach(function(rc) {
+        const box = document.createElement('div');
+        box.style.position = 'absolute';
+        box.style.left = ((rc.x / sw) * 100) + '%';
+        box.style.top = ((rc.y / sh) * 100) + '%';
+        box.style.width = ((rc.w / sw) * 100) + '%';
+        box.style.height = ((rc.h / sh) * 100) + '%';
+        box.style.background = 'rgba(212,175,55,0.32)';
+        box.style.border = '1px solid #d4af37';
+        box.style.boxSizing = 'border-box';
+        box.style.display = 'flex';
+        box.style.flexDirection = 'column';
+        box.style.alignItems = 'center';
+        box.style.justifyContent = 'center';
+        box.style.fontSize = '9px';
+        box.style.color = '#fff';
+        box.style.textAlign = 'center';
+        box.style.overflow = 'hidden';
+        box.innerHTML = '<b>' + rc.orig + '</b><span style="font-size:8px;">' + rc.n + '</span>';
+        board.appendChild(box);
+      });
+    });
+
+    wrap.appendChild(board);
+    vis.appendChild(wrap);
+  });
+}
+
+function k13ExportPDF(sectionId) {
+  const p13 = document.getElementById('p13');
+  if (!p13) return;
+
+  const secs = p13.querySelectorAll('.k13-sec');
+  const prevStates = [];
+  secs.forEach(function(s) {
+    prevStates.push(s.style.display);
+    s.style.display = (sectionId === 'all' || s.id === sectionId) ? 'block' : 'none';
+  });
+
+  // إذا كان المتصفح داخل محرر الأكواد (معاينة)، نفتح التقرير في نافذة خارجية أو نستخدم الطباعة المباشرة
+  if (typeof window.print === 'function') {
+    let pStyle = document.getElementById('k13-pdf-print-style');
+    if (!pStyle) {
+      pStyle = document.createElement('style');
+      pStyle.id = 'k13-pdf-print-style';
+      pStyle.innerHTML = '@media print { body * { visibility: hidden; } #p13, #p13 * { visibility: visible; -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; } #p13 { position: absolute; left: 0; top: 0; width: 100%; background: #fff !important; color: #000 !important; } .k13-btn, .k13-tabs { display: none !important; } }';
+      document.head.appendChild(pStyle);
+    }
+    setTimeout(function() {
+      window.print();
+      secs.forEach(function(s, i) { s.style.display = prevStates[i]; });
+    }, 200);
+  } else {
+    alert('يرجى فتح الملف في متصفح Chrome لحفظ التقرير كملف PDF');
+  }
+}
+</script>
+<script>
+window. k13Pieces = [];
+
+function k13AddPiece() {
+  var n = document.getElementById('k13-pn').value || 'قطعة';
+  var l = +document.getElementById('k13-pl').value;
+  var w = +document.getElementById('k13-pw').value;
+  var q = +document.getElementById('k13-pq').value;
+  if (l > 0 && w > 0 && q > 0) {
+    k13Pieces.push({ n: n, l: l, w: w, q: q });
+    k13RenderPieces();
+  }
+}
+
+function k13ImportCutList() {
+  if (typeof k13Units === 'undefined' || !k13Units.length) {
+    alert('أضف وحدات أولاً في التبويب الأول');
+    return;
+  }
+  k13Pieces = [];
+  var thk = (+document.getElementById('k13-thk').value || 18) / 10;
+  for (var i = 0; i < k13Units.length; i++) {
+    var u = k13Units[i];
+    var inW = +(u.w - 2 * thk).toFixed(1);
+    var inD = +(u.d - 2).toFixed(1);
+    k13Pieces.push({ n: u.name + ' جانب', l: u.h, w: u.d, q: 2 });
+    k13Pieces.push({ n: u.name + ' قاعدة', l: inW, w: u.d, q: 2 });
+    if (u.shelves > 0) k13Pieces.push({ n: u.name + ' رف', l: inW, w: inD, q: u.shelves });
+    if (u.doors > 0) {
+      var dw = +((u.w / u.doors) - 0.3).toFixed(1);
+      var dh = +(u.h - 0.4).toFixed(1);
+      k13Pieces.push({ n: u.name + ' ضلفة', l: dh, w: dw, q: u.doors });
+    }
+  }
+  k13RenderPieces();
+  k13RunNesting();
+}
+
+function k13ClearPieces() {
+  k13Pieces = [];
+  k13RenderPieces();
+  document.getElementById('k13-sheets-visual').innerHTML = '';
+  document.getElementById('k13-nest-summary').style.display = 'none';
+}
+
+function k13RenderPieces() {
+  var tb = document.getElementById('k13-ptb');
+  if (!tb) return;
+  tb.innerHTML = '';
+  for (var i = 0; i < k13Pieces.length; i++) {
+    var p = k13Pieces[i];
+    var tr = document.createElement('tr');
+    tr.innerHTML = '<td>' + p.n + '</td><td>' + p.l + '</td><td>' + p.w + '</td><td>' + p.q + '</td>' +
+      '<td><button onclick="k13DelP(' + i + ')" style="background:#ef4444;color:#fff;border:0;border-radius:4px;padding:3px 7px;">✖</button></td>';
+    tb.appendChild(tr);
+  }
+}
+
+function k13DelP(idx) {
+  k13Pieces.splice(idx, 1);
+  k13RenderPieces();
+}
+function k13RunNesting() {
+  var sw = +document.getElementById('k13-sw').value || 244;
+  var sh = +document.getElementById('k13-sh').value || 122;
+  var kerf = +document.getElementById('k13-kerf').value || 0.4;
+  if (!k13Pieces.length) { alert('أضف قطعة واحدة على الأقل أولاً'); return; }
+
+  var items = [];
+  for (var i = 0; i < k13Pieces.length; i++) {
+    var p = k13Pieces[i];
+    for (var j = 0; j < p.q; j++) items.push({ n: p.n, l: p.l, w: p.w });
+  }
+  items.sort(function(a, b) { return (b.l * b.w) - (a.l * a.w); });
+
+  var sheets = [];
+  for (var k = 0; k < items.length; k++) {
+    var it = items[k], placed = false;
+    for (var s = 0; s < sheets.length; s++) {
+      var sheet = sheets[s];
+      for (var r = 0; r < sheet.rows.length; r++) {
+        var row = sheet.rows[r];
+        if (it.l <= row.remW && it.w <= row.h) {
+          row.rects.push({ x: sw - row.remW, y: row.y, w: it.l, h: it.w, n: it.n, t: it.l + '×' + it.w });
+          row.remW -= (it.l + kerf); placed = true; break;
+        } else if (it.w <= row.remW && it.l <= row.h) {
+          row.rects.push({ x: sw - row.remW, y: row.y, w: it.w, h: it.l, n: it.n, t: it.l + '×' + it.w });
+          row.remW -= (it.w + kerf); placed = true; break;
+        }
+      }
+      if (!placed) {
+        var uw = it.l, uh = it.w;
+        if (uw > sw || uh > sh) { uw = it.w; uh = it.l; }
+        if (uw <= sw && uh <= sheet.remH) {
+          var ny = sh - sheet.remH;
+          sheet.rows.push({ y: ny, h: uh, remW: sw - (uw + kerf), rects: [{ x: 0, y: ny, w: uw, h: uh, n: it.n, t: it.l + '×' + it.w }] });
+          sheet.remH -= (uh + kerf); placed = true;
+        }
+      }
+      if (placed) break;
+    }
+    if (!placed) {
+      var uw2 = it.l, uh2 = it.w;
+      if (uw2 > sw || uh2 > sh) { uw2 = it.w; uh2 = it.l; }
+      if (uw2 <= sw && uh2 <= sh) {
+        sheets.push({ remH: sh - (uh2 + kerf), rows: [{ y: 0, h: uh2, remW: sw - (uw2 + kerf), rects: [{ x: 0, y: 0, w: uw2, h: uh2, n: it.n, t: it.l + '×' + it.w }] }] });
+      }
+    }
+  }
+
+  var vis = document.getElementById('k13-sheets-visual');
+  var sum = document.getElementById('k13-nest-summary');
+  vis.innerHTML = ''; sum.style.display = 'grid';
+
+  var used = 0;
+  for (var m = 0; m < items.length; m++) used += items[m].l * items[m].w;
+  var tot = sheets.length * sw * sh;
+  var eff = tot > 0 ? Math.min(100, Math.round((used / tot) * 100)) : 0;
+
+  document.getElementById('k13-sheets-cnt').innerText = sheets.length + ' لوح';
+  document.getElementById('k13-sheets-eff').innerText = eff + '%';
+  document.getElementById('k13-sheets-wst').innerText = (100 - eff) + '%';
+
+  var fullCard = document.createElement('div');
+  fullCard.style.cssText = 'border:2px solid #d4af37;border-radius:12px;padding:10px;background:#0b131e;';
+  fullCard.innerHTML = '<div style="color:#d4af37;font-weight:bold;margin-bottom:8px;text-align:center;">📐 مخطط اللوح الكامل الموحد (' + sheets.length + ' لوح × ' + sw + '×' + sh + ' سم)</div>';
+
+  var totalH = sh * sheets.length;
+  var unifiedBoard = document.createElement('div');
+  unifiedBoard.style.cssText = 'position:relative;width:100%;padding-top:' + ((totalH / sw) * 100) + '%;background:#1e293b;border:2px solid #d4af37;overflow:hidden;';
+
+  for (var b = 0; b < sheets.length; b++) {
+    var offsetY = b * sh;
+    if (b > 0) {
+      var sep = document.createElement('div');
+      sep.style.cssText = 'position:absolute;left:0;top:' + ((offsetY / totalH) * 100) + '%;width:100%;border-top:2px dashed #38bdf8;z-index:5;';
+      unifiedBoard.appendChild(sep);
+    }
+    var badge = document.createElement('div');
+    badge.style.cssText = 'position:absolute;right:4px;top:' + (((offsetY + 2) / totalH) * 100) + '%;background:rgba(0,0,0,0.75);color:#38bdf8;font-size:9px;padding:1px 5px;border-radius:4px;z-index:6;';
+    badge.innerText = 'لوح ' + (b + 1);
+    unifiedBoard.appendChild(badge);
+
+    var rows = sheets[b].rows;
+    for (var rw = 0; rw < rows.length; rw++) {
+      var rects = rows[rw].rects;
+      for (var rc = 0; rc < rects.length; rc++) {
+        var box = document.createElement('div'), itemR = rects[rc];
+        box.style.cssText = 'position:absolute;left:' + ((itemR.x / sw) * 100) + '%;top:' + (((offsetY + itemR.y) / totalH) * 100) + '%;width:' + ((itemR.w / sw) * 100) + '%;height:' + ((itemR.h / totalH) * 100) + '%;background:rgba(212,175,55,0.35);border:1px solid #d4af37;box-sizing:border-box;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:9px;color:#fff;';
+        box.innerHTML = '<b>' + itemR.t + '</b><span>' + itemR.n + '</span>';
+        unifiedBoard.appendChild(box);
+      }
+    }
+  }
+  fullCard.appendChild(unifiedBoard);
+  vis.appendChild(fullCard);
+}
+
+function k13ExportPDF(secId) {
+  var p13 = document.getElementById('p13');
+  if (!p13) return;
+
+  // 1. طلب اسم البند لإنشاء مجلد داخلي في سجل التطبيق وحفظ التقرير بداخله
+  var bandName = prompt('اكتب اسم البند (سيتم حفظه في مجلد باسم البند داخل التطبيق):', 'مطبخ_رئيسي');
+  if (!bandName) return;
+  bandName = bandName.trim();
+
+  var secNames = {
+    'all': 'التقرير الشامل',
+    'k13-t2': 'الرسم الهندسي 2D',
+    'k13-t3': 'جدول التقطيع (Cut List)',
+    'k13-t5': 'مخطط اللوح الكامل'
+  };
+  var reportTitle = secNames[secId] || 'تقرير';
+
+  var content = '';
+  if (secId === 'all') {
+    var secs = p13.querySelectorAll('.k13-sec');
+    for (var i = 0; i < secs.length; i++) {
+      content += '<div style="margin-bottom:18px;border-bottom:2px solid #333;padding-bottom:10px;">' + secs[i].innerHTML + '</div>';
+    }
+  } else {
+    var el = document.getElementById(secId);
+    if (el) content = el.innerHTML;
+  }
+
+  // 2. حفظ التقرير داخل مجلد البند في ذاكرة التطبيق الدائمة (يعمل أوفلاين 100%)
+  var savedFolders = JSON.parse(localStorage.getItem('mamlaka_band_folders') || '{}');
+  if (!savedFolders[bandName]) savedFolders[bandName] = [];
+  savedFolders[bandName].push({
+    title: reportTitle,
+    date: new Date().toLocaleDateString('ar-EG'),
+    html: content
+  });
+  localStorage.setItem('mamlaka_band_folders', JSON.stringify(savedFolders));
+
+  // 3. عرض التقرير الجاهز للطباعة والحفظ مع أزرار تحكم تعمل داخل الـ APK
+  var oldModal = document.getElementById('k13-apk-viewer');
+  if (oldModal) oldModal.remove();
+
+  var viewer = document.createElement('div');
+  viewer.id = 'k13-apk-viewer';
+  viewer.dir = 'rtl';
+  viewer.style.cssText = 'position:fixed;inset:0;background:#ffffff;color:#000000;z-index:999999;overflow-y:auto;padding:15px;font-family:sans-serif;';
+
+  viewer.innerHTML = '<style>' +
+    '#k13-apk-viewer table{width:100%;border-collapse:collapse;margin:10px 0;font-size:12px;}' +
+    '#k13-apk-viewer th,#k13-apk-viewer td{border:1px solid #000;padding:6px;text-align:center;color:#000;}' +
+    '#k13-apk-viewer .k13-btn,#k13-apk-viewer .k13-frow{display:none!important;}' +
+    '#k13-apk-viewer .k13-erow{display:flex;gap:5px;border-bottom:2px solid #000;padding:10px 0;}' +
+    '#k13-apk-viewer .k13-cab{border:2px solid #000;padding:5px;text-align:center;color:#000;background:#f8fafc;}' +
+    '@media print { .no-print { display:none!important; } }' +
+    '</style>' +
+    '<div class="no-print" style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px;position:sticky;top:0;background:#0f172a;padding:10px;border-radius:10px;">' +
+    '<button onclick="window.print()" style="flex:1;background:#d4af37;color:#000;border:0;padding:10px;border-radius:6px;font-weight:bold;">🖨️ طباعة / حفظ PDF</button>' +
+    '<button onclick="k13SendReportWA(\'' + bandName + '\')" style="flex:1;background:#25D366;color:#fff;border:0;padding:10px;border-radius:6px;font-weight:bold;">📲 إرسال واتساب</button>' +
+    '<button onclick="document.getElementById(\'k13-apk-viewer\').remove()" style="background:#ef4444;color:#fff;border:0;padding:10px 14px;border-radius:6px;font-weight:bold;">✖ إغلاق</button>' +
+    '</div>' +
+    '<div style="background:#ecfdf5;border:1px solid #10b981;color:#065f46;padding:8px;border-radius:6px;margin-bottom:10px;font-size:12px;text-align:center;" class="no-print">' +
+    '✅ تم الحفظ في مجلد البند: <b>' + bandName + '</b> (' + reportTitle + ')' +
+    '</div>' +
+    '<h2 style="text-align:center;margin:5px 0;">دليل المملكة الشامل</h2>' +
+    '<h3 style="text-align:center;color:#333;margin-top:0;">بند: ' + bandName + ' - ' + reportTitle + '</h3>' +
+    content;
+
+  document.body.appendChild(viewer);
+}
+
+function k13SendReportWA(bandName) {
+  var viewer = document.getElementById('k13-apk-viewer');
+  var txt = viewer ? viewer.innerText.replace(/🖨️.*إغلاق/g, '').trim() : '';
+  var msg = '*تقرير بند: ' + bandName + '*\n\n' + txt.substring(0, 1500);
+  window.open('https://wa.me' + encodeURIComponent(msg), '_blank');
+}
+// 1. فتح وعرض مجلدات البنود المحفوظة داخل التطبيق
+function k13OpenFolders() {
+  var folders = JSON.parse(localStorage.getItem('mamlaka_band_folders') || '{}');
+  var names = Object.keys(folders);
+
+  var old = document.getElementById('k13-folders-modal');
+  if (old) old.remove();
+
+  var modal = document.createElement('div');
+  modal.id = 'k13-folders-modal';
+  modal.dir = 'rtl';
+  modal.style.cssText = 'position:fixed;inset:0;background:rgba(5,10,8,0.96);color:#fff;z-index:999999;overflow-y:auto;padding:15px;font-family:sans-serif;';
+
+  var html = '<div style="display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #d4af37;padding-bottom:10px;margin-bottom:12px;">' +
+    '<h3 style="margin:0;color:#d4af37;">📂 مجلدات البنود المحفوظة (' + names.length + ')</h3>' +
+    '<button onclick="document.getElementById(\'k13-folders-modal\').remove()" style="background:#ef4444;color:#fff;border:0;padding:6px 12px;border-radius:6px;font-weight:bold;">✖ إغلاق</button>' +
+    '</div>';
+
+  if (names.length === 0) {
+    html += '<div style="text-align:center;padding:30px;opacity:0.7;">لا توجد مجلدات محفوظة حتى الآن.<br>اضغط على زر "حفظ التقرير" لإنشاء أول مجلد بند.</div>';
+  } else {
+    for (var i = 0; i < names.length; i++) {
+      var bName = names[i];
+      var items = folders[bName] || [];
+      html += '<div style="background:rgba(255,255,255,0.06);border:1px solid #d4af37;border-radius:10px;padding:10px;margin-bottom:10px;">' +
+        '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">' +
+        '<span style="font-weight:bold;color:#d4af37;font-size:15px;">📁 ' + bName + ' (' + items.length + ')</span>' +
+        '<button onclick="k13DeleteFolder(\'' + bName + '\')" style="background:#ef4444;color:#fff;border:0;padding:4px 8px;border-radius:5px;font-size:11px;">🗑️ حذف المجلد</button>' +
+        '</div>';
+
+      for (var j = 0; j < items.length; j++) {
+        var rep = items[j];
+        html += '<div style="display:flex;justify-content:space-between;align-items:center;background:rgba(0,0,0,0.4);padding:8px;border-radius:6px;margin-top:5px;">' +
+          '<div><b>📄 ' + rep.title + '</b><br><small style="opacity:0.7;">بتاريخ: ' + (rep.date || '') + '</small></div>' +
+          '<button onclick="k13ViewSavedReport(\'' + bName + '\',' + j + ')" style="background:#10b981;color:#fff;border:0;padding:6px 12px;border-radius:6px;font-weight:bold;">👁️ فتح</button>' +
+          '</div>';
+      }
+      html += '</div>';
+    }
+  }
+
+  modal.innerHTML = html;
+  document.body.appendChild(modal);
+}
+
+function k13ViewSavedReport(bandName, idx) {
+  var folders = JSON.parse(localStorage.getItem('mamlaka_band_folders') || '{}');
+  var rep = (folders[bandName] || [])[idx];
+  if (!rep) return;
+
+  var viewer = document.createElement('div');
+  viewer.id = 'k13-apk-viewer';
+  viewer.dir = 'rtl';
+  viewer.style.cssText = 'position:fixed;inset:0;background:#fff;color:#000;z-index:1000000;overflow-y:auto;padding:15px;font-family:sans-serif;';
+  viewer.innerHTML = '<style>#k13-apk-viewer table{width:100%;border-collapse:collapse;margin:10px 0;}#k13-apk-viewer th,#k13-apk-viewer td{border:1px solid #000;padding:6px;text-align:center;}.k13-btn,.k13-frow{display:none!important;}.k13-erow{display:flex;gap:5px;border-bottom:2px solid #000;padding:10px 0;}.k13-cab{border:2px solid #000;padding:5px;text-align:center;}@media print{.no-print{display:none!important;}}</style>' +
+    '<div class="no-print" style="display:flex;gap:6px;margin-bottom:12px;position:sticky;top:0;background:#0f172a;padding:10px;border-radius:8px;">' +
+    '<button onclick="window.print()" style="flex:1;background:#d4af37;color:#000;border:0;padding:10px;border-radius:6px;font-weight:bold;">🖨️ طباعة / PDF</button>' +
+    '<button onclick="k13SendReportWA(\'' + bandName + '\')" style="flex:1;background:#25D366;color:#fff;border:0;padding:10px;border-radius:6px;font-weight:bold;">📲 واتساب</button>' +
+    '<button onclick="document.getElementById(\'k13-apk-viewer\').remove()" style="background:#ef4444;color:#fff;border:0;padding:10px 14px;border-radius:6px;font-weight:bold;">✖ إغلاق</button>' +
+    '</div><h2 style="text-align:center;">بند: ' + bandName + ' - ' + rep.title + '</h2>' + rep.html;
+  document.body.appendChild(viewer);
+}
+
+function k13DeleteFolder(bandName) {
+  if (!confirm('هل تريد حذف مجلد (' + bandName + ') بالكامل؟')) return;
+  var folders = JSON.parse(localStorage.getItem('mamlaka_band_folders') || '{}');
+  delete folders[bandName];
+  localStorage.setItem('mamlaka_band_folders', JSON.stringify(folders));
+  k13OpenFolders();
+}
+
+// 2. نظام النسخ الاحتياطي والاستعادة (للحفاظ على بياناتك عند تحديث الـ APK)
+function k13BackupModal() {
+  var old = document.getElementById('k13-backup-modal');
+  if (old) old.remove();
+
+  var modal = document.createElement('div');
+  modal.id = 'k13-backup-modal';
+  modal.dir = 'rtl';
+  modal.style.cssText = 'position:fixed;inset:0;background:rgba(5,10,8,0.96);color:#fff;z-index:999999;padding:15px;font-family:sans-serif;overflow-y:auto;';
+  modal.innerHTML = '<div style="display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #d4af37;padding-bottom:10px;margin-bottom:12px;">' +
+    '<h3 style="margin:0;color:#d4af37;">💾 النسخ الاحتياطي واستعادة البنود</h3>' +
+    '<button onclick="document.getElementById(\'k13-backup-modal\').remove()" style="background:#ef4444;color:#fff;border:0;padding:6px 12px;border-radius:6px;font-weight:bold;">✖ إغلاق</button>' +
+    '</div>' +
+    '<p style="font-size:13px;opacity:0.85;">انسخ هذا الكود الاحتياطي واحفظه في واتساب أو الملاحظات قبل تحديث التطبيق، ثم الصقه هنا لاستعادة جميع مجلداتك:</p>' +
+    '<textarea id="k13-backup-txt" rows="6" style="width:100%;background:#0f172a;color:#10b981;border:1px solid #d4af37;border-radius:8px;padding:8px;font-size:11px;direction:ltr;"></textarea>' +
+    '<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px;">' +
+    '<button onclick="k13CopyBackup()" style="background:#d4af37;color:#000;border:0;padding:10px;border-radius:8px;font-weight:bold;">📋 نسخ الكود الاحتياطي</button>' +
+    '<button onclick="k13RestoreBackup()" style="background:#10b981;color:#fff;border:0;padding:10px;border-radius:8px;font-weight:bold;">📥 استعادة البيانات</button>' +
+    '</div>';
+  document.body.appendChild(modal);
+
+  var data = {
+    folders: JSON.parse(localStorage.getItem('mamlaka_band_folders') || '{}'),
+    units: JSON.parse(localStorage.getItem('mamlaka_k13_units') || '[]')
+  };
+  document.getElementById('k13-backup-txt').value = JSON.stringify(data);
+}
+
+function k13CopyBackup() {
+  var box = document.getElementById('k13-backup-txt');
+  box.select();
+  document.execCommand('copy');
+  alert('✅ تم نسخ الكود الاحتياطي! احفظه في أي رسالة واتساب أو ملاحظة على هاتفك.');
+}
+
+function k13RestoreBackup() {
+  try {
+    var raw = document.getElementById('k13-backup-txt').value.trim();
+    if (!raw) return;
+    var parsed = JSON.parse(raw);
+    if (parsed.folders) localStorage.setItem('mamlaka_band_folders', JSON.stringify(parsed.folders));
+    if (parsed.units) {
+      localStorage.setItem('mamlaka_k13_units', JSON.stringify(parsed.units));
+      k13Units = parsed.units;
+      k13Calc();
+    }
+    alert('✅ تم استعادة جميع مجلدات البنود والوحدات بنجاح!');
+    document.getElementById('k13-backup-modal').remove();
+  } catch (e) {
+    alert('❌ الكود غير صحيح، تأكد من لصق الكود الاحتياطي بالكامل.');
+  }
+}
 </script>
 </body>
 </html>
