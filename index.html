@@ -1672,6 +1672,17 @@ var DEFAULT_DB = new Array(
   {n:"ألوميل M9400 مفصلي",co:"ألوميل",g:"hinge",l:1,w:-5.2,h:-5.2,sgw:-4.3,sgh:-4.3,wt:1.50,spec:"نظام ألوميل اليوناني"},
   {n:"ألوميل M11000 عازل حراري",co:"ألوميل",g:"hinge",l:1,w:-5.8,h:-5.8,sgw:-5.0,sgh:-5.0,wt:2.20,spec:"ثرمال بريك بولي أميد 24مم"},
   {n:"ألوميل S350 جرار 2 ضلفة",co:"ألوميل",g:"slide",l:2,w:1.0,h:-7.8,sgw:-12.4,sgh:-3.8,wt:1.65,spec:"جرار ألوميل متطور"},
+  // === منظومة تكنال المعمارية (Technal Systems) ===
+  {n:"تكنال لوميال جرار مخفي (Lumeal 2 ضلفة)",co:"تكنال",g:"slide",l:2,w:0,h:0,sw:-1.0,sh:-7.8,gw:-11.2,gh:-18.6,wt:1.95,spec:"نظام جرار مخفي الإطار (Minimalist) لرؤية بانورامية وزجاج دبل"},
+  {n:"تكنال سوليال جرار (Soleal GY 2 ضلفة)",co:"تكنال",g:"slide",l:2,w:0,h:0,sw:-1.4,sh:-8.2,gw:-12.4,gh:-21.0,wt:2.15,spec:"جرار عازل للحرارة والصوت بفواصل بولي أميد متطورة"},
+  {n:"تكنال سوليال جرار (Soleal GY 4 ضلفة)",co:"تكنال",g:"slide",l:4,w:0,h:0,sw:1.8,sh:-8.2,gw:-12.4,gh:-21.0,wt:2.15,spec:"جرار 4 ضلف عريض للواجهات والريسبشن"},
+  {n:"تكنال تيجال جرار ثقيل (Tigal Lift & Slide)",co:"تكنال",g:"slide",l:2,w:0,h:0,sw:-1.8,sh:-9.0,gw:-14.0,gh:-24.0,wt:2.85,spec:"نظام رفع وانزلاق للضلف الثقيلة جداً والارتفاعات الكبيرة"},
+  {n:"تكنال سوليال مفصلي (Soleal FY 1 ضلفة)",co:"تكنال",g:"hinge",l:1,w:0,h:0,sw:-4.8,sh:-4.8,gw:-10.6,gh:-10.6,wt:1.68,spec:"شباك مفصلي / قلاب عازل للماء والهواء والضوضاء"},
+  {n:"تكنال سوليال مفصلي (Soleal FY 2 ضلفة)",co:"تكنال",g:"hinge",l:2,w:0,h:0,sw:-2.8,sh:-4.8,gw:-10.6,gh:-10.6,wt:1.68,spec:"شباك مفصلي ضلفتين متقابلتين بكاوتش EPDM مزدوج"},
+  {n:"تكنال تيتان أبواب مداخل (Titane Door 1 ضلفة)",co:"تكنال",g:"hinge",l:1,w:0,h:0,sw:-5.4,sh:-5.4,gw:-12.0,gh:-12.0,wt:2.35,spec:"قطاع أبواب ثقيل للمداخل الرئيسية والمشاريع التجارية"},
+  {n:"تكنال أمبيال فولدينج (Ambial Bi-Fold)",co:"تكنال",g:"hinge",l:3,w:0,h:0,sw:-3.5,sh:-6.5,gw:-11.5,gh:-15.0,wt:2.20,spec:"نظام أبواب قابلة للطي (أكورديون) للفتحات الواسعة"},
+  {n:"تكنال كرتن وول جيود (Geode MX 52)",co:"تكنال",g:"cw",l:0,w:0,h:0,sw:-6.0,sh:-6.0,gw:2.8,gh:2.8,isCW:1,wt:2.65,spec:"نظام واجهات زجاجية استركشر وكاب (عرض وجه 52 مم)"},
+  {n:"تكنال كرتن وول تنتال (Tental Facade)",co:"تكنال",g:"cw",l:0,w:0,h:0,sw:-6.0,sh:-6.0,gw:2.8,gh:2.8,isCW:1,wt:2.90,spec:"الجيل الجديد من واجهات تكنال المعمارية عالية العزل"},
   {n:"تكنال مفصلي (Technal)",co:"تكنال",g:"hinge",l:1,w:-5.5,h:-5.5,sgw:-4.7,sgh:-4.7,wt:1.75,spec:"نظام تكنال الفرنسي"},
   {n:"السعد مفصلي",co:"السعد",g:"hinge",l:1,w:-4.0,h:-4.0,sgw:-2.5,sgh:-2.5,wt:0.75,spec:"قطاع اقتصادي خفيف"},
   {n:"السعد جرار 2 ضلفة",co:"السعد",g:"slide",l:2,w:-19.5,h:-5.5,sgw:-14.5,sgh:-16.0,nl:1,wt:1.1},
@@ -1712,6 +1723,8 @@ var DEFAULT_DB = new Array(
   {n:"Smart Curtain Wall (سمارت)",co:"فولكانو",g:"cw",l:1,w:-6.0,h:0,sgw:2.8,sgh:2.8,nl:0,isCW:1,wt:2.95},
   {n:"فولكانو 70 جرار 2 ضلفة",co:"الدولية 21",g:"slide",l:2,w:-0.35,h:-7.4,sgw:-10.9,sgh:-18.0,nl:1,wt:1.75},
   {n:"فولكانو 70 جرار 4 ضلفة",co:"الدولية 21",g:"slide",l:4,w:1.3,h:-7.4,sgw:-9.25,sgh:-18.0,nl:2,wt:1.8},
+  {n:"كرتن فولكانو MH-14 (قائم/عارضة 50مم)",co:"فولكانو",g:"cw",l:0,w:0,h:0,sw:-6.0,sh:-6.0,gw:2.8,gh:2.8,isCW:1,wt:1.966,spec:"كود MH-14 | عمق 134مم × وجه 50مم | الوزن 1.966 كجم/م"},
+  {n:"كرتن فولكانو MH-15 (نصف قائم جانبي)",co:"فولكانو",g:"cw",l:0,w:0,h:0,sw:-6.0,sh:-6.0,gw:2.8,gh:2.8,isCW:1,wt:1.78,spec:"كود MH-15 | عمق 133.4مم × جانب 32.5مم | الوزن 1.78 كجم/م"},
   {n:"سوناتا 45 مفصلي (ضلفتين)",co:"الشريف",g:"hinge",l:2,w:-4.8,h:-4.4,sgw:-10.8,sgh:-10.4,nl:0,wt:1.15},
   {n:"PS 4800 مفصلي (ضلفتين)",co:"السلام",g:"hinge",l:2,w:-4.7,h:-4.3,sgw:-10.7,sgh:-10.3,nl:0,wt:1.2},
   {n:"باب PS 4800 مفصلي 2 ضلفة",co:"السلام",g:"hinge",l:2,w:-4.5,h:-2.6,sgw:-12.5,sgh:-10.6,nl:0,wt:1.35},
@@ -2425,32 +2438,93 @@ function dlMedia(idx) {
   try { localStorage.setItem("kg_med", JSON.stringify(mediaCat)); } catch (e) {}
   rl();
 }
+// === دالة عزل الشركات والقطاعات والتصنيفات بحيث يكون كل شيء خاص لنفسه ===
+(function() {
+  var origSetCo = window.setCo;
+  window.setCo = function(cn) {
+    curCo = cn;
+    curFilter = "all"; // إعادة ضبط التصنيف عند تغيير الشركة
+    // اختيار أول قطاع تابع لهذه الشركة تلقائياً لمنع التداخل
+    for (var j = 0; j < DB.length; j++) {
+      if (cn === "all" || (DB[j].co || "").indexOf(cn) !== -1) {
+        if (typeof sp === "function") sp(j);
+        break;
+      }
+    }
+    rl();
+  };
+})();
+
 function rl() {
   var b = "", c = "", ac = "", am = "", ph = "", coHtml = "", catCoHtml = "", builtinCatHtml = "";
-  var companies = "all,السلام,الشريف,فولكانو,ألوميل,تكنال,السعد,UPVC تركي,UPVC ألماني,عام / ورش,تكميلي".split(",");
+  var companies = "السلام,الشريف,فولكانو,ألوميل,تكنال,السعد,UPVC تركي,UPVC ألماني,عام / ورش,تكميلي".split(",");
+
+  // إذا كان الوضع الافتراضي "all"، اجعله يفتح على أول شركة تلقائياً لعزل كل شركة بنفسها
+  if (typeof curCo === "undefined" || curCo === "all") curCo = "السلام";
+  if (typeof catCoFilter === "undefined" || catCoFilter === "all") catCoFilter = "السلام";
+
+  // 1. رسم أزرار الشركات المستقلة (بدون خلط "كل الشركات")
   for (var k = 0; k < companies.length; k++) {
     var cn = companies.at(k);
-    coHtml += "<button class='" + ((curCo === cn) ? "co-btn act" : "co-btn") + "' onclick='setCo(\"" + cn + "\")'>" + (cn === "all" ? "كل الشركات" : cn) + "</button>";
-    catCoHtml += "<button class='" + ((catCoFilter === cn) ? "co-btn act" : "co-btn") + "' onclick='setCatCo(\"" + cn + "\")'>" + (cn === "all" ? "كل الشركات" : cn) + "</button>";
+    // حساب عدد القطاعات الخاصة بهذه الشركة
+    var countCo = 0;
+    for (var x = 0; x < DB.length; x++) {
+      if ((DB[x].co || "").indexOf(cn) !== -1) countCo++;
+    }
+    if (countCo === 0) continue; // إخفاء أي شركة فارغة ليس لها قطاعات
+
+    coHtml += "<button class='" + ((curCo === cn) ? "co-btn act" : "co-btn") + "' onclick='setCo(\"" + cn + "\")'>" + cn + " <span style='opacity:0.75;font-size:10px'>(" + countCo + ")</span></button>";
+    catCoHtml += "<button class='" + ((catCoFilter === cn) ? "co-btn act" : "co-btn") + "' onclick='setCatCo(\"" + cn + "\")'>" + cn + " <span style='opacity:0.75;font-size:10px'>(" + countCo + ")</span></button>";
   }
   if (ge("coFilterBar")) ge("coFilterBar").innerHTML = coHtml;
   if (ge("catCoBar")) ge("catCoBar").innerHTML = catCoHtml;
 
+  // 2. تخصيص أزرار التصنيفات (مفصلي / جرار / كرتن وول / UPVC / تكميلي) حسب الشركة المختارة فقط
+  var groupNames = { hinge: "مفصلي", slide: "جرار", cw: "كرتن وول", upvc: "UPVC", acc: "تكميلي" };
+  var availGroups = {};
+  for (var gIdx = 0; gIdx < DB.length; gIdx++) {
+    var itemG = DB.at(gIdx);
+    if ((itemG.co || "").indexOf(curCo) !== -1) {
+      var grpKey = itemG.isUPVC ? "upvc" : (itemG.g || "acc");
+      availGroups[grpKey] = (availGroups[grpKey] || 0) + 1;
+    }
+  }
+  var filterBarEl = ge("filterBar") || document.querySelector("#p2 .fbar, [id*='filter']");
+  if (filterBarEl && filterBarEl.id !== "coFilterBar") {
+    var fHtml = "<button class='" + (curFilter === "all" ? "fb act" : "fb") + "' onclick='curFilter=\"all\";rl()'>كل قطاعات " + curCo + "</button>";
+    Object.keys(availGroups).forEach(function(gk) {
+      var gLabel = groupNames[gk] || gk;
+      fHtml += "<button class='" + (curFilter === gk ? "fb act" : "fb") + "' onclick='curFilter=\"" + gk + "\";rl()'>" + gLabel + " (" + availGroups[gk] + ")</button>";
+    });
+    filterBarEl.innerHTML = fHtml;
+  }
+
+  // 3. عرض قطاعات الشركة المختارة فقط بوضوح وتنظيم
   var q = ge("profSearch") ? ge("profSearch").value.trim().toLowerCase() : "";
   for (var i = 0; i < DB.length; i++) {
     var p = DB.at(i);
-    if ((curFilter === "all" || p.g === curFilter) && (curCo === "all" || (p.co || "").indexOf(curCo) !== -1) && (!q || p.n.toLowerCase().indexOf(q) !== -1 || (p.co || "").toLowerCase().indexOf(q) !== -1)) {
+    var pGroup = p.isUPVC ? "upvc" : p.g;
+    var matchCompany = q ? true : ((p.co || "").indexOf(curCo) !== -1); // عند البحث يبحث في الكل، وبدون بحث يعرض الشركة المختارة فقط
+    var matchGroup = (curFilter === "all" || pGroup === curFilter || p.g === curFilter);
+    var matchQuery = (!q || p.n.toLowerCase().indexOf(q) !== -1 || (p.co || "").toLowerCase().indexOf(q) !== -1);
+
+    if (matchCompany && matchGroup && matchQuery) {
       var uCls = (p.isUPVC ? "sb upvc-btn" : "sb") + (i === cur ? " sel" : "");
-      b += "<button class='" + uCls + "' onclick='sp(" + i + ")'><span class='co-tag'>" + (p.co || "عام") + "</span>" + p.n + "</button>";
+      var subTag = q ? (p.co || "عام") : ((p.wt ? p.wt + " كجم/م" : ""));
+      b += "<button class='" + uCls + "' onclick='sp(" + i + ")'><span class='co-tag'>" + subTag + "</span>" + p.n + "</button>";
     }
-    if (catCoFilter === "all" || (p.co || "").indexOf(catCoFilter) !== -1) {
+
+    // 4. عرض كتالوج الشركة المختارة فقط في صفحة الكتالوج
+    if ((p.co || "").indexOf(catCoFilter) !== -1) {
       var secSvg = p.isUPVC
         ? "<svg width='44' height='44' viewBox='0 0 50 50'><rect x='8' y='8' width='34' height='34' rx='3' fill='none' stroke='#3b82f6' stroke-width='3'/><line x1='8' y1='20' x2='42' y2='20' stroke='#3b82f6' stroke-width='2'/><line x1='8' y1='30' x2='42' y2='30' stroke='#3b82f6' stroke-width='2'/></svg>"
         : "<svg width='44' height='44' viewBox='0 0 50 50'><path d='M10 10 H40 V25 H30 V40 H20 V25 H10 Z' fill='rgba(212,175,55,0.18)' stroke='#d4af37' stroke-width='2.5'/></svg>";
-      builtinCatHtml += "<div class='pl' style='display:flex;gap:10px;align-items:center'>" + secSvg + "<div style='flex:1'><span class='badge-co'>" + (p.co || "عام") + "</span> <b>" + p.n + "</b><div style='font-size:10.5px;color:var(--muted);margin-top:2px'>" + (p.spec || "") + "</div><div style='font-size:10px;color:var(--emerald);margin-top:2px'>تخصيم ضلفة: (" + p.w + " / " + p.h + ") | زجاج: (" + p.sgw + " / " + p.sgh + ") | وزن: " + p.wt + " كجم/م</div></div><button class='qs-btn' onclick='sp(" + i + ");navTo(2,1)'>استخدام</button></div>";
+      builtinCatHtml += "<div class='pl' style='display:flex;gap:10px;align-items:center'>" + secSvg + "<div style='flex:1'><span class='badge-co'>" + (p.co || "عام") + "</span> <b>" + p.n + "</b><div style='font-size:10.5px;color:var(--muted);margin-top:2px'>" + (p.spec || "") + "</div><div style='font-size:10px;color:var(--emerald);margin-top:2px'>تخصيم ضلفة: (" + p.w + " / " + p.h + ") | زجاج: (" + (p.sgw || p.gw || 0) + " / " + (p.sgh || p.gh || 0) + ") | وزن: " + p.wt + " كجم/م</div></div><button class='qs-btn' onclick='sp(" + i + ");navTo(2,1)'>استخدام</button></div>";
     }
+
     ac += "<div class='pl'>" + p.n + " (" + (p.co || "عام") + ") <button onclick='dlProf(" + i + ")' style='background:#ef4444;color:#fff;padding:2px 7px;float:left'>حذف</button><div class='row' style='margin-top:6px'><div class='col'><label>ع</label><input type='number' step='0.1' value='" + p.w + "' onchange='edProf(" + i + ",1,this.value)'></div><div class='col'><label>ر</label><input type='number' step='0.1' value='" + p.h + "' onchange='edProf(" + i + ",2,this.value)'></div><div class='col'><label>ز.ع</label><input type='number' step='0.1' value='" + (p.sgw || 0) + "' onchange='edProf(" + i + ",3,this.value)'></div><div class='col'><label>ز.ر</label><input type='number' step='0.1' value='" + (p.sgh || 0) + "' onchange='edProf(" + i + ",4,this.value)'></div><div class='col'><label>وزن</label><input type='number' step='0.05' value='" + (p.wt || 1.2) + "' onchange='edProf(" + i + ",6,this.value)'></div></div></div>";
   }
+
   for (var m = 0; m < mediaCat.length; m++) {
     var md = mediaCat.at(m);
     c += "<div class='box' style='text-align:center'><b>" + md.title + "</b><br>" + (md.type === "pdf" ? "<a href='" + md.data + "' target='_blank' class='btn-royal' style='display:inline-block;text-decoration:none;margin-top:6px'>📄 فتح PDF</a>" : "<img src='" + md.data + "' style='max-width:100%;border-radius:10px;margin-top:6px'>") + "</div>";
@@ -2700,29 +2774,46 @@ function run() {
     var sqm = (W * H * C) / 10000, rowsHtml = "", unitHwList = new Array(), sW = 0, sH = 0;
     var voiceTxt = "بند " + (i + 1) + "، " + item.pName + "، " + leaves + " ضلفة، العدد " + C + ". ";
 
-    if (p.isCW) {
-      var cwW = W + p.w, cwH = H + p.w, cols = item.cwCols || 1, rows = item.cwRows || 1;
-      var mullionQty = (cols + 1) * C, transomQty = (rows + 1) * (cols || 1) * C, cellW = cwW / (cols || 1), cellH = cwH / (rows || 1);
+                if (p.isCW) {
+      // === واجهات الكرتن وول: العرض قطعة واحدة متصلة (W - 6) بدون تقطيع، والقوائم الرأسية (H) ثابتة ===
+      var cols = item.cwCols || 1, rows = item.cwRows || 1;
+      var sideEdge = 3;   // سمك كل جانب (3 سم يمين + 3 سم يسار = 6 سم)
+      var dividerW = 5;   // سمك الفاصل الوسطي (5 سم) لحساب صافي فتحات الزجاج فقط
+      var cwW = W - (sideEdge * 2); // العرض قطعة واحدة متصلة بدون تقطيع (400 - 6 = 394 سم)
+      var cwH = H;                  // الارتفاع كما هو بدون خصم (200 سم)
+
+      var innerMullions = Math.max(0, cols - 1);
+      var innerTransoms = Math.max(0, rows - 1);
+      var mullionQty = (cols + 1) * C; // القوائم الرأسية (الجانبية + الوسطية)
+      var transomQty = (rows + 1) * C; // العوارض الأفقية المستمرة (علوية + سفلية + قواطع أفقية كاملة)
+
+      // صافي فتحة الزجاج لكل باكية (بعد خصم الجوانب 6 سم والفواصل الوسطية 5 سم)
+      var glassClearW = (cwW - (innerMullions * dividerW)) / cols;
+      var glassClearH = (cwH - (sideEdge * 2) - (innerTransoms * dividerW)) / rows;
+
       for (var m = 0; m < mullionQty; m++) frameCuts.push(cwH);
-      for (var t = 0; t < transomQty; t++) sashCuts.push(cellW);
-      var gwCW = cellW + p.sgw, ghCW = cellH + p.sgh, gQtyCW = cols * rows * C;
+      for (var t = 0; t < transomQty; t++) sashCuts.push(cwW);
+
+      // الزجاج = صافي الفتحة + 3 سم (ركوب 1.5 سم من كل جهة)
+      var gwCW = glassClearW + 3.0, ghCW = glassClearH + 3.0, gQtyCW = cols * rows * C;
       totalGlassSqm += (gwCW * ghCW * gQtyCW) / 10000;
-      totalWeightKg += ((mullionQty * cwH + transomQty * cellW) / 100) * (p.wt || 2.5);
+      totalWeightKg += ((mullionQty * cwH + transomQty * cwW) / 100) * (p.wt || 2.5);
+
       rowsHtml += "<tr>" + chkCell + "<td>قوائم رأسية</td><td>" + mullionQty + "</td><td>" + fmtDim(cwH) + "</td><td><span class='b-ang'>90°</span></td></tr>";
-      rowsHtml += "<tr>" + chkCell + "<td>عوارض أفقية</td><td>" + transomQty + "</td><td>" + fmtDim(cellW) + "</td><td><span class='b-ang'>90°</span></td></tr>";
+      rowsHtml += "<tr>" + chkCell + "<td>عوارض أفقية (متصلة)</td><td>" + transomQty + "</td><td>" + fmtDim(cwW) + "</td><td><span class='b-ang'>90°</span></td></tr>";
       rowsHtml += "<tr style='background:rgba(56,189,248,0.08)'>" + chkCell + "<td>🪟 زجاج الواجهة</td><td>" + gQtyCW + "</td><td style='color:#38bdf8'>" + fmtDim(gwCW) + " × " + fmtDim(ghCW) + "</td><td>زجاج</td></tr>";
       var gKeyCW = fmtDim(gwCW) + " × " + fmtDim(ghCW) + " (" + item.glassType + ")";
       glassMap[gKeyCW] = (glassMap[gKeyCW] || 0) + gQtyCW;
-            for (var u = 0; u < C; u++) { barCuts.push(cwW, cwW, cwH, cwH); }
-            rowsHtml += "<tr>" + chkCell + "<td>اطار خارجى (ع × ر)</td><td>" + (2 * C) + " + " + (2 * C) + "</td><td>" + fmtDim(cwW) + " / " + fmtDim(cwH) + "</td><td><span class='b-ang'>45° / 90°</span></td></tr>";
-            var tCleats = (cols + 1) * (rows + 1) * 2 * C;
-      addHw("قطعة ألومنيوم تجميع الإطار الخارجي", 4 * C);
+
+      var tCleats = (cols + 1) * (rows + 1) * 2 * C;
       addHw("لقمة تجميع عوارض وقوائم (T-Cleat)", tCleats);
-      unitHwList.push((4 * C) + " قطعة ألومنيوم تجميع إطار", tCleats + " لقمة تجميع داخلية");
-      unitHwList.push(((cols + 1) * (rows + 1) * 2 * C) + " زاوية تجميع");
-      voiceTxt += "قوائم " + cwH.toFixed(1) + "، عوارض " + cellW.toFixed(1);
+      unitHwList.push(tCleats + " لقمة تجميع عوارض وقوائم");
+      voiceTxt += "قوائم " + cwH.toFixed(1) + "، عوارض " + cwW.toFixed(1);
+
     } else if (p.isShutter) {
-      var shW = W + p.w, shH = H + p.h;
+   
+      // === 2. الشيش الحصير ===
+      var shW = W + (p.w || 0), shH = H + (p.h || 0);
       for (var u = 0; u < C; u++) { frameCuts.push(shH, shH); barCuts.push(shW); }
       totalWeightKg += (((shH * 2 + shW) * C) / 100) * (p.wt || 1.3);
       rowsHtml += "<tr>" + chkCell + "<td>دليل شيش</td><td>" + (2 * C) + "</td><td>" + fmtDim(shH) + "</td><td><span class='b-ang'>90°</span></td></tr>";
@@ -2730,14 +2821,20 @@ function run() {
       addHw("موتور / ماكينة شيش", C);
       unitHwList.push(C + " موتور/ماكينة شيش");
       voiceTxt += "دليل " + shH.toFixed(1) + "، صندوق " + shW.toFixed(1);
+
     } else {
-      var fW = W, fH = H, bW = W + badd, bH = H + badd, weldAdd = p.isUPVC ? 0.6 : 0;
+      // === 3. الجرار والمفصلي والأبواب (ألومنيوم و UPVC) ===
+      var fW = W + (p.w || 0), fH = H + (p.h || 0);
+      var bW = W + badd, bH = H + badd;
+      var weldAdd = p.isUPVC ? 0.6 : 0;
+
       for (var u = 0; u < C; u++) {
         frameCuts.push(fW + weldAdd, fW + weldAdd, fH + weldAdd, fH + weldAdd);
         if (!p.isUPVC) barCuts.push(bW, bW, bH, bH);
         if (item.divType === "mullion") frameCuts.push(fH - 6);
         if (item.divType === "transom") frameCuts.push(fW - 6);
       }
+
       var angCut = (p.g === "slide") ? "90° / 45°" : "45° شطف";
       rowsHtml += "<tr>" + chkCell + "<td>حلق عرض" + (p.isUPVC ? " (+6مم لحام)" : "") + "</td><td>" + (2 * C) + "</td><td>" + fmtDim(fW + weldAdd) + "</td><td><span class='b-ang'>" + angCut + "</span></td></tr>";
       rowsHtml += "<tr>" + chkCell + "<td>حلق ارتفاع" + (p.isUPVC ? " (+6مم لحام)" : "") + "</td><td>" + (2 * C) + "</td><td>" + fmtDim(fH + weldAdd) + "</td><td><span class='b-ang'>" + angCut + "</span></td></tr>";
@@ -2745,12 +2842,31 @@ function run() {
       if (item.divType === "mullion") rowsHtml += "<tr>" + chkCell + "<td>سؤاس رأسي وسط</td><td>" + C + "</td><td>" + fmtDim(fH - 6) + "</td><td><span class='b-ang'>90°</span></td></tr>";
       if (item.divType === "transom") rowsHtml += "<tr>" + chkCell + "<td>عارضة أفقية</td><td>" + C + "</td><td>" + fmtDim(fW - 6) + "</td><td><span class='b-ang'>90°</span></td></tr>";
 
-      sW = ((W + p.w) / leaves) + weldAdd;
-      sH = (H + p.h) + weldAdd;
-      var sashQty = leaves * 2 * C;
-      for (var s = 0; s < sashQty; s++) sashCuts.push(sW, sH);
-      rowsHtml += "<tr>" + chkCell + "<td>ضلفة عرض (" + leaves + " ضلفة)</td><td>" + sashQty + "</td><td>" + fmtDim(sW) + "</td><td><span class='b-ang'>45°</span></td></tr>";
-      rowsHtml += "<tr>" + chkCell + "<td>ضلفة ارتفاع (" + leaves + " ضلفة)</td><td>" + sashQty + "</td><td>" + fmtDim(sH) + "</td><td><span class='b-ang'>45°</span></td></tr>";
+      // معادلة حساب الضلفة الدقيقة حسب تخصيم القطاع (p.sw و p.sh) وعدد الضلف
+      var dedSW = (typeof p.sw === "number") ? p.sw : (p.g === "slide" ? -1.0 : -4.8);
+      var dedSH = (typeof p.sh === "number") ? p.sh : (p.g === "slide" ? -7.5 : -4.8);
+      if (p.g === "slide") {
+        sW = ((W + dedSW) / leaves) + weldAdd;
+      } else {
+        sW = (leaves === 1) ? (W + dedSW + weldAdd) : (((W + dedSW) / leaves) + weldAdd);
+      }
+      sH = (H + dedSH) + weldAdd;
+
+      // إصلاح عدد قطع الضلف: كل ضلفة تأخذ 2 عرض و 2 ارتفاع فقط
+      var sashPiecesQty = leaves * 2 * C;
+      for (var s = 0; s < sashPiecesQty; s++) {
+        sashCuts.push(sW, sH);
+      }
+      rowsHtml += "<tr>" + chkCell + "<td>ضلفة عرض (" + leaves + " ضلفة)</td><td>" + sashPiecesQty + "</td><td>" + fmtDim(sW) + "</td><td><span class='b-ang'>45°</span></td></tr>";
+      rowsHtml += "<tr>" + chkCell + "<td>ضلفة ارتفاع (" + leaves + " ضلفة)</td><td>" + sashPiecesQty + "</td><td>" + fmtDim(sH) + "</td><td><span class='b-ang'>45°</span></td></tr>";
+
+      // سكينة تقابل للجرار
+      var interlockLenM = 0;
+      if (p.g === "slide" && leaves >= 2) {
+        var ilQty = (leaves === 4 ? 4 : 2) * C;
+        interlockLenM = (sH * ilQty) / 100;
+        rowsHtml += "<tr>" + chkCell + "<td>سكينة تقابل جرار</td><td>" + ilQty + "</td><td>" + fmtDim(sH) + "</td><td><span class='b-ang'>90°</span></td></tr>";
+      }
 
       var totLeaves = leaves * C;
       if (p.g === "slide") {
@@ -2760,7 +2876,7 @@ function run() {
         unitHwList.push(rollers + " عجل", locks + " سكاتة", bumpers + " مصد");
         if (corners > 0) unitHwList.push(corners + " زاوية");
       } else {
-                var itemCells = item.cells || (typeof cadCells !== "undefined" ? cadCells : []);
+        var itemCells = item.cells || (typeof cadCells !== "undefined" ? cadCells : []);
         var qallabPerUnit = Array.isArray(itemCells) ? itemCells.filter(function(c) { return String(c).includes("قلاب") || String(c).toLowerCase().includes("tilt") || String(c).toLowerCase().includes("top"); }).length : 0;
         var qallabLeavesTot = qallabPerUnit * C;
         var normalLeavesTot = Math.max(0, totLeaves - qallabLeavesTot);
@@ -2780,29 +2896,50 @@ function run() {
         unitHwList.push(handles + (isDoor ? " كالون وأوكرة" : " مقبض") + (hTxt.length ? ", " + hTxt.join(" + ") : ""));
         if (cornersH > 0) unitHwList.push(cornersH + " زاوية");
       }
+
       if (p.isUPVC) {
         var steelM = Math.ceil((((fW + fH) * 2 + (sW + sH) * 2 * leaves) * C) / 100);
         addHw("حديد تسليح مجلفن (متر)", steelM);
         unitHwList.push(steelM + "م حديد تسليح");
       }
+
+      var scrLenM = 0;
       if (item.flyScreen) {
         var scrW = (p.g === "slide") ? sW : (W - 2.0), scrH = (p.g === "slide") ? sH : (H - 2.0);
         for (var sc = 0; sc < C; sc++) barCuts.push(scrW, scrW, scrH, scrH);
+        scrLenM = ((scrW + scrH) * 2 * C) / 100;
         rowsHtml += "<tr style='background:rgba(16,185,129,0.08)'>" + chkCell + "<td>🕸️ ضلفة سلك مدمجة</td><td>" + (2 * C) + " + " + (2 * C) + "</td><td style='color:var(--emerald)'>" + fmtDim(scrW) + " × " + fmtDim(scrH) + "</td><td><span class='b-ang'>45°</span></td></tr>";
         addHw("ضلفة سلك + شبك فيبر", C);
       }
 
-      var gLeaves = leaves, gW = (W + (p.sgw || -3.5)) / gLeaves, gH = H + (p.sgh || -3.5);
-      if (item.divType === "mullion" && gLeaves === 1) { gLeaves = 2; gW = (W + (p.sgw || -3.5) - 3) / 2; }
-      if (item.divType === "transom") { gLeaves = leaves * 2; gH = (H + (p.sgh || -3.5) - 3) / 2; }
+      // معادلة الزجاج الدقيقة مبنية على مقاس الضلفة الصافي (sW و sH) أو الفتحة
+      var gLeaves = leaves;
+      var dedGW = (typeof p.gw === "number") ? p.gw : -10.5;
+      var dedGH = (typeof p.gh === "number") ? p.gh : -10.5;
+      var gW = (sW - weldAdd) + dedGW;
+      var gH = (sH - weldAdd) + dedGH;
+      if (gW <= 10 || gH <= 10) {
+        gW = ((W + (p.sgw || -12)) / gLeaves);
+        gH = H + (p.sgh || -12);
+      }
+      if (item.divType === "mullion" && gLeaves === 1) { gLeaves = 2; gW = (gW - 3) / 2; }
+      if (item.divType === "transom") { gLeaves = leaves * 2; gH = (gH - 3) / 2; }
+
       var gQty = gLeaves * C;
       totalGlassSqm += (gW * gH * gQty) / 10000;
       rowsHtml += "<tr style='background:rgba(56,189,248,0.08)'>" + chkCell + "<td>🪟 زجاج (" + item.glassType + ")</td><td>" + gQty + "</td><td style='color:#38bdf8'>" + fmtDim(gW) + " × " + fmtDim(gH) + "</td><td>زجاج</td></tr>";
       var gKey = fmtDim(gW) + " × " + fmtDim(gH) + " (" + item.glassType + ")";
       glassMap[gKey] = (glassMap[gKey] || 0) + gQty;
 
-      totalWeightKg += ((((fW + fH) * 2 + (sW + sH) * 2 * leaves) * C) / 100) * (p.wt || 1.2);
-      voiceTxt += "حلق عرض " + fW.toFixed(1) + "، حلق ارتفاع " + fH.toFixed(1) + "، ضلفة عرض " + sW.toFixed(1) + "، ضلفة ارتفاع " + sH.toFixed(1);
+      // حساب الوزن الكامل الدقيق (حلق + ضلف + بار خارجي + سكينة + سلك + سؤاس)
+      var frameMeters = ((fW + fH) * 2 * C) / 100;
+      var sashMeters = ((sW + sH) * 2 * leaves * C) / 100;
+      var barMeters = p.isUPVC ? 0 : (((bW + bH) * 2 * C) / 100);
+      var divMeters = (item.divType === "mullion" ? (fH - 6) * C : (item.divType === "transom" ? (fW - 6) * C : 0)) / 100;
+      totalWeightKg += ((frameMeters + sashMeters + divMeters) * (p.wt || 1.2)) + (barMeters * 0.35) + (interlockLenM * 0.45) + (scrLenM * 0.50);
+
+      voiceTxt += "حلق عرض " + fW.toFixed(1) + "، حلق ارتفاع " + fH.toFixed(1) + "، ضلفة عرض " + sW.toFixed(1) + "، ضلفة ارتفاع " + sH.toFixed(1) + ".";
+
     }
 
     var cardCls = "card" + (p.isUPVC ? " upvc-card" : (p.isCW ? " cw-card" : ""));
@@ -3375,6 +3512,14 @@ setInterval(() => {
         { name: "فولكانو VFS استركشر (ثقيل - 13.8 كجم/م²)", weight: 13.8, deductW: 6, deductH: 0 },
         { name: "ألوميل M6 / M50 استركشر (قياسي - 13.0 كجم/م²)", weight: 13.0, deductW: 6, deductH: 0 },
         { name: "ألوميل M6 / M50 استركشر (ثقيل - 15.5 كجم/م²)", weight: 15.5, deductW: 6, deductH: 0 },
+          // === منظومة تكنال المعمارية (Technal) ===
+        { name: "تكنال Lumeal جرار مخفي (10.5 كجم/م²)", weight: 10.5, deductW: 6.5, deductH: 7.8 },
+        { name: "تكنال Soleal GY جرار (11.2 كجم/م²)", weight: 11.2, deductW: 7.0, deductH: 8.2 },
+        { name: "تكنال Tigal رفع وانزلاق ثقيل (13.8 كجم/م²)", weight: 13.8, deductW: 7.5, deductH: 9.0 },
+        { name: "تكنال Soleal FY مفصلي (9.6 كجم/م²)", weight: 9.6, deductW: 4.8, deductH: 4.8 },
+        { name: "تكنال Titane أبواب ثقيلة (12.4 كجم/م²)", weight: 12.4, deductW: 5.4, deductH: 5.4 },
+        { name: "تكنال Ambial فولدينج (11.8 كجم/م²)", weight: 11.8, deductW: 5.5, deductH: 6.5 },
+        { name: "تكنال Geode MX 52 واجهات كرتن وول (13.2 كجم/م²)", weight: 13.2, deductW: 6.0, deductH: 0 },
         { name: "تكنال Geode MX استركشر أوروبي (14.5 كجم/م²)", weight: 14.5, deductW: 6, deductH: 0 },
         { name: "شريف علي حسن / الخليجي كرتن وول (12.0 كجم/م²)", weight: 12.0, deductW: 6, deductH: 0 },
         { name: "واجهة سبايدر ستانلس 316 (قياسي - 2.5 كجم/م²)", weight: 2.5, deductW: 2, deductH: 2 },
@@ -4372,6 +4517,30 @@ document.addEventListener('click', (e) => {
     }
   }
 }, true);
+// === إشعار تلقائي بوصول تحديث جديد للبرنامج ===
+(function() {
+  const CURRENT_UPDATE_ID = "v2026_volcano_update_1";
+  const UPDATE_TITLE = "🚀 تحديث جديد: إضافة منظومة قطاعات الدولية 21 (Volcano & Smart) الكاملة بأوزانها وتخصيماتها!";
+  
+  const lastSeenUpdate = localStorage.getItem("mamlaka_last_update_notified");
+  
+  if (lastSeenUpdate !== CURRENT_UPDATE_ID) {
+    localStorage.setItem("mamlaka_last_update_notified", CURRENT_UPDATE_ID);
+    
+    setTimeout(() => {
+      if (typeof showToast === "function") {
+        showToast(UPDATE_TITLE);
+      }
+      const bellCount = document.querySelector("#mn, .bell-badge, [id*='notifCount']");
+      if (bellCount) {
+        let current = parseInt(bellCount.innerText) || 0;
+        bellCount.innerText = current + 1;
+        bellCount.style.display = "inline-block";
+      }
+    }, 1500);
+  }
+})();
+
 </script>
 <style>
   .k13-tabs { display:grid; grid-template-columns:repeat(auto-fit,minmax(120px,1fr)); gap:6px; margin-bottom:12px; }
