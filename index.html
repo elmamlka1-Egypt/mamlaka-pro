@@ -4445,24 +4445,31 @@ function mCopyAllLogs() {
   alert('تم نسخ سجل جميع العملاء بنجاح!');
 }
 
-// زر سجل المسجلين أعلى جدول الزوار في لوحة تحكم المالك (#p10) فقط
+// زر سجل المسجلين أعلى جدول الزوار داخل لوحة المالك المفتوحة فقط (بعد إدخال الرقم السري)
+// زر سجل المسجلين داخل لوحة المالك المفتوحة فقط (مخفي تماماً بالخارج)
 setInterval(function() {
-  var ownerPage = document.getElementById('p10');
-  if (!ownerPage || ownerPage.offsetParent === null) return;
-  if (ownerPage.querySelector('.mVisitorsTopBtn')) return;
+  if (document.querySelector('.mVisitorsTopBtn')) return;
 
-  var targetTable = ownerPage.querySelector('table');
-
-  if (targetTable && targetTable.offsetParent !== null) {
-    var btn = document.createElement('button');
-    btn.type = 'button';
-    btn.className = 'mVisitorsTopBtn';
-    btn.style.marginBottom = '10px';
-    btn.innerHTML = '👑 عرض سجل المسجلين (الاسم / الرقم / الكود)';
-    btn.onclick = function() { mOpenSettings(1); };
-    targetTable.insertAdjacentElement('beforebegin', btn);
+  // نبحث فقط عن العناصر الداخلية التي لا تظهر إلا بعد فتح لوحة المالك بالرقم السري
+  var innerBoxes = document.querySelectorAll('.box, .card, table');
+  for (var i = 0; i < innerBoxes.length; i++) {
+    var box = innerBoxes[i];
+    // تأكد أن العنصر مرئي فعلياً على الشاشة وليس شاشة القفل
+    if (box.offsetParent !== null && box.textContent.indexOf('أدخل الرقم السري') === -1) {
+      if (box.textContent.indexOf('توليد كود') !== -1 || box.textContent.indexOf('سجل الزوار') !== -1 || box.tagName === 'TABLE') {
+        var btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'mVisitorsTopBtn';
+        btn.style.cssText = 'width:100%;margin-bottom:12px;padding:12px;border-radius:12px;background:linear-gradient(135deg,#d4af37,#b48a1e);color:#050507;font-weight:bold;font-size:13.5px;border:none;cursor:pointer;box-shadow:0 4px 15px rgba(212,175,55,0.3);display:block;';
+        btn.innerHTML = '👑 عرض سجل المسجلين (الاسم / الرقم / الكود)';
+        btn.onclick = function() { mOpenSettings(1); };
+        box.insertAdjacentElement('beforebegin', btn);
+        break;
+      }
+    }
   }
 }, 500);
+
 
 setInterval(() => {
   const lockBox = document.getElementById('mkTenderLockScreen');
