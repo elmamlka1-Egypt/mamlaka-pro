@@ -1,43 +1,31 @@
-const CACHE_NAME = 'kingdom-pro-v3';
-const ASSETS = ['./', './index.html', './manifest.json'];
+const CACHE_NAME = 'mamlaka-pro-auto-cache';
 
-self.addEventListener('install', (e) => {
+// التثبيت والتفعيل الفوري بدون انتظار
+self.addEventListener('install', (event) => {
   self.skipWaiting();
-  e.waitUntil(
-    caches.open(CACHE_NAME).then((cache) => {
-      return Promise.allSettled(ASSETS.map((url) => cache.add(url)));
-    })
-  );
 });
 
-self.addEventListener('activate', (e) => {
-  e.waitUntil(
+self.addEventListener('activate', (event) => {
+  event.waitUntil(
     caches.keys().then((keys) =>
-      Promise.all(keys.map((k) => (k !== CACHE_NAME ? caches.delete(k) : null)))
-    )
+      Promise.all(keys.filter((k) => k !== CACHE_NAME).map((k) => caches.delete(k)))
+    ).then(() => self.clients.claim())
   );
-  self.clients.claim();
 });
 
-self.addEventListener('fetch', (e) => {
-  if (e.request.method !== 'GET' || !e.request.url.startsWith('http')) return;
-  if (e.request.url.includes('supabase')) return;
+// استراتيجية: الشبكة أولاً للتحديث التلقائي، والكاش عند انقطاع الإنترنت
+self.addEventListener('fetch', (event) => {
+  if (event.request.method !== 'GET') return;
 
-  e.respondWith(
-    fetch(e.request)
-      .then((res) => {
-        if (res && res.status === 200) {
-          const clone = res.clone();
-          caches.open(CACHE_NAME).then((cache) => cache.put(e.request, clone));
+  event.respondWith(
+    fetch(event.request)
+      .then((networkResponse) => {
+        if (networkResponse && networkResponse.status === 200) {
+          const responseClone = networkResponse.clone();
+          caches.open(CACHE_NAME).then((cache) => cache.put(event.request, responseClone));
         }
-        return res;
+        return networkResponse;
       })
-      .catch(async () => {
-        const cached = await caches.match(e.request, { ignoreSearch: true });
-        if (cached) return cached;
-        if (e.request.mode === 'navigate') {
-          return caches.match('./index.html');
-        }
-      })
+      .catch(() => caches.match(event.request))
   );
 });
