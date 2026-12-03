@@ -4375,50 +4375,65 @@ document.addEventListener('click', async (e) => {
 
 // 2. جلب و
 async function mOpenSettings(show) {
-  document.getElementById('mSetModal').classList.toggle('open', !!show);
+  var oldM = document.getElementById('mSetModalPro');
+  if (oldM) oldM.remove();
   if (!show) return;
 
-  const list = document.getElementById('mLogList');
-  list.innerHTML = '<div style="text-align:center;color:#d4af37;padding:20px">⏳ جاري جلب أحدث البيانات...</div>';
+  var modal = document.createElement('div');
+  modal.id = 'mSetModalPro';
+  modal.dir = 'rtl';
+  modal.style.cssText = 'position:fixed;inset:0;background:rgba(5,5,7,0.96);z-index:9999999;display:flex;align-items:center;justify-content:center;padding:15px;';
 
-  let allLogs = JSON.parse(localStorage.getItem('mamlaka_clients_log') || '[]');
-  const key = mGetSbKey();
+  modal.innerHTML =
+    '<div style="background:#12151e;border:1.5px solid #d4af37;border-radius:18px;width:100%;max-width:420px;max-height:85vh;display:flex;flex-direction:column;padding:16px;color:#fff;">' +
+      '<div style="display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid rgba(212,175,55,0.3);padding-bottom:10px;margin-bottom:10px;">' +
+        '<b style="color:#f3e5ab;font-size:15px;">👑 سجل المسجلين (الاسم / الرقم / الكود)</b>' +
+        '<button type="button" onclick="document.getElementById(\'mSetModalPro\').remove()" style="background:#ef4444;color:#fff;padding:4px 10px;border-radius:8px;">✕</button>' +
+      '</div>' +
+      '<div id="mLogListPro" style="overflow-y:auto;flex:1;display:flex;flex-direction:column;gap:8px;min-height:150px;">' +
+        '<div style="text-align:center;color:#d4af37;padding:20px;">⏳ جاري تحميل السجل...</div>' +
+      '</div>' +
+    '</div>';
 
-  if (key) {
-    try {
-      const res = await fetch(`${SB_URL}/rest/v1/app_visitors?select=*&order=id.desc&limit=100`, {
-        headers: { 'apikey': key, 'Authorization': 'Bearer ' + key }
-      });
-      if (res.ok) {
-        const cloudData = await res.json();
-        if (Array.isArray(cloudData) && cloudData.length > 0) {
-          allLogs = cloudData.map(r => ({
-            name: r.workshop_name || r.name || 'غير مسجل',
-            phone: r.phone || r.whatsapp || 'غير مسجل',
-            code: r.activation_code || r.code || 'تجريبي',
-            date: r.created_at ? new Date(r.created_at).toLocaleString('ar-EG') : ''
-          }));
-        }
+  document.body.appendChild(modal);
+
+  var listBox = document.getElementById('mLogListPro');
+  var logs = JSON.parse(localStorage.getItem('mamlaka_clients_log') || '[]');
+
+  try {
+    var apiUrl = 'https://supabase.co';
+    var apiKey = 'sb_publishable_2jgEx9CEoOh3cbP6LJqHQQ_gsrKMSDK';
+    var res = await fetch(apiUrl, { headers: { 'apikey': apiKey, 'Authorization': 'Bearer ' + apiKey } });
+    if (res.ok) {
+      var cloudData = await res.json();
+      if (Array.isArray(cloudData) && cloudData.length > 0) {
+        logs = cloudData.map(function(r) {
+          return {
+            name: r.workshop || r.workshop_name || 'زائر',
+            phone: r.phone || 'غير مسجل',
+            code: r.code || r.activation_code || r.status || 'تجريبي',
+            date: r.visit_time || r.created_at || ''
+          };
+        });
       }
-    } catch (err) {}
+    }
+  } catch (e) {}
+
+  if (!logs.length) {
+    listBox.innerHTML = '<div style="text-align:center;color:#94a3b8;padding:25px;">لا توجد بيانات مسجلة حتى الآن</div>';
+    return;
   }
 
-  window._mCurrentLogs = allLogs;
-  document.getElementById('mLogCount').textContent = allLogs.length;
-
-  if (allLogs.length === 0) {
-    list.innerHTML = '<div style="text-align:center;color:#94a3b8;padding:20px">لا توجد بيانات مسجلة حتى الآن</div>';
-  } else {
-    list.innerHTML = allLogs.map((item, idx) => `
-      <div class="mLogItem">
-        <div><b>#${allLogs.length - idx} الاسم:</b> ${item.name}</div>
-        <div><b>الرقم:</b> <a href="https://wa.me{item.phone.replace(/[^0-9]/g,'')}" target="_blank" style="color:#38bdf8;text-decoration:none">${item.phone}</a></div>
-        <div><b>الكود:</b> <span style="color:#10b981;font-weight:bold">${item.code}</span></div>
-        <div style="font-size:11px;color:#94a3b8">${item.date}</div>
-      </div>
-    `).join('');
-  }
+  listBox.innerHTML = logs.map(function(item, i) {
+    return '<div style="background:#090b10;border:1px solid rgba(212,175,55,0.25);padding:10px;border-radius:10px;font-size:12.5px;line-height:1.6;">' +
+      '<div><b style="color:#d4af37;">#' + (logs.length - i) + ' الاسم:</b> ' + item.name + '</div>' +
+      '<div><b style="color:#d4af37;">الرقم:</b> <span style="color:#38bdf8;">' + item.phone + '</span></div>' +
+      '<div><b style="color:#d4af37;">الكود:</b> <span style="color:#10b981;font-weight:bold;">' + item.code + '</span></div>' +
+      '<div style="font-size:10.5px;color:#94a3b8;">' + item.date + '</div>' +
+    '</div>';
+  }).join('');
 }
+
 
 function mCopyAllLogs() {
   const logs = window._mCurrentLogs || [];
@@ -4432,24 +4447,15 @@ function mCopyAllLogs() {
 // زر سجل المسجلين داخل لوحة المالك المفتوحة فقط (مخفي تماماً بالخارج)
 setInterval(function() {
   if (document.querySelector('.mVisitorsTopBtn')) return;
-
-  // نبحث فقط عن العناصر الداخلية التي لا تظهر إلا بعد فتح لوحة المالك بالرقم السري
-  var innerBoxes = document.querySelectorAll('.box, .card, table');
-  for (var i = 0; i < innerBoxes.length; i++) {
-    var box = innerBoxes[i];
-    // تأكد أن العنصر مرئي فعلياً على الشاشة وليس شاشة القفل
-    if (box.offsetParent !== null && !box.closest('#cutResults') && !box.closest('#cuttingSection')) {
-  if (box.textContent.indexOf('سجل الزوار') !== -1 || box.textContent.indexOf('لوحة تحكم المالك') !== -1) {
-        var btn = document.createElement('button');
-        btn.type = 'button';
-        btn.className = 'mVisitorsTopBtn';
-        btn.style.cssText = 'width:100%;margin-bottom:12px;padding:12px;border-radius:12px;background:linear-gradient(135deg,#d4af37,#b48a1e);color:#050507;font-weight:bold;font-size:13.5px;border:none;cursor:pointer;box-shadow:0 4px 15px rgba(212,175,55,0.3);display:block;';
-        btn.innerHTML = '👑 عرض سجل المسجلين (الاسم / الرقم / الكود)';
-        btn.onclick = function() { mOpenSettings(1); };
-        box.insertAdjacentElement('beforebegin', btn);
-        break;
-      }
-    }
+  var apn = document.getElementById('apn');
+  if (apn && apn.style.display === 'block') {
+    var btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'mVisitorsTopBtn';
+    btn.style.cssText = 'width:100%;margin-bottom:12px;padding:12px;border-radius:12px;background:linear-gradient(135deg,#d4af37,#b48a1e);color:#050507;font-weight:bold;font-size:13.5px;border:none;cursor:pointer;box-shadow:0 4px 15px rgba(212,175,55,0.3);display:block;';
+    btn.innerHTML = '👑 عرض سجل المسجلين (الاسم / الرقم / الكود)';
+    btn.onclick = function() { mOpenSettings(1); };
+    apn.insertBefore(btn, apn.firstChild);
   }
 }, 500);
 
@@ -5465,5 +5471,98 @@ function k13RestoreBackup() {
   }
 }
 </script>
+<!-- === إضافة التحديث البصري والشاشة الرئيسية الشبكية (دليل المملكة الشامل PRO) === -->
+<style>
+  .mk-hub-wrap {
+    background: var(--card);
+    border: 1.5px solid var(--gold);
+    border-radius: 20px;
+    padding: 14px;
+    margin: 10px 12px;
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
+  }
+  .mk-hub-title {
+    text-align: center;
+    margin-bottom: 12px;
+  }
+  .mk-hub-title h3 {
+    font-size: 16px;
+    font-weight: 900;
+    color: var(--gold-light);
+    margin-bottom: 3px;
+  }
+  .mk-hub-title p {
+    font-size: 11px;
+    color: var(--muted);
+  }
+  .mk-hub-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 9px;
+    margin-bottom: 12px;
+  }
+  .mk-hub-card {
+    background: var(--bg-sec);
+    border: 1px solid var(--border-sub);
+    border-radius: 15px;
+    padding: 13px 6px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 7px;
+    color: var(--text);
+    font-size: 11.5px;
+    font-weight: 800;
+    cursor: pointer;
+    transition: 0.2s;
+  }
+  .mk-hub-card:hover, .mk-hub-card:active {
+    border-color: var(--gold);
+    background: rgba(212, 175, 55, 0.14);
+    transform: translateY(-2px);
+  }
+  .mk-hub-ico {
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    background: rgba(212, 175, 55, 0.12);
+    border: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--gold-light);
+  }
+  .mk-hub-banner {
+    border-radius: 14px;
+    padding: 12px 14px;
+    margin-bottom: 8px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    cursor: pointer;
+    transition: 0.2s;
+  }
+  .mk-hub-banner:active { transform: scale(0.98); }
+  .mk-brands-row {
+    display: flex;
+    gap: 6px;
+    overflow-x: auto;
+    padding: 6px 2px 2px;
+  }
+  .mk-brand-chip {
+    background: var(--bg-sec);
+    border: 1px solid var(--border);
+    color: var(--gold-light);
+    padding: 7px 12px;
+    border-radius: 10px;
+    font-size: 11px;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+</style>
+
+
+</script>
+
 </body>
 </html>
