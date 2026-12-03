@@ -4265,25 +4265,19 @@ function mCopyAllLogs() {
   alert('تم نسخ سجل جميع العملاء بنجاح!');
 }
 
-// زر سجل المسجلين أعلى جدول الزوار في لوحة تحكم المالك فقط
+// زر سجل المسجلين أعلى جدول الزوار في لوحة تحكم المالك (#p10) فقط
 setInterval(function() {
-  if (document.querySelector('.mVisitorsTopBtn')) return;
+  var ownerPage = document.getElementById('p10');
+  if (!ownerPage || ownerPage.offsetParent === null) return;
+  if (ownerPage.querySelector('.mVisitorsTopBtn')) return;
 
-  // البحث عن أي جدول ظاهر بشرط ألا يكون داخل المطابخ (#p13) أو نافذة السجل (#mSetModal)
-  var tables = document.querySelectorAll('table');
-  var targetTable = null;
-  for (var i = 0; i < tables.length; i++) {
-  var tbl = tables[i];
-  if (tbl.offsetParent !== null && !tbl.closest('#p13') && !tbl.closest('#mSetModal') && !tbl.closest('#k13-apk-viewer') && !tbl.closest('#k13-folders-modal')) {
-    targetTable = tbl;
-    break;
-  }
-}
+  var targetTable = ownerPage.querySelector('table');
 
-  if (targetTable) {
+  if (targetTable && targetTable.offsetParent !== null) {
     var btn = document.createElement('button');
     btn.type = 'button';
     btn.className = 'mVisitorsTopBtn';
+    btn.style.marginBottom = '10px';
     btn.innerHTML = '👑 عرض سجل المسجلين (الاسم / الرقم / الكود)';
     btn.onclick = function() { mOpenSettings(1); };
     targetTable.insertAdjacentElement('beforebegin', btn);
