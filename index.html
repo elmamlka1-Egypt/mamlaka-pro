@@ -4455,8 +4455,8 @@ setInterval(function() {
   for (var i = 0; i < innerBoxes.length; i++) {
     var box = innerBoxes[i];
     // تأكد أن العنصر مرئي فعلياً على الشاشة وليس شاشة القفل
-    if (box.offsetParent !== null && box.textContent.indexOf('أدخل الرقم السري') === -1) {
-      if (box.textContent.indexOf('توليد كود') !== -1 || box.textContent.indexOf('سجل الزوار') !== -1 || box.tagName === 'TABLE') {
+    if (box.offsetParent !== null && !box.closest('#cutResults') && !box.closest('#cuttingSection')) {
+  if (box.textContent.indexOf('سجل الزوار') !== -1 || box.textContent.indexOf('لوحة تحكم المالك') !== -1) {
         var btn = document.createElement('button');
         btn.type = 'button';
         btn.className = 'mVisitorsTopBtn';
