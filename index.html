@@ -4313,25 +4313,8 @@ setInterval(()=>{
 .mLogItem{background:#090b10;border:1px solid rgba(212,175,55,.22);padding:10px 12px;border-radius:10px;font-size:12.5px;line-height:1.6}
 .mLogItem b{color:#d4af37}
 .mVisitorsTopBtn{width:100%;background:linear-gradient(145deg,#1a1d29,#0c0e14);border:1px solid #d4af37;color:#f3e5ab;padding:10px 14px;border-radius:12px;font-size:13px;font-weight:bold;cursor:pointer;margin-bottom:10px;display:flex;align-items:center;justify-content:center;gap:8px;box-shadow:0 4px 12px rgba(212,175,55,.15)}
+
 </style>
- <!-- نافذة عرض سجل المسجلين -->
-<div id="mSetModal">
-  <div class="mSetCard">
-    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;color:#d4af37;font-weight:bold;font-size:15px">
-      <span>👑 سجل المسجلين (الاسم / الرقم / الكود)</span>
-      <span style="cursor:pointer;color:#ef4444;font-size:18px" onclick="mOpenSettings(0)">✕</span>
-    </div>
-
-    <div class="mSetSecTitle">
-      <span>📋 بيانات العملاء المسجلة:</span>
-      <span id="mLogCount" style="color:#10b981">0</span>
-    </div>
-    <div id="mLogList" class="mLogList"></div>
-
-    <div style="display:flex;gap:8px;margin-top:12px">
-      <button type="button" onclick="mCopyAllLogs()" style="flex:1;background:#d4af37;color:#050507;border:0;padding:10px;border-radius:10px;font-weight:bold;font-size:12.5px;cursor:pointer">📋 نسخ السجل بالكامل</button>
-      <button type="button" onclick="mOpenSettings(1)" style="background:#161924;color:#f3e5ab;border:1px solid #d4af37;padding:10px 14px;border-radius:10px;font-weight:bold;font-size:12px;cursor:pointer">🔄 تحديث</button>
-    </div>
   </div>
 </div>
 
