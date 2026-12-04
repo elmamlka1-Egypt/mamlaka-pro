@@ -771,6 +771,7 @@ window.getUniversalDeviceFingerprint = function() {
       <div class="col"><button class="btn-emerald" style="margin:0;font-size:11.5px" onclick="saveRemnantsToStock()">♻️ ترحيل الفضلات</button></div>
       <div class="col"><button class="btn-dark" style="margin:0;font-size:11.5px" onclick="printMode('print-cut')">🖨️ طباعة / PDF</button></div>
       <div class="col"><button class="btn-dark" style="margin:0;font-size:11.5px;border-color:#10b981;color:#34d399" onclick="exportCutExcel()">📊 Excel</button></div>
+            <div class="col"><button class="btn-royal" style="margin:0;font-size:11.5px" onclick="shareOrderWA()">🚚 طلبية</button></div>
     </div>
     <div id="barMapBox" class="box" style="margin-top:10px;display:none">
       <div style="font-size:12px;font-weight:800;color:var(--gold-light);margin-bottom:6px">📊 خريطة تقطيع الأعواد البصرية</div>
@@ -3085,13 +3086,43 @@ function shareGlassWA() {
   if (!lastGlassSummary.length) { alert("لا توجد مقاسات زجاج."); return; }
   window.open("https://wa.me" + encodeURIComponent("*طلبية زجاج - " + (ge("uName").value || "دليل المملكة الشامل ـ PRO") + "*\n" + lastGlassSummary.join("\n")), "_blank");
 }
+function shareOrderWA() {
+  if (!it.length) { alert("أضف مقاسات أولاً."); return; }
+  var barLen = parseFloat(ge("bar").value) || 650;
+  var wsName = ge("uName").value || "ورشة ألوميتال";
+  var clientName = ge("cname").value || "عام";
+  var summaryText = ge("cutCards") ? ge("cutCards").querySelector(".box-gold")?.innerText || "" : "";
+  
+  var msg = "*🚚 طلبية خامات من: " + wsName + "*\n";
+  msg += "المشروع / العميل: " + clientName + "\n";
+  msg += "طول العود المعتمد: " + barLen + " سم\n";
+  msg += "------------------------\n";
+  msg += summaryText.replace("📦 ملخص الأعواد المطلوبة لكل قطاع (مجمّع لكل المقاسات)", "*📦 بيان الأعواد والأوزان:*") + "\n";
+  msg += "------------------------\n";
+  
+  var accItems = ge("accList") ? ge("accList").innerText.trim() : "";
+  if (accItems && accItems.indexOf("لا توجد") === -1) {
+    msg += "*🔩 الإكسسوارات المطلوبة:*\n" + accItems + "\n";
+  }
+  
+      if (navigator.share) {
+    navigator.share({ title: "طلبية خامات ألوميتال", text: msg }).catch(function(){});
+  } else {
+    var waUrl = new URL("https://wa.me");
+    waUrl.searchParams.set("text", msg);
+    window.open(waUrl.toString(), "_blank");
+  }
+
+
+}
+
 
 function saveRemnantsToStock() {
   if (!lastRemnants.length) { alert("لا توجد فضلات أكبر من 50 سم."); return; }
   var dt = new Date().toLocaleDateString("ar-EG");
   for (var i = 0; i < lastRemnants.length; i++) remnants.unshift({ n: lastRemnants.at(i).n, l: lastRemnants.at(i).l, dt: dt });
   try { localStorage.setItem("kg_rem", JSON.stringify(remnants)); } catch (e) {}
-  rl();
+  
   showToast("تم ترحيل الفضلات ✓");
 }
 
