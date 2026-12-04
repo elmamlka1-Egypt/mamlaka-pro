@@ -1,4 +1,4 @@
-const CACHE_NAME = 'mamlaka-pro-fast-v2';
+const CACHE_NAME = 'mamlaka-pro-fast-v3';
 const CORE_ASSETS = [
   './',
   './index.html',
