@@ -1405,7 +1405,7 @@ function validateSubscription(code, phone) {
     var partsT = code.split("-");
     var expT = parseInt(partsT.at(1)) || 0;
     if (Date.now() < expT) return { ok: true, label: "تجريبي (" + Math.ceil((expT - Date.now()) / 86400000) + " أيام)" };
-    return { ok: false, msg: "انتهت فترة التجربة المجانية (3 أيام)." };
+    return { ok: false, msg: "انتهت فترة التجربة العملية، يرجى إدخال كود التفعيل." };
   }
   if (code.indexOf("MK-") === 0) {
     try {
